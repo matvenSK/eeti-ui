@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>二端口级联电路 · 伯德图</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1550px;background:#f1f5f8;color:#19334a;font:15px/1.65 system-ui}h1{font-size:26px;margin:0 0 18px}small,summary{color:#08766d;font-weight:bold;letter-spacing:1px}main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}section,details{background:white;border:1px solid #dce5ea;padding:18px;border-radius:14px;margin-bottom:14px;overflow:auto}input,select,button,a{border:1px solid #ccdbe3;border-radius:7px;padding:7px;font:inherit;max-width:100%;background:white;color:inherit}label{display:flex;align-items:center;justify-content:space-between;margin:6px 0;gap:5px}label>*{width:50%}input[type=checkbox]{width:auto;accent-color:teal}button,a,summary{cursor:pointer}button,a{display:inline-block;margin:3px;text-decoration:none}button:hover,a:hover,.primary{background:#08766d;color:white}img,canvas{width:100%;display:block}img{cursor:zoom-in}img.big{width:160%}table{border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{padding:5px 9px;border-bottom:1px solid #ddd}th{position:sticky;top:0;background:#edf5fa;cursor:pointer}.scroll{overflow:auto;max-height:360px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0 15px}#msg{overflow-wrap:anywhere;color:#965023}fieldset{border:0;margin:0;padding:0;min-width:0}@media(max-width:800px){main{display:block}}
+</style><body><small>LAB &nbsp; / &nbsp; CIRCUIT</small><h1>二端口级联电路 · 伯德图</h1><main><aside><section><b>添加电路节</b><p id=tools></p>点击或拖入列表，拖动行调整顺序。<br>默认单位 Ω、F、H，支持 k、M、μ 等前缀。</section>
+<section><b>角频率范围 · rad/s</b><label>ω 最小值<input id=lo value=1></label><label>ω 最大值<input id=hi value=1G></label><label>采样点数<input id=num value=1000 type=number></label><button class=primary onclick="draw()">计算伯德图</button><p id=msg></p></section></aside>
+<div><section id=drop><b>级联顺序</b>　从上到下对应电路从左到右
+<div id=rows style="min-height:44px"></div><button id=del>删除选中节</button><button id=clearAll>清空</button><div style="overflow:auto"><svg id=diagram height=156></svg></div></section>
+<section><b>频率响应</b>　理想电压源 · 输出开路 · H = 1/A<canvas id=chart width=1600 height=920></canvas></section></div></main>
+<script>
+const $=id=>document.getElementById(id), list=$('rows'), kinds=['R','C','L'],arms=['串臂','并臂']
+let moving=null
+function insert(item,before=null){
+ if(typeof item==='string'){
+  let [a,k]=item.split(' '),row=document.createElement('div')
+  row.draggable=true;row.style='display:flex;gap:6px;align-items:center;margin:7px 0;cursor:move'
+  row.innerHTML='⠿ <input type=checkbox><select><option>串臂<option>并臂</select><select><option>R<option>C<option>L</select><input style="width:30%"><button>↑</button><button>↓</button>'
+  let [check,pos,kind,v,up,down]=row.children
+  pos.value=a;kind.value=k;v.value={R:'1k',C:'1n',L:'1u'}[k]
+  up.onclick=()=>insert(row,row.previousElementSibling||row)
+  down.onclick=()=>insert(row,row.nextElementSibling?.nextElementSibling||null)
+  row.ondragstart=e=>{moving=row;e.dataTransfer.setData('text/plain','row')}
+  item=row
+ }
+ list.insertBefore(item,before);draw()
+}
+for(let a of arms)for(let k of kinds){
+ let b=document.createElement('button');b.textContent=a+' '+k;b.draggable=true
+ b.onclick=()=>insert(b.textContent);b.ondragstart=e=>{moving=b.textContent;e.dataTransfer.setData('text/plain',moving)}
+ $('tools').append(b)
+}
+document.ondragend=()=>moving=null
+$('drop').ondragover=e=>e.preventDefault()
+$('drop').ondrop=e=>{e.preventDefault();if(moving)insert(moving,[...list.children].find(r=>e.clientY<r.getBoundingClientRect().top+r.offsetHeight/2)||null)}
+$('del').onclick=()=>{list.querySelectorAll(':checked[type=checkbox]').forEach(c=>c.parentNode.remove());draw()}
+$('clearAll').onclick=()=>{list.replaceChildren();draw()}
+function parse(s){
+ let m=s.trim().replace(/Ω|ohm|F|H/g,'').match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+|E[+-]?\d+)?)([fpnuμµmkKMGT]?)$/)
+ if(!m)throw Error('无法识别数值 '+s)
+ return +m[1]*10**({'':0,f:-15,p:-12,n:-9,u:-6,μ:-6,µ:-6,m:-3,k:3,K:3,M:6,G:9,T:12}[m[2]])
+}
+function schematic(parts){
+ let w=130*parts.length+100,s=$('diagram')
+ s.setAttribute('width',w)
+ let path=d=>'<path stroke="#184b60" stroke-width="2" fill="none" d="'+d+'"/>'
+ s.innerHTML=path('M10 132H'+(w-10)+' M10 40H50 M'+(w-50)+' 40h40')+'<text x="8" y="26">IN</text><text x="'+(w-42)+'" y="26">OUT</text>'
+ parts.forEach(([sh,k,raw],i)=>{
+  let x=50+130*i,d={R:'h15v-8h62v16h-62v-8m62 0h15',C:'h41m0 -15v30m10 0v-30m0 15h41',L:'h10'+ 'a9 9 0 0 1 18 0'.repeat(4)+'h10'}[k]
+  s.innerHTML+=path('M'+x+' 40'+(sh?'h130':'h19m92 0h19'))+'<g transform="translate('+(x+(sh?65:19))+' 40) rotate('+(sh?90:0)+')">'+path('M0 0'+d)+'</g><text text-anchor="middle" x="'+(x+65)+'" y="18"></text>'
+  s.lastChild.textContent=k+(i+1)+' · '+raw
+ })
+}
+function response(parts,w){
+ let ar=1,ai=0,br=0,bi=0
+ for(let [sh,k,v] of parts){
+  let x=k==='R'?v:0,y=k==='C'?-1/(w*v):k==='L'?w*v:0
+  if(sh){
+   x=x?1/x:0;y=y?-1/y:0
+   ar+=br*x-bi*y;ai+=br*y+bi*x
+  }else{br+=ar*x-ai*y;bi+=ar*y+ai*x}
+ }
+ return [-20*Math.log10(Math.hypot(ar,ai)),Math.atan2(-ai,ar)*180/Math.PI]
+}
+function draw(){
+ let ctx=$('chart').getContext('2d');ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,800,460)
+ try{
+  let parts=[...list.children].map(r=>[r.children[1].selectedIndex,r.children[2].value,r.children[3].value])
+  schematic(parts)
+  for(let p of parts){p[2]=parse(p[2]);if(!p[2])throw Error('元件值不能为零')}
+  let a=Math.log10(parse($('lo').value)),b=Math.log10(parse($('hi').value)),n=+$('num').value
+  if(!(b>a&&isFinite(a)&&isFinite(b)))throw Error('请检查频率范围')
+  if(!Number.isInteger(n)||n<2||n>1000000)throw Error('采样点数须为 2 至 1000000 的整数')
+  let data=Array.from({length:n},(_,i)=>response(parts,10**(a+(b-a)*i/(n-1))))
+  ctx.font='13px system-ui';ctx.fillStyle='#345267'
+  for(let j=0;j<2;j++){
+   let low=Infinity,high=-Infinity,t=32+j*220
+   for(let p of data)if(isFinite(p[j])){low=Math.min(low,p[j]);high=Math.max(high,p[j])}
+   if(!isFinite(low))throw Error('响应无有限值')
+   let pad=(high-low)*.06||1;low-=pad;high+=pad
+   ctx.textAlign='left';ctx.fillText(j?'相位 / °':'幅值 / dB',76,t-11)
+   ctx.beginPath();ctx.strokeStyle='#dbe5ec';ctx.lineWidth=1
+   for(let i=0;i<=4;i++){
+    let y=t+i*38;ctx.moveTo(76,y);ctx.lineTo(766,y);ctx.textAlign='right';ctx.fillText(+(high-(high-low)*i/4).toPrecision(4),70,y+4)
+   }
+   for(let i=0;i<=6;i++){
+    let x=76+115*i;ctx.moveTo(x,t);ctx.lineTo(x,t+152);ctx.textAlign='center';ctx.fillText(+(10**(a+(b-a)*i/6)).toPrecision(3),x,t+172)
+   }
+   ctx.stroke();ctx.beginPath();ctx.lineWidth=2;ctx.strokeStyle=j?'#405cb2':'#078479'
+   data.forEach((p,i)=>ctx.lineTo(76+690*i/(n-1),t+152*(high-p[j])/(high-low)));ctx.stroke()
+  }
+  ctx.fillText('ω / rad·s⁻¹',420,453);$('msg').textContent=''
+ }catch(e){$('msg').textContent=e.message}
+}
+document.oninput=draw;draw()
+</script></body></html>

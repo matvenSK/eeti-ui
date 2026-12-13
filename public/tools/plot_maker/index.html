@@ -1,0 +1,387 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>科研绘图助手</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1550px;background:#f1f5f8;color:#19334a;font:15px/1.65 system-ui}h1{font-size:26px;margin:0 0 18px}small,summary{color:#08766d;font-weight:bold;letter-spacing:1px}main{display:grid;grid-template-columns:330px minmax(0,1fr);gap:18px;align-items:start}section,details{background:white;border:1px solid #dce5ea;padding:18px;border-radius:14px;margin-bottom:14px;overflow:auto}input,select,button,a{border:1px solid #ccdbe3;border-radius:7px;padding:7px;font:inherit;max-width:100%;background:white;color:inherit}label{display:flex;align-items:center;justify-content:space-between;margin:6px 0;gap:5px}label>*{width:50%}input[type=checkbox]{width:auto;accent-color:teal}button,a,summary{cursor:pointer}button,a{display:inline-block;margin:3px;text-decoration:none}button:hover,a:hover,.primary{background:#08766d;color:white}img,canvas{width:100%;display:block}img{cursor:zoom-in}img.big{width:160%}table{border-collapse:collapse;white-space:nowrap;font-size:13px}td,th{padding:5px 9px;border-bottom:1px solid #ddd}th{position:sticky;top:0;background:#edf5fa;cursor:pointer}.scroll{overflow:auto;max-height:360px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:0 15px}#msg{overflow-wrap:anywhere;color:#965023}fieldset{border:0;margin:0;padding:0;min-width:0}@media(max-width:800px){main{display:block}}
+</style><body><small>LAB &nbsp; / &nbsp; READER</small><h1>科研绘图助手</h1><fieldset id=ui><main><aside><section><input id=upload type=file multiple accept=".csv,.dat,.xlsx,.txt"><p id=msg>加载科学计算组件需要联网，文件在浏览器内处理。</p><button class=primary id=go>绘制曲线</button></section><section id=opts></section></aside>
+<div><div id=configs></div><section id=result>选择一个或多个 XLSX、CSV、TXT、DAT 文件。</section></div></main></fieldset>
+<script id=source type=text/plain>import re
+import io
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+try:
+    from scipy.signal import savgol_filter, medfilt
+    SCIPY_OK = True
+except Exception:
+    SCIPY_OK = False
+
+def read_txt_auto(file):
+    text = file.read().decode("utf-8", errors="ignore").splitlines()
+
+    start = 0
+    for i, line in enumerate(text):
+        nums = re.findall(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", line)
+        if len(nums) >= 2:
+            start = i
+            break
+
+    data = []
+    for line in text[start:]:
+        nums = re.findall(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", line)
+        if len(nums) >= 2:
+            data.append([float(x) for x in nums])
+
+    df = pd.DataFrame(data)
+    df.columns = [f"Col {i+1}" for i in range(df.shape[1])]
+    return df
+
+
+def read_file(file):
+    name = file.name.lower()
+    if name.endswith(".xlsx"):
+        return pd.read_excel(file)
+    if name.endswith(".csv"):
+        return pd.read_csv(file)
+    if name.endswith((".txt", ".dat")):
+        return read_txt_auto(file)
+    raise ValueError("暂不支持该文件格式")
+
+
+def to_float_or_none(s):
+    s = str(s).strip()
+    if s == "":
+        return None
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def parse_number_color_pairs(text, default_color):
+    result = []
+    for item in text.split(","):
+        item = item.strip()
+        if not item:
+            continue
+
+        if ":" in item:
+            value_text, color = item.split(":", 1)
+            value = to_float_or_none(value_text)
+            color = color.strip()
+        else:
+            value = to_float_or_none(item)
+            color = default_color
+
+        if value is not None:
+            result.append((value, color))
+
+    return result
+
+
+def make_odd(n):
+    n = int(n)
+    if n < 1:
+        n = 1
+    if n % 2 == 0:
+        n += 1
+    return n
+
+
+def transform_xy(x, y, x_scale, x_offset, y_scale, y_offset):
+    x2 = x * x_scale + x_offset
+    y2 = y * y_scale + y_offset
+    return x2, y2
+
+
+def apply_filter(data, method, window=5, polyorder=2, alpha=0.2):
+    data = data.dropna().copy()
+    x = data["x"].reset_index(drop=True)
+    y = data["y"].reset_index(drop=True)
+
+    if method == "不滤波":
+        return pd.DataFrame({"x": x, "y": y})
+
+    if method == "滑动平均":
+        window = max(int(window), 1)
+        y2 = y.rolling(window=window, center=True, min_periods=1).mean()
+        return pd.DataFrame({"x": x, "y": y2})
+
+    if method == "区间平均":
+        window = max(int(window), 1)
+        group = np.arange(len(y)) // window
+        x2 = x.groupby(group).mean()
+        y2 = y.groupby(group).mean()
+        return pd.DataFrame({"x": x2, "y": y2})
+
+    if method == "中值滤波":
+        window = make_odd(window)
+        if SCIPY_OK and len(y) >= window:
+            y2 = medfilt(y.to_numpy(), kernel_size=window)
+        else:
+            y2 = y.rolling(window=window, center=True, min_periods=1).median()
+        return pd.DataFrame({"x": x, "y": y2})
+
+    if method == "指数平滑":
+        alpha = max(0.001, min(float(alpha), 1.0))
+        y2 = y.ewm(alpha=alpha, adjust=False).mean()
+        return pd.DataFrame({"x": x, "y": y2})
+
+    if method == "Savitzky-Golay":
+        window = make_odd(window)
+        polyorder = int(polyorder)
+
+        if not SCIPY_OK:
+            st.warning("Savitzky-Golay 需要 scipy，请运行：uv add scipy")
+            return pd.DataFrame({"x": x, "y": y})
+
+        if len(y) < window:
+            return pd.DataFrame({"x": x, "y": y})
+
+        if polyorder >= window:
+            polyorder = window - 1
+
+        y2 = savgol_filter(y.to_numpy(), window_length=window, polyorder=polyorder)
+        return pd.DataFrame({"x": x, "y": y2})
+
+    return pd.DataFrame({"x": x, "y": y})
+
+
+def draw_curve(ax, mode, data, **kwargs):
+    if mode == "plot":
+        ax.plot(data["x"], data["y"], **kwargs)
+    elif mode == "semilogx":
+        ax.semilogx(data["x"], data["y"], **kwargs)
+    elif mode == "semilogy":
+        ax.semilogy(data["x"], data["y"], **kwargs)
+    elif mode == "loglog":
+        ax.loglog(data["x"], data["y"], **kwargs)
+
+import json, io, zipfile
+from pathlib import Path
+plt.switch_backend('Agg')
+def render(fig,name,fmt='png'):
+    file=Path(name+'.'+fmt)
+    fig.savefig(file,dpi=300,bbox_inches='tight')
+    return file.name
+
+def load(files):
+    global frames
+    frames=[]
+    for file in files:
+        with open(file,'rb') as stream:frames.append(read_file(stream))
+    return json.dumps([[list(map(str,d.columns)),len(d),d.head(100).to_html()] for d in frames])
+def run(files,settings):
+    plt.close('all')
+    globals().update(settings['global'])
+    curve_count=0
+    fig, ax_left = plt.subplots(figsize=(7, 5), dpi=150)
+    ax_right = ax_left.twinx() if use_right_axis else None
+
+    for df,config in zip(frames,settings['files']):
+        globals().update(config['options'])
+        df2=df.iloc[row_start:row_end]
+        base_x=pd.to_numeric(df2.iloc[:,int(x_col)],errors='coerce')
+        for j,curve in enumerate(config['curves']):
+            if curve['enabled']:
+                globals().update(curve)
+                y_col=df.columns[j]
+                base_y = pd.to_numeric(df2[y_col], errors="coerce")
+                raw_x, raw_y = transform_xy(
+                    base_x,
+                    base_y,
+                    x_scale=x_scale,
+                    x_offset=x_offset,
+                    y_scale=y_scale,
+                    y_offset=y_offset
+                )
+
+                raw_data = pd.DataFrame({"x": raw_x, "y": raw_y}).dropna()
+
+                filtered_data = apply_filter(
+                    raw_data,
+                    method=filter_method,
+                    window=filter_window,
+                    polyorder=filter_polyorder,
+                    alpha=filter_alpha
+                )
+
+                target_ax = ax_right if axis_choice == "右轴" and use_right_axis else ax_left
+
+                if keep_raw and filter_method != "不滤波":
+                    draw_curve(
+                        target_ax,
+                        plot_mode,
+                        raw_data,
+                        label=f"{label} orig",
+                        color=color,
+                        linewidth=max(line_width * 0.6, 0.5),
+                        alpha=0.25,
+                        marker=None,
+                    )
+
+                draw_curve(
+                    target_ax,
+                    plot_mode,
+                    filtered_data,
+                    label=label,
+                    color=color,
+                    linewidth=line_width,
+                    marker=None if marker == "无" else marker,
+                    markersize=marker_size
+                )
+
+                curve_count += 1
+
+    ax_left.set_title(title, fontsize=title_size, fontweight="bold")
+    ax_left.set_xlabel(xlabel, fontsize=font_size, fontweight="bold")
+    ax_left.set_ylabel(ylabel_left, fontsize=font_size, fontweight="bold")
+
+    if use_right_axis and ax_right is not None:
+        ax_right.set_ylabel(ylabel_right, fontsize=font_size, fontweight="bold")
+
+    for ax in [ax_left, ax_right]:
+        if ax is None:
+            continue
+
+        for spine in ax.spines.values():
+            spine.set_linewidth(spine_width)
+
+        ax.tick_params(labelsize=font_size, width=tick_width)
+
+    for value, aux_color in parse_number_color_pairs(hline_text, "gray"):
+        ax_left.axhline(value, color=aux_color, linewidth=aux_line_width, linestyle="--")
+
+    for value, aux_color in parse_number_color_pairs(vline_text, "gray"):
+        ax_left.axvline(value, color=aux_color, linewidth=aux_line_width, linestyle="--")
+
+    x_min_v = to_float_or_none(x_min)
+    x_max_v = to_float_or_none(x_max)
+
+    y_left_min_v = to_float_or_none(y_left_min)
+    y_left_max_v = to_float_or_none(y_left_max)
+
+    y_right_min_v = to_float_or_none(y_right_min)
+    y_right_max_v = to_float_or_none(y_right_max)
+
+    if x_min_v is not None or x_max_v is not None:
+        old_left, old_right = ax_left.get_xlim()
+        new_left = x_min_v if x_min_v is not None else old_left
+        new_right = x_max_v if x_max_v is not None else old_right
+        ax_left.set_xlim(new_left, new_right)
+
+    if y_left_min_v is not None or y_left_max_v is not None:
+        old_bottom, old_top = ax_left.get_ylim()
+        ax_left.set_ylim(
+            y_left_min_v if y_left_min_v is not None else old_bottom,
+            y_left_max_v if y_left_max_v is not None else old_top
+        )
+
+    if use_right_axis and ax_right is not None:
+        if y_right_min_v is not None or y_right_max_v is not None:
+            old_bottom, old_top = ax_right.get_ylim()
+            ax_right.set_ylim(
+                y_right_min_v if y_right_min_v is not None else old_bottom,
+                y_right_max_v if y_right_max_v is not None else old_top
+            )
+
+    handles_left, labels_left = ax_left.get_legend_handles_labels()
+
+    if use_right_axis and ax_right is not None:
+        handles_right, labels_right = ax_right.get_legend_handles_labels()
+    else:
+        handles_right, labels_right = [], []
+
+    handles = handles_left + handles_right
+    labels = labels_left + labels_right
+
+    if handles:
+        ax_left.legend(handles, labels, loc=legend_loc, fontsize=font_size)
+
+    fig.tight_layout()
+
+    if not curve_count:raise ValueError('请至少选择一条 Y 曲线')
+    return json.dumps([f'{curve_count} 条曲线',[render(fig,'plot',fmt) for fmt in ['png','svg','pdf']],''])
+</script>
+<script>
+const $=id=>document.getElementById(id), multi=$('upload').multiple
+function add(parent,tag,text=''){
+ let el=document.createElement(tag);el.textContent=text;parent.append(el);return el
+}
+function fields(parent,spec){
+ let controls={}
+ for(let [key,[title,value]] of Object.entries(spec)){
+  let label=add(parent,'label',title), el=controls[key]=add(label,Array.isArray(value)?'select':'input')
+  if(Array.isArray(value))value.forEach((x,i)=>el.add(new Option(x,key==='x_col'?i:x)))
+  else if(typeof value==='boolean'){el.type='checkbox';el.checked=value}
+  else{if(typeof value==='number'){el.type='number';el.step='any'}el.value=value}
+ }
+ return ()=>Object.fromEntries(Object.entries(controls).map(([k,e])=>[k,e.type==='checkbox'?e.checked:e.type==='number'?e.valueAsNumber:e.value]))
+}
+let globalSettings=fields($('opts'),multi?{
+ use_right_axis:['右侧副轴',true],plot_mode:['坐标模式',['plot','semilogx','semilogy','loglog']],title:['主标题','Data Plot'],xlabel:['X 轴','X'],ylabel_left:['左轴','Y left'],ylabel_right:['右轴','Y right'],font_size:['字号',16],title_size:['标题字号',20],legend_loc:['图例位置',['best','upper right','upper left','lower right','lower left','center']],
+ x_min:['X 下限',''],x_max:['X 上限',''],y_left_min:['左轴下限',''],y_left_max:['左轴上限',''],y_right_min:['右轴下限',''],y_right_max:['右轴上限',''],spine_width:['边框宽度',1.5],tick_width:['刻度宽度',1.5],hline_text:['水平线 1:red',''],vline_text:['垂直线 2:blue',''],aux_line_width:['辅助线宽',1.2]
+}:{
+ current_unit_combo:['电流单位',['uA','mA','A']],smooth_checkbox:['找峰前平滑',true],smooth_window_spin:['平滑窗口',9],prominence_ratio_spin:['突出度比例',.003],distance_mv_spin:['峰间距 mV',25],edge_ratio_spin:['两端排除比例',.08],shoulder_relative_spin:['肩峰相对突出度',.2],shoulder_range_spin:['肩峰范围比例',.08],show_cycles_edit:['显示圈数','all'],annotate_checkbox:['标注纵坐标',true],show_peak_labels_checkbox:['显示峰编号',true]
+})
+let py,files=[],configs=[],urls=[],count=0
+function config([cols,size,html],i){
+ let box=add($('configs'),'details');box.open=!i;add(box,'summary',files[i]+' · '+size+' 行')
+ let preview=add(box,'details');add(preview,'summary','预览前 100 行');add(preview,'div').innerHTML=html;preview.className='scroll'
+ let grid=add(box,'div');grid.className='grid'
+ let options=fields(grid,{row_start:['起始行（从 0）',0],row_end:['结束行（不含）',size],x_col:['X 列',cols],filter_method:['滤波',['不滤波','滑动平均','区间平均','中值滤波','指数平滑','Savitzky-Golay']],filter_window:['窗口',5],filter_polyorder:['阶数',2],filter_alpha:['平滑系数',.2],keep_raw:['保留原曲线',false]})
+ let curves=cols.map((col,j)=>{
+  let line=add(box,'div'),enabled=fields(line,{enabled:['Y · '+col,j===Math.min(1,cols.length-1)]})
+  let style=add(line,'div');style.className='grid'
+  line.onchange=()=>style.style.display=enabled().enabled?'grid':'none';line.onchange()
+  let fmt=fields(style,{label:['图例',files[i]+' · '+col],axis_choice:['坐标轴',['左轴','右轴']],color:['颜色',['#117d81','#d05434','#415ba4','#983492','#568a30'][count++%5]],line_width:['线宽',2],marker:['标记',['无','o','s','^','D','x','+','*']],marker_size:['标记大小',5],x_scale:['X 乘以',1],x_offset:['X 加上',0],y_scale:['Y 乘以',1],y_offset:['Y 加上',0]})
+  return ()=>({...enabled(),...fmt()})
+ })
+ return ()=>({options:options(),curves:curves.map(f=>f())})
+}
+async function init(){
+ let root='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/'
+ if(!window.loadPyodide)await new Promise((ok,no)=>{let s=add(document.head,'script');s.onload=ok;s.onerror=()=>no(Error('无法连接 jsDelivr，请检查网络后重试'));s.src=root+'pyodide.js'})
+ let p=await loadPyodide({indexURL:root})
+ await p.loadPackage(['micropip','pandas','scipy','matplotlib'])
+ await p.runPythonAsync("import micropip; await micropip.install('openpyxl==3.1.5')")
+ p.runPython($('source').textContent)
+ py=p
+}
+async function run(load){
+ let msg=$('msg'),out=$('result'),list=[...$('upload').files]
+ if(!list.length){msg.textContent='请先选择文件';return}
+ $('ui').disabled=true
+ try{
+  if(load){files=[];configs=[];count=0;$('configs').replaceChildren()}
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];out.replaceChildren()
+  if(!py){msg.textContent='正在加载 Python、SciPy 和绘图库，首次加载可能需要几分钟…';await init()}
+  if(!files.length){
+   py.FS.chdir('/tmp');let dir='/tmp/d'+Date.now();py.FS.mkdir(dir);py.FS.chdir(dir)
+   for(let [i,f] of list.entries()){
+    let name=files.includes(f.name)?i+'_'+f.name:f.name
+    py.FS.writeFile(name,new Uint8Array(await f.arrayBuffer()));files.push(name)
+   }
+   py.globals.set('paths_json',JSON.stringify(files))
+   if(multi)configs=JSON.parse(py.runPython('load(json.loads(paths_json))')).map(config)
+  }
+  msg.textContent='正在计算并生成图表…'
+  await new Promise(ok=>setTimeout(ok,40))
+  py.globals.set('params',JSON.stringify(multi?{global:globalSettings(),files:configs.map(f=>f())}:globalSettings()))
+  let [summary,names,table]=JSON.parse(py.runPython('run(json.loads(paths_json),json.loads(params))'))
+  msg.textContent=summary
+  let links=add(out,'div')
+  for(let name of names){
+   let png=name.endsWith('.png'),url=URL.createObjectURL(new Blob([py.FS.readFile(name)],{type:png?'image/png':'application/octet-stream'}));urls.push(url)
+   let a=add(links,'a',name.split('_').pop());a.href=url;a.download=name;a.title=name
+   if(png){let img=add(out,'img');img.src=url;img.onclick=()=>img.classList.toggle('big')}
+  }
+  let data=add(out,'div');data.className='scroll';data.innerHTML=table
+  data.querySelectorAll('th').forEach((th,i)=>th.onclick=()=>{
+   let body=data.querySelector('tbody');th.asc=!th.asc
+   body.append(...[...body.rows].sort((a,b)=>{let x=a.cells[i].textContent,y=b.cells[i].textContent;return (th.asc?1:-1)*(isNaN(x-y)?x.localeCompare(y):x-y)}))
+  })
+ }catch(e){if(multi&&!configs.length)files=[];msg.textContent=String(e);console.error(e)}
+ finally{$('ui').disabled=false}
+}
+$('upload').onchange=()=>run(true);$('go').onclick=()=>run(false)
+</script></body></html>

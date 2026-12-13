@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EETI Tools</title>
+<style>
+:root{--bg:#f5f7fb;--ink:#182238;--muted:#718096;--line:#e4e9f1;--blue:#315bd6;--soft:#edf2ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#ffffffef;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.head{max-width:1120px;margin:auto;padding:16px 24px 0}.brandrow{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:12px;gap:12px}
+.brand{font-size:23px;font-weight:800;text-decoration:none;color:var(--ink)}.brand span{color:var(--blue)}.sub{font-size:13px;color:var(--muted)}
+nav{display:flex;gap:6px}.tab{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:650;padding:10px 18px 13px;border-radius:10px 10px 0 0;cursor:pointer}
+.tab[aria-selected=true]{color:var(--blue);background:var(--soft)}.tab:hover{background:#f3f5fa}
+.page{display:none}.page.active{display:block}#eeti-page{height:calc(100vh - 103px);min-height:520px}iframe{width:100%;height:100%;border:0;background:white;display:block}
+.wrap{max-width:1120px;margin:auto;padding:42px 24px 56px}.wrap h1{font-size:clamp(28px,4vw,38px);margin:0}.lead{color:var(--muted);margin:8px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;min-height:170px;padding:21px;background:white;border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;box-shadow:0 4px 16px #18223808;transition:.16s}
+.card:hover{transform:translateY(-3px);border-color:#c4d0ed;box-shadow:0 10px 25px #18223814}
+.icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:15px;border-radius:12px;background:var(--soft);color:var(--blue);font-size:22px}
+.card h2{font-size:19px;margin:0}.card p{font-size:14px;color:var(--muted);margin:6px 0 0}.open{margin-top:auto;padding-top:16px;color:var(--blue);font-size:13px;font-weight:650}
+footer{max-width:1120px;margin:auto;padding:0 24px 26px;color:#9aa3b2;font-size:12px}
+@media(max-width:600px){.head{padding:13px 15px 0}.brandrow{align-items:flex-start;flex-direction:column;gap:2px}nav{width:100%}.tab{flex:1}#eeti-page{height:calc(100vh - 125px);min-height:460px}.wrap{padding:30px 15px 45px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="head">
+  <div class="brandrow"><a class="brand" href="#">EETI <span>Tools</span></a><div class="sub">Electronic Engineering · Personal Projects</div></div>
+  <nav role="tablist" aria-label="主导航">
+    <button class="tab" id="tab-eeti" role="tab" aria-selected="true" aria-controls="eeti-page" data-page="eeti-page">EETI</button>
+    <button class="tab" id="tab-tools" role="tab" aria-selected="false" aria-controls="tools-page" data-page="tools-page">Tools</button>
+  </nav>
+</div></header>
+<main>
+  <section id="eeti-page" class="page active" role="tabpanel" aria-labelledby="tab-eeti">
+    <iframe src="../index.html" title="EETI 首页"></iframe>
+  </section>
+  <section id="tools-page" class="page" role="tabpanel" aria-labelledby="tab-tools">
+    <div class="wrap">
+      <h1>Tools</h1><p class="lead">一些自制的电子、科研与学习工具。</p>
+      <div class="grid">
+        <a class="card" href="./boldplot/"><div class="icon">⌁</div><h2>Boldplot</h2><p>电路图绘制工具</p><span class="open">打开工具 ↗</span></a>
+        <a class="card" href="./cv_reader/"><div class="icon">▤</div><h2>CV Reader</h2><p>文档阅读工具</p><span class="open">打开工具 ↗</span></a>
+        <a class="card" href="./opposite_word/"><div class="icon">⇄</div><h2>Opposite Word</h2><p>反义词趣味测评</p><span class="open">打开工具 ↗</span></a>
+        <a class="card" href="./plot_maker/"><div class="icon">▥</div><h2>Plot Maker</h2><p>科学绘图工具</p><span class="open">打开工具 ↗</span></a>
+        <a class="card" href="./potential/"><div class="icon">◈</div><h2>Potential</h2><p>电势领地游戏</p><span class="open">打开工具 ↗</span></a>
+      </div>
+    </div>
+    <footer>EETI Tools · Built for curious minds.</footer>
+  </section>
+</main>
+<script>
+const tabs=[...document.querySelectorAll(".tab")],pages=[...document.querySelectorAll(".page")];
+function showPage(id,hash=true){
+ tabs.forEach(t=>t.setAttribute("aria-selected",String(t.dataset.page===id)));
+ pages.forEach(p=>p.classList.toggle("active",p.id===id));
+ if(hash)history.replaceState(null,"",id==="tools-page"?"#tools":"#eeti");
+}
+tabs.forEach(t=>t.addEventListener("click",()=>showPage(t.dataset.page)));
+showPage(location.hash==="#tools"?"tools-page":"eeti-page",false);
+</script>
+</body></html>

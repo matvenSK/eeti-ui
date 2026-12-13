@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>找出对应反义词</title>
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#192238;--muted:#748096;--line:#e3e8f1;--blue:#315bd6;--blue2:#edf2ff;--green:#16835d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{padding:42px 20px 34px;text-align:center;color:#fff;background:linear-gradient(130deg,#18284b,#315bd6)}
+header h1{margin:0;font-size:clamp(28px,5vw,40px);letter-spacing:.04em}
+main{max-width:720px;margin:0 auto;padding:26px 16px 52px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,34px);box-shadow:0 8px 28px #1b2a4a0b}
+.intro{text-align:center;padding-top:52px;padding-bottom:52px}
+.intro h2{font-size:25px;margin:0 0 25px}
+.primary{border:0;border-radius:12px;padding:12px 28px;background:var(--blue);color:white;font:inherit;font-weight:650;cursor:pointer}
+.primary:hover{filter:brightness(1.07)}
+.primary:disabled{opacity:.42;cursor:not-allowed}
+.hidden{display:none!important}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:14px;margin-bottom:12px}
+.progress{height:7px;background:#edf0f6;border-radius:99px;overflow:hidden;margin-bottom:34px}
+.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+.question-kicker{text-align:center;color:var(--muted);font-size:15px;margin-bottom:8px}
+.question{font-size:clamp(38px,8vw,54px);text-align:center;margin:0 0 34px;font-weight:780}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.option{min-height:88px;text-align:center;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:15px 12px;font:inherit;font-size:clamp(19px,3vw,23px);font-weight:650;color:var(--ink);cursor:pointer;transition:.15s}
+.option:hover{border-color:#9aaddf;background:#f9faff}
+.option.selected{border-color:var(--blue);background:var(--blue2);color:#2347b4}
+.bottom{display:flex;justify-content:flex-end;align-items:center;margin-top:25px}
+.result{text-align:center}
+.medal{font-size:66px;margin:4px 0 8px}
+.result h2{font-size:30px;margin:0 0 7px}
+.score{font-size:17px;color:var(--muted);margin-bottom:20px}
+.score strong{font-size:38px;color:var(--blue)}
+.result-desc{max-width:500px;margin:0 auto 22px;color:#4d596e}
+.result-bar{height:10px;border-radius:99px;background:#edf0f6;overflow:hidden;max-width:420px;margin:0 auto 24px}
+.result-bar span{display:block;height:100%;background:var(--blue)}
+.review{text-align:left;margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.review h3{font-size:16px;margin:0 0 10px}
+.review-list{display:grid;gap:8px}
+.review-item{display:flex;justify-content:space-between;gap:12px;padding:9px 11px;border-radius:10px;background:#f7f8fb;font-size:14px}
+.review-icon{font-size:22px;line-height:1}
+footer{text-align:center;color:#9aa3b2;font-size:12px;margin-top:18px}
+@media(max-width:480px){.options{grid-template-columns:1fr}.option{min-height:66px}.intro{padding-top:42px;padding-bottom:42px}}
+</style>
+</head>
+<body>
+<header><h1>找出对应反义词</h1></header>
+<main>
+  <section id="intro" class="panel intro">
+    <h2>找出对应反义词</h2>
+    <button id="start" class="primary">开始</button>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="topline"><span id="counter">第 1 题 / 共 15 题</span><span id="answered">已作答 0 题</span></div>
+    <div class="progress"><span id="progress"></span></div>
+    <div class="question-kicker">请选择它的反义词</div>
+    <div id="word" class="question">收敛</div>
+    <div id="options" class="options"></div>
+    <div class="bottom"><button id="next" class="primary" disabled>下一题</button></div>
+  </section>
+
+  <section id="result" class="panel result hidden">
+    <div class="medal" id="medal">🎓</div>
+    <h2 id="rank">电子学生</h2>
+    <div class="score"><strong id="score">0</strong> / 15</div>
+    <p id="desc" class="result-desc"></p>
+    <div class="result-bar"><span id="scorebar"></span></div>
+    <button id="retry" class="primary">再测一次</button>
+    <div class="review"><h3>答案回顾</h3><div id="review" class="review-list"></div></div>
+  </section>
+  <footer>电子系反义词趣味测评</footer>
+</main>
+<script>
+const questions = [
+  {w:"收敛",daily:"放肆",pro:"发散"},
+  {w:"感性",daily:"理性",pro:"容性"},
+  {w:"衰减",daily:"增加",pro:"振荡"},
+  {w:"连续",daily:"间断",pro:"离散"},
+  {w:"电源",daily:"电器",pro:"负载"},
+  {w:"激励",daily:"打击",pro:"响应"},
+  {w:"传输",daily:"接收",pro:"辐射"},
+  {w:"匹配",daily:"不合",pro:"反射"},
+  {w:"生成",daily:"消失",pro:"鉴别"},
+  {w:"交流",daily:"隔绝",pro:"直流"},
+  {w:"独立",daily:"依赖",pro:"受控"},
+  {w:"自由",daily:"约束",pro:"强迫"},
+  {w:"模拟",daily:"真实",pro:"数字"},
+  {w:"相关",daily:"无关",pro:"卷积"},
+  {w:"导体",daily:"绝缘体",pro:"介质"}
+];
+let index=0,score=0,selected=null,answers=[];
+const $=id=>document.getElementById(id);
+function start(){index=0;score=0;selected=null;answers=[];$("intro").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");render();}
+function render(){
+ const q=questions[index];selected=null;
+ $("counter").textContent=`第 ${index+1} 题 / 共 ${questions.length} 题`;
+ $("answered").textContent=`已作答 ${answers.length} 题`;
+ $("progress").style.width=`${index/questions.length*100}%`;
+ $("word").textContent=q.w;
+ const choices=[{text:q.daily,correct:false},{text:q.pro,correct:true}];
+ if(Math.random()<.5)choices.reverse();
+ $("options").innerHTML="";
+ choices.forEach(choice=>{
+   const b=document.createElement("button");b.className="option";b.type="button";b.textContent=choice.text;
+   b.addEventListener("click",()=>{
+     selected=choice;
+     [...$("options").children].forEach(x=>x.classList.remove("selected"));
+     b.classList.add("selected");$("next").disabled=false;
+   });
+   $("options").appendChild(b);
+ });
+ $("next").disabled=true;
+ $("next").textContent=index===questions.length-1?"查看结果":"下一题";
+}
+function advance(){
+ if(!selected)return;
+ const q=questions[index];const ok=selected.correct;
+ if(ok)score++;
+ answers.push({w:q.w,chosen:selected.text,correct:q.pro,ok});
+ index++;
+ if(index<questions.length)render();else finish();
+}
+function finish(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ let medal,rank,desc;
+ if(score>=12){medal="🐟";rank="腌制鱼骨";desc="你的专业反射弧已经腌入味了。看到日常词汇，脑内自动调用电子信息知识库。";}
+ else if(score>=8){medal="🎓";rank="电子学生";desc="专业训练已经留下了清晰的条件反射。你已经能从日常词汇里识别出电子系的另一套语义。";}
+ else{medal="🌱";rank="普通人";desc="你的日常语言系统运行良好，尚未被电子专业完全接管。";}
+ $("medal").textContent=medal;$("rank").textContent=rank;$("desc").textContent=desc;
+ $("score").textContent=score;$("scorebar").style.width=`${score/questions.length*100}%`;
+ $("review").innerHTML="";
+ answers.forEach((a,i)=>{
+   const div=document.createElement("div");div.className="review-item";
+   const left=document.createElement("span");left.textContent=`${i+1}. ${a.w}：${a.chosen}`;
+   const right=document.createElement("span");right.className="review-icon";right.textContent=a.ok?"⚡":"👤";right.setAttribute("aria-label",a.ok?"电":"人");
+   div.append(left,right);$("review").appendChild(div);
+ });
+}
+$("start").addEventListener("click",start);
+$("next").addEventListener("click",advance);
+$("retry").addEventListener("click",()=>{$("result").classList.add("hidden");$("intro").classList.remove("hidden");});
+</script>
+</body>
+</html>

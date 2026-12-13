@@ -1,0 +1,18 @@
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/tools/",
+      "destination": "https://eeti-dacg.oss-cn-beijing.aliyuncs.com/tools/index.html"
+    },
+    {
+      "source": "/tools/:tool/",
+      "destination": "https://eeti-dacg.oss-cn-beijing.aliyuncs.com/tools/:tool/index.html"
+    },
+    {
+      "source": "/tools/:path*",
+      "destination": "https://eeti-dacg.oss-cn-beijing.aliyuncs.com/tools/:path*"
+    }
+  ]
+}

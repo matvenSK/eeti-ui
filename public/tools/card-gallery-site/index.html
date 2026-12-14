@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1ea">
+<title>纸上实验室 · 卡牌作品集</title>
+<style>
+:root{--bg:#f4f1ea;--paper:#fffdf8;--ink:#172b3a;--muted:#65717a;--line:#d9d7ce;--blue:#176da1;--orange:#d97832;--green:#387d62;--shadow:0 18px 55px rgba(26,42,52,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.6}
+a{color:inherit}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{padding:26px 0;border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.08em;font-size:14px}.brand span{color:var(--blue)}.navlinks{display:flex;gap:22px;font-size:13px;color:var(--muted)}.navlinks a{text-decoration:none}.navlinks a:hover{color:var(--blue)}
+.hero{padding:84px 0 66px;display:grid;grid-template-columns:1.2fr .8fr;gap:44px;align-items:center}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--blue);font-weight:800}.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.055em;margin:18px 0 22px;font-weight:850}.hero h1 em{font-style:normal;color:var(--blue)}.hero p{max-width:610px;color:#53616a;font-size:17px;margin:0}.hero-note{border-left:2px solid var(--orange);padding:12px 0 12px 20px;color:#58656d;font-size:14px}.hero-note strong{display:block;color:var(--ink);font-size:15px;margin-bottom:6px}
+.hero-art{position:relative;min-height:280px;display:flex;align-items:center;justify-content:center}.fan{position:relative;width:330px;height:245px}.fan img{position:absolute;width:154px;border:1px solid #d6d7d3;border-radius:9px;box-shadow:0 12px 30px #1a2a3a20;background:white}.fan img:nth-child(1){left:10px;top:48px;transform:rotate(-13deg)}.fan img:nth-child(2){left:87px;top:20px;transform:rotate(-2deg)}.fan img:nth-child(3){left:164px;top:48px;transform:rotate(11deg)}.hero-stamp{position:absolute;right:0;bottom:2px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:3px;font-size:11px;letter-spacing:.12em;transform:rotate(-4deg)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:20px 0 22px}.section-head h2{font-size:27px;letter-spacing:-.03em;margin:0}.section-head p{margin:0;color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.filter{border:1px solid var(--line);background:transparent;color:#59656d;padding:8px 14px;border-radius:99px;font:inherit;font-size:12px;cursor:pointer}.filter.active,.filter:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.deck{background:var(--paper);border:1px solid #e0ded6;border-radius:10px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}.deck:hover{transform:translateY(-4px);box-shadow:0 22px 60px #1a2a3a16}.preview{height:235px;background:#e9e8e2;overflow:hidden;position:relative;cursor:zoom-in}.preview img{width:100%;height:100%;object-fit:cover;object-position:center}.preview .tag{position:absolute;left:15px;top:14px;background:#fffdf0eF;padding:6px 9px;border-radius:3px;font-size:10px;letter-spacing:.08em;font-weight:800}.deck-body{padding:22px 22px 20px;display:flex;flex-direction:column;flex:1}.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}.status{font-size:10px;font-weight:800;letter-spacing:.06em;padding:5px 8px;border-radius:3px;background:#e7f1ec;color:#28664d}.status.pending{background:#f7eadc;color:#9a5727}.deck h3{font-size:23px;letter-spacing:-.035em;margin:13px 0 8px}.deck p{font-size:13px;color:#5c6870;margin:0 0 17px;min-height:62px}.stats{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}.stats span{border:1px solid #e4e1d8;border-radius:3px;padding:5px 8px;font-size:11px;color:#59656d}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:white;padding:10px 13px;border-radius:4px;font-size:12px;font-weight:700;cursor:pointer}.btn:hover{background:var(--blue);border-color:var(--blue)}.btn.secondary{background:transparent;color:var(--ink)}.btn.secondary:hover{background:#edf2f3}.btn.disabled{opacity:.45;pointer-events:none}
+.details{margin-top:15px;border-top:1px solid #e8e5dc;padding-top:12px}.details summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--blue);list-style:none}.details summary::-webkit-details-marker{display:none}.details summary:after{content:"＋";float:right}.details[open] summary:after{content:"－"}.details .rule{font-size:12px;color:#59656d;padding-top:10px}.rule ul{padding-left:18px;margin:8px 0}.rule li{margin:4px 0}
+.shelf{padding:76px 0 70px}.about{display:grid;grid-template-columns:1fr 1fr;gap:26px}.about-card{background:#e9e6dd;border-radius:8px;padding:27px}.about-card h3{font-size:19px;margin:0 0 10px}.about-card p{font-size:13px;color:#59656d;margin:0}.about-card.dark{background:var(--ink);color:#f6f4ed}.about-card.dark p{color:#c5d0d4}.about-card .num{font-size:38px;line-height:1;font-weight:850;color:#d58a4e;margin-bottom:15px}
+footer{border-top:1px solid var(--line);padding:25px 0 38px;color:#778087;font-size:11px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:#0b1720df;display:none;align-items:center;justify-content:center;padding:24px;z-index:10}.modal.open{display:flex}.modal img{max-width:min(94vw,1200px);max-height:88vh;object-fit:contain;box-shadow:0 20px 80px #0008}.close{position:absolute;top:20px;right:24px;color:white;font-size:28px;background:none;border:0;cursor:pointer}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:60px 0 44px;gap:20px}.hero-art{min-height:220px}.fan{transform:scale(.82)}.grid{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.navlinks{gap:12px}}
+@media(max-width:580px){.wrap{width:min(100% - 28px,1160px)}.navlinks{display:none}.hero h1{font-size:46px}.hero p{font-size:15px}.grid{grid-template-columns:1fr}.preview{height:220px}.section-head{display:block}.section-head p{margin-top:6px}.deck p{min-height:0}.hero-art{min-height:190px}.fan{transform:scale(.72);transform-origin:center}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><div class="brand">PAPER<span>LAB</span> / 纸上实验室</div><nav class="navlinks"><a href="#collections">作品目录</a><a href="#about">关于项目</a><a href="#downloads">下载说明</a></nav></div></header>
+<main>
+<section class="wrap hero">
+ <div><div class="eyebrow">A small collection of playable ideas</div><h1>把专业知识，<br><em>做成一副牌。</em></h1><p>从电子系课程梗到处理器指令，从课堂记忆到桌面游戏。这里收录一些把知识、规则和一点点恶趣味揉在一起的卡牌设计。</p></div>
+ <div class="hero-art"><div class="fan"><img src="assets/ee-courses-preview.webp" alt=""><img src="assets/mips-uno-preview.webp" alt=""><img src="assets/general-courses-preview.webp" alt=""></div><div class="hero-stamp">DESIGNED TO PLAY</div></div>
+</section>
+<section class="wrap" id="collections">
+ <div class="section-head"><div><div class="eyebrow">The collection</div><h2>卡牌作品</h2></div><p>牌面预览 · 玩法介绍 · 文件下载</p></div>
+ <div class="filters"><button class="filter active" data-filter="all">全部作品</button><button class="filter" data-filter="ready">规则已整理</button><button class="filter" data-filter="pending">规则待完善</button></div>
+ <div class="grid">
+  <article class="deck" data-status="ready">
+   <div class="preview" data-img="assets/ee-courses-preview.webp"><img src="assets/ee-courses-preview.webp" alt="电子系必修课卡牌全套牌面预览"><span class="tag">01 / COURSE UNO</span></div>
+   <div class="deck-body"><div class="meta"><span>电子系 · 课程主题</span><span class="status">规则已整理</span></div><h3>电子系必修课卡牌</h3><p>继承 UNO 的出牌框架，把核心课程、学分和课程体验写进功能牌。课程技能不是装饰——它们真的会改变牌局。</p><div class="stats"><span>128 张</span><span>24 种课程技能</span><span>UNO 改编</span></div>
+    <div class="actions"><a class="btn" href="downloads/电子系必修课卡牌_牌面文件.zip" download>下载牌面 ZIP</a><a class="btn secondary" href="downloads/电子系必修课卡牌_规则说明.docx" download>规则 DOCX</a></div>
+    <details class="details"><summary>玩法简介</summary><div class="rule"><ul><li>5 种普通花色 ABCDF，数字与字母牌按 UNO 逻辑匹配；另有 I、W、P 特殊牌。</li><li>每位玩家开局摸 7 或 8 张；无合适牌时摸牌，再决定出牌或跳过。</li><li>课程牌通常需要与常规牌同时打出，按牌面技能执行；目标是尽快出完手牌。</li><li>课程技能覆盖换手牌、额外弃牌、改变方向、指定下家、摸牌惩罚等。</li></ul><p>完整规则与 24 种课程技能见规则文件。</p></div></details>
+   </div>
+  </article>
+  <article class="deck" data-status="ready">
+   <div class="preview" data-img="assets/general-courses-preview.webp"><img src="assets/general-courses-preview.webp" alt="一般课程卡牌全套牌面预览"><span class="tag">02 / GENERAL COURSES</span></div>
+   <div class="deck-body"><div class="meta"><span>课程主题 · 扩展系列</span><span class="status">规则已整理</span></div><h3>一般课程 UNO</h3><p>以 A、B、C、D、F 五种课程等级为基础，在 UNO 的匹配与出牌框架中加入选课、重修、缓考和成绩变化等机制。</p><div class="stats"><span>78 张牌</span><span>5 种课程等级</span><span>UNO 改编</span></div>
+    <div class="actions"><a class="btn" href="downloads/一般课程卡牌_牌面文件.zip" download>下载牌面 ZIP</a><a class="btn secondary" href="downloads/一般课程UNO_规则说明.pdf" download>规则 PDF</a></div>
+    <details class="details"><summary>玩法介绍</summary><div class="rule"><p>玩家轮流出牌，普通牌需要与弃牌堆顶牌的课程等级或牌面点数／字母相同；没有合法牌时摸牌。目标是尽快出完手牌，剩最后一张时别忘了喊 UNO。</p><ul><li><b>J、Q、K：</b>分别用于跳过下家、反转出牌方向，以及额外弃掉同课程等级的牌。</li><li><b>W、I、P：</b>特殊等级牌。W 和 I 沿用上一张牌的课程等级；P 可以指定下一次出牌所需的课程等级。</li><li><b>特殊效果：</b>摸牌惩罚、改变课程等级、转交手牌、取消上一位玩家尚未结算完的技能等，都对应着牌面上的课程梗。</li><li><b>等级循环：</b>A → B → C → D → F → A；I9 和 I0 分别让下一次出牌等级下降或上升一级。</li></ul><p>完整牌面效果、结算顺序和特殊情况见规则 PDF。</p></div></details>
+   </div>
+  </article>
+  <article class="deck" data-status="ready">
+   <div class="preview" data-img="assets/mips-uno-preview.webp"><img src="assets/mips-uno-preview.webp" alt="MIPS UNO 全套牌面预览"><span class="tag">03 / MIPS-UNO</span></div>
+   <div class="deck-body"><div class="meta"><span>计算机组成 · 指令主题</span><span class="status">规则已整理</span></div><h3>MIPS-UNO</h3><p>格雷码状态转移 × MIPS 指令牌。基础牌是 4 位状态，功能牌则直接执行指令，让每一次出牌都改变当前状态。</p><div class="stats"><span>74 张</span><span>16 种状态牌</span><span>13 种指令牌</span></div>
+    <div class="actions"><a class="btn" href="downloads/MIPS-UNO_印刷稿.pdf" download>下载印刷 PDF</a><a class="btn secondary" href="downloads/MIPS-UNO_单张牌面PNG.zip" download>单张 PNG</a></div>
+    <details class="details"><summary>玩法简介</summary><div class="rule"><ul><li>开局洗匀全部牌并发给玩家，不设摸牌堆，牌组数量固定。</li><li>基础牌必须与当前牌汉明距离为 1；功能牌不受格雷码匹配限制，执行后更新状态。</li><li>功能牌包括加减、移位、按位运算、跳过、清空、栈操作与跳转。</li><li>只能打出当前情形下合法且可执行的牌；无合法牌时过牌。先打完手牌者获胜。</li></ul><p><a href="downloads/MIPS-UNO_规则说明.pdf" download>另下载：MIPS-UNO 规则说明 PDF</a></p><p>印刷稿按标准扑克尺寸 63 × 88 mm 设计，PDF 页面含 3 mm 出血与裁切标记；下单前请与厂商模板核对。</p></div></details>
+   </div>
+  </article>
+    <article class="deck" data-status="pending">
+   <div class="preview" style="display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#14263b,#17617b);color:#f8f5ed;cursor:default"><div style="text-align:center;padding:24px"><div style="font-size:11px;letter-spacing:.2em;color:#8bd0dc">04 / IN DEVELOPMENT</div><div style="font-size:34px;font-weight:850;letter-spacing:-.04em;margin:12px 0">通信三国杀</div><div style="font-size:11px;opacity:.75">尚未完成</div></div><span class="tag">IN DEVELOPMENT</span></div>
+   <div class="deck-body"><div class="meta"><span>待整理项目</span><span class="status pending">开发中</span></div><h3>通信三国杀</h3><p>项目仍在设计中，玩法与规则尚未整理完成，暂不提供详细介绍。</p><div class="stats"><span>开发中</span><span>规则未完成</span></div>
+    <div class="actions"><a class="btn secondary" href="communication-three-kingdoms.html">查看项目状态</a></div>
+   </div>
+  </article>
+ </div>
+</section>
+<section class="wrap shelf" id="about">
+ <div class="section-head"><div><div class="eyebrow">Behind the cards</div><h2>不只是把知识印在牌上</h2></div></div>
+ <div class="about">
+  <div class="about-card"><div class="num">01</div><h3>把知识变成机制</h3><p>课程学分、格雷码汉明距离、MIPS 指令……尽量让主题不只停留在牌面文案，而是成为玩家必须理解和利用的规则。</p></div>
+  <div class="about-card dark"><div class="num">02</div><h3>边玩边迭代</h3><p>这里展示的是当前已经整理出的版本。规则尚未定稿的系列会明确标记；试玩后可能继续调整，下载文件也会随版本更新。</p></div>
+ </div>
+</section>
+<section class="wrap" id="downloads" style="padding:0 0 72px">
+ <div class="section-head"><div><div class="eyebrow">Download notes</div><h2>下载与使用</h2></div></div>
+ <div style="font-size:13px;color:#59656d;max-width:780px">
+  <p>ZIP 文件包含对应牌面的单张图片；PDF 为可供查看或送印沟通的文件。不同印刷厂对出血、圆角、安全区和拼版格式的要求可能不同，请下单前自行核对。</p>
+  <p>本页面是作品目录，不代表所有系列均已完成。一般课程 UNO 已提供规则 PDF；通信三国杀仍在设计中，暂未发布玩法介绍与规则。</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap foot"><span>纸上实验室 · 卡牌作品集</span><span>由兴趣驱动，持续更新。</span></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="牌面预览"><button class="close" aria-label="关闭">×</button><img src="" alt="放大预览"></div>
+<script>
+const filters=[...document.querySelectorAll('.filter')], decks=[...document.querySelectorAll('.deck')];
+filters.forEach(b=>b.addEventListener('click',()=>{filters.forEach(x=>x.classList.toggle('active',x===b));const f=b.dataset.filter;decks.forEach(d=>d.hidden=!(f==='all'||d.dataset.status===f));}));
+const modal=document.getElementById('modal'), modalImg=modal.querySelector('img');
+document.querySelectorAll('.preview').forEach(p=>p.addEventListener('click',()=>{modalImg.src=p.dataset.img;modal.classList.add('open')}));
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.classList.contains('close'))modal.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+</script>
+</body></html>

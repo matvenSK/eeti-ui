@@ -126,8 +126,8 @@ function advance(){
 function finish(){
  $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
  let medal,rank,desc;
- if(score>=12){medal="🐟";rank="腌制鱼骨";desc="你的专业反射弧已经腌入味了。看到日常词汇，脑内自动调用电子信息知识库。";}
- else if(score>=8){medal="🎓";rank="电子学生";desc="专业训练已经留下了清晰的条件反射。你已经能从日常词汇里识别出电子系的另一套语义。";}
+ if(score>=10){medal="🐟";rank="腌制鱼骨";desc="你的专业反射弧已经腌入味了。看到日常词汇，脑内自动调用电子信息知识库。";}
+ else if(score>=5){medal="🎓";rank="电子学生";desc="专业训练已经留下了清晰的条件反射。你已经能从日常词汇里识别出电子系的另一套语义。";}
  else{medal="🌱";rank="普通人";desc="你的日常语言系统运行良好，尚未被电子专业完全接管。";}
  $("medal").textContent=medal;$("rank").textContent=rank;$("desc").textContent=desc;
  $("score").textContent=score;$("scorebar").style.width=`${score/questions.length*100}%`;

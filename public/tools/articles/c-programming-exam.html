@@ -1,0 +1,3196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="从开发环境、语法基础到函数、指针、数组、结构体与常见算法的复习整理。">
+<title>计算机程序设计期末机考知识概要 · 孟芳邻的资料库</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">孟芳邻的资料库</a><a class="back" href="index.html">← Articles</a></header>
+<div class="reading-layout">
+<main class="article">
+<div class="article-meta"><span>C 语言 · 考试复习</span><span>未注明</span></div>
+<h1 class="page-title">计算机程序设计期末机考知识概要</h1>
+<p class="dek">从开发环境、语法基础到函数、指针、数组、结构体与常见算法的复习整理。</p>
+<div class="article-body"><h1 id="计算机程序设计-期末机考-知识概要">计算机程序设计 期末机考
+知识概要</h1>
+<h1 class="TOC-Heading" id="目录">目录</h1>
+<p><a href="#计算机程序设计-期末机考-知识概要">计算机程序设计 期末机考
+知识概要 <span>1</span></a></p>
+<p><a href="#零visual-studio-2012的基本使用">零、Visual Studio
+2012的基本使用 <span>3</span></a></p>
+<p><a href="#新建代码">0.1 新建代码 <span>3</span></a></p>
+<p><a href="#编辑代码">0.2 编辑代码 <span>3</span></a></p>
+<p><a href="#编译程序">0.3 编译程序 <span>3</span></a></p>
+<p><a href="#常见报错">0.4 常见报错 <span>3</span></a></p>
+<p><a href="#程序调试">0.5 程序调试 <span>4</span></a></p>
+<p><a href="#程序运行">0.6 程序运行 <span>5</span></a></p>
+<p><a href="#常见错误">0.7 常见错误 <span>5</span></a></p>
+<p><a href="#一c语言程序最基本的格式">一、C语言程序最基本的格式
+<span>6</span></a></p>
+<p><a href="#示例插入处为自定义部分">1.1 示例（“插入”处为自定义部分）
+<span>6</span></a></p>
+<p><a href="#语句">1.2 语句 <span>6</span></a></p>
+<p><a href="#注释">1.3 注释 <span>6</span></a></p>
+<p><a href="#缩进">1.4 缩进 <span>6</span></a></p>
+<p><a href="#匈牙利命名法">1.5 匈牙利命名法 <span>6</span></a></p>
+<p><a href="#二数据类型"><mark>二、数据类型</mark>
+<span>6</span></a></p>
+<p><a href="#数据类型一览">2.1 数据类型一览 <span>6</span></a></p>
+<p><a href="#数的表示">2.2 数的表示 <span>7</span></a></p>
+<p><a href="#常量">2.3 常量 <span>7</span></a></p>
+<p><a href="#符号常量">2.4 符号常量 <span>8</span></a></p>
+<p><a href="#常变量">2.5 常变量 <span>8</span></a></p>
+<p><a href="#类别转换">2.6 类别转换 <span>8</span></a></p>
+<p><a href="#三常见运算符"><mark>三、常见运算符</mark>
+<span>8</span></a></p>
+<p><a href="#多个运算符时的使用原则">3.1 多个运算符时的使用原则
+<span>8</span></a></p>
+<p><a href="#一些相关概念">3.2 一些相关概念 <span>8</span></a></p>
+<p><a href="#常见简单运算符列表">3.3 常见简单运算符列表
+<span>8</span></a></p>
+<p><a href="#四输入函数的使用"><mark>四、输入函数的使用</mark>
+<span>10</span></a></p>
+<p><a href="#格式化输入scanf">4.1 格式化输入scanf
+<span>10</span></a></p>
+<p><a href="#字符输入getchar">4.2 字符输入getchar
+<span>10</span></a></p>
+<p><a href="#字符输入getch">4.3 字符输入getch <span>10</span></a></p>
+<p><a href="#字符串输入gets">4.4 字符串输入gets <span>10</span></a></p>
+<p><a href="#五输出函数的使用">五、输出函数的使用
+<span>10</span></a></p>
+<p><a href="#格式化输出printf">5.1 格式化输出printf
+<span>11</span></a></p>
+<p><a href="#字符输出putchar">5.2 字符输出putchar
+<span>11</span></a></p>
+<p><a href="#字符串输出puts">5.3 字符串输出puts <span>11</span></a></p>
+<p><a href="#六选择结构">六、选择结构 <span>11</span></a></p>
+<p><a href="#if语句">6.1 if语句 <span>11</span></a></p>
+<p><a href="#条件表达式">6.2 条件表达式 <span>11</span></a></p>
+<p><a href="#switch语句">6.3 switch语句 <span>12</span></a></p>
+<p><a href="#七循环结构">七、循环结构 <span>12</span></a></p>
+<p><a href="#循环的调控语句">7.1 循环的调控语句 <span>12</span></a></p>
+<p><a href="#while事件控制当型循环语句">7.2 while事件控制当型循环语句
+<span>12</span></a></p>
+<p><a href="#do-while事件控制直到型循环语句">7.3
+do-while事件控制直到型循环语句 <span>12</span></a></p>
+<p><a href="#for计数控制当型循环语句">7.4 for计数控制当型循环语句
+<span>12</span></a></p>
+<p><a href="#八其它简单的常用库函数">八、其它简单的常用库函数
+<span>12</span></a></p>
+<p><a href="#数学函数">8.1 数学函数 <span>12</span></a></p>
+<p><a href="#时间函数">8.2 时间函数 <span>13</span></a></p>
+<p><a href="#随机函数">8.3 随机函数 <span>14</span></a></p>
+<p><a href="#字符函数">8.4 字符函数 <span>14</span></a></p>
+<p><a href="#字符串函数">8.5 字符串函数 <span>14</span></a></p>
+<p><a href="#九一些简单的算法">九、一些简单的算法
+<span>14</span></a></p>
+<p><a href="#求迭代多次的结果递推法">9.1 求迭代多次的结果——递推法
+<span>14</span></a></p>
+<p><a href="#求符合条件的情况穷举法">9.2 求符合条件的情况——穷举法
+<span>15</span></a></p>
+<p><a href="#比大小打擂台法">9.3 比大小——打擂台法
+<span>15</span></a></p>
+<p><a href="#判断是否为质数">9.4 判断是否为质数 <span>15</span></a></p>
+<p><a href="#求最大公约数辗转相除法">9.5 求最大公约数——辗转相除法
+<span>15</span></a></p>
+<p><a href="#得到随机数">9.6 得到随机数 <span>16</span></a></p>
+<p><a href="#交换位置">9.7 交换位置 <span>16</span></a></p>
+<p><a href="#十ascii码">十、ASCII码 <span>16</span></a></p>
+<p><a href="#ascii码分配规律">10.1 ASCII码分配规律
+<span>16</span></a></p>
+<p><a href="#ascii码总表">10.2 ASCII码总表 <span>16</span></a></p>
+<p><a href="#ascii码查询程序">10.3 ASCII码查询程序
+<span>19</span></a></p>
+<p><a href="#十一变量存储类型">十一、变量存储类型
+<span>19</span></a></p>
+<p><a href="#动态区栈区变量">11.1 动态区（栈区）变量
+<span>19</span></a></p>
+<p><a href="#动态区堆区变量">11.2 动态区（堆区）变量
+<span>19</span></a></p>
+<p><a href="#静态区变量">11.3 静态区变量 <span>19</span></a></p>
+<p><a href="#十二函数">十二、函数 <span>19</span></a></p>
+<p><a href="#函数的定义">12.1 函数的定义 <span>19</span></a></p>
+<p><a href="#函数的声明">12.2 函数的声明 <span>19</span></a></p>
+<p><a href="#函数的调用">12.3 函数的调用 <span>20</span></a></p>
+<p><a href="#函数参数的传递">12.4 函数参数的传递 <span>20</span></a></p>
+<p><a href="#函数的返回值">12.5 函数的返回值 <span>20</span></a></p>
+<p><a href="#函数存储类型">12.6 函数存储类型 <span>20</span></a></p>
+<p><a href="#函数指针">12.7 函数指针 <span>20</span></a></p>
+<p><a href="#递归调用">12.8 递归调用 <span>20</span></a></p>
+<p><a href="#排序算法">12.9 排序算法 <span>20</span></a></p>
+<p><a href="#十三指针和数组">十三、指针和数组 <span>22</span></a></p>
+<p><a href="#指针变量概念">13.1 指针变量概念 <span>22</span></a></p>
+<p><a href="#指针变量操作">13.2 指针变量操作 <span>22</span></a></p>
+<p><a href="#变量访问方式">13.3 变量访问方式 <span>23</span></a></p>
+<p><a href="#数组基本操作">13.4 数组基本操作 <span>23</span></a></p>
+<p><a href="#数组退化为指针">13.5 数组退化为指针 <span>23</span></a></p>
+<p><a href="#一维数组元素值的表示">13.6 一维数组元素值的表示
+<span>23</span></a></p>
+<p><a href="#二维数组元素值的表示">13.7 二维数组元素值的表示
+<span>23</span></a></p>
+<p><a href="#空指针">13.8 空指针 <span>24</span></a></p>
+<p><a href="#指针变量定义的相关模糊表述一览">13.9
+指针变量定义的相关模糊表述一览 <span>24</span></a></p>
+<p><a href="#十四结构体">十四、结构体 <span>24</span></a></p>
+<p><a href="#结构体类型的申明变量定义和初始化方法">14.1
+结构体类型的申明、变量定义和初始化方法 <span>24</span></a></p>
+<p><a href="#结构体类型变量存储规则">14.2 结构体类型变量存储规则
+<span>24</span></a></p>
+<p><a href="#结构体变量的引用">14.3 结构体变量的引用
+<span>24</span></a></p>
+<p><a href="#结构体的意义">14.4 结构体的意义 <span>25</span></a></p>
+<p><a href="#链表">14.5 链表 <span>25</span></a></p>
+<p><a href="#十五其它自定义变量类型">十五、其它自定义变量类型
+<span>25</span></a></p>
+<p><a href="#枚举类型">15.1 枚举类型 <span>25</span></a></p>
+<p><a href="#定义类型别名">15.2 定义类型别名 <span>25</span></a></p>
+<h2 id="零visual-studio-2012的基本使用">零、Visual Studio
+2012的基本使用</h2>
+<p><em><mark><u><strong>注</strong>：Visual Studio
+2008可能略有出入！</u></mark></em></p>
+<h3 id="新建代码">0.1 新建代码</h3>
+<p><strong>第一步-新建文件</strong>：（起始页-开始）新建项目-（选择）空项目、修改文件名-确定；</p>
+<p><strong>第二步-新建代码</strong>：（右键左栏）源文件-添加-新建项-修改名称（<em><strong><u>把.cpp改成.c</u></strong></em>）-添加；</p>
+<p><strong>第三步-修改页面格式</strong>：（顶栏）工具-选项-（左栏）环境-字体和颜色-修改为自己习惯的格式；</p>
+<h3 id="编辑代码"> 0.2 编辑代码</h3>
+<p><strong>缩进</strong>：左大括号回车自动增加缩进，右大括号自动取消缩进，也可以手动tab键增加缩进；</p>
+<p><strong>红色波浪线</strong>：随时显示可能的输入错误，修改正确或打完整个代码会自动消失；</p>
+<p><strong>提示框</strong>：如果想用提示框中的函数名/变量名，需要先按↑/↓进入选择，然后选择到再回车；</p>
+<h3 id="编译程序"> 0.3 编译程序</h3>
+<p><strong>操作</strong>：（顶栏）绿三角（本地windows调试器）自动开始保存、编译、运行；</p>
+<p><strong>报错</strong>：弹出“发生生成错误……”窗口，选择否，<strong>底栏选择错误列表</strong>，双击错误可定位；</p>
+<p><strong>结束</strong>：在运行界面退出或在程序页面顶栏选择红色方形；</p>
+<h3 id="常见报错"> 0.4 常见报错</h3>
+<p><strong>原则</strong>：一般按照报错的提示进行修改，但是报错提示的内容和位置可能不准确！</p>
+<p><strong>事实</strong>：同一个错误可能每次报错情况不一样，且可能不报错；一个错误可能导致连带多条报错！</p>
+<p><strong>一些常见报错可能的原因</strong>：</p>
+<p><strong>C1075与{匹配前文件结束</strong>：某处漏打}；</p>
+<p><strong>C2008宏定义中的意外</strong>：宏定义的格式错误；</p>
+<p><strong>C2015常量中字符太多</strong>：把双引号打成单引号；</p>
+<p><strong>C2054在main之后应输入(</strong>：情况可能复杂——</p>
+<blockquote>
+<p><u>情形1：</u>main之后忘记打小括号了；</p>
+<p><u>情形2：</u>结构体申明没打最后一个分号或结构体类型没写struct；</p>
+</blockquote>
+<p><strong>C2059语法错误符号</strong>：情况可能复杂——</p>
+<blockquote>
+<p><u>情形1：</u>把python的语言习惯代入了C；</p>
+<p><u>情形2：</u>或把变量名/函数名起成了保留字；</p>
+<p><u>情形3：</u>结构体类型申明或使用时语法错误；</p>
+</blockquote>
+<p><strong>C2061语法错误标识符</strong>：情况可能复杂——</p>
+<blockquote>
+<p><u>情形1：</u>需要用()的地方没有打小括号；</p>
+<p><u>情形2：</u>（如果后面还跟了一长串报错）结构体类型使用时未在前面声明struct；</p>
+<p><strong>C2065未声明的标识符</strong>：报错会提示哪个“标识符”出现了问题——</p>
+<p><u>情形1：</u>变量没有定义或者在定义前已经使用了；</p>
+<p><u>情形2：</u>变量名打错了；</p>
+<p><u>情形3：</u>使用了全角的标点符号；</p>
+<p><u>情形4：</u>运算符或结构性单词打错了；</p>
+<p><u>情形5：</u>函数没有声明；</p>
+<p><u>情形6：</u>结构体申明没有打最后一个分号；</p>
+</blockquote>
+<p><strong>C2106左操作数必须为左值</strong>：赋值运算符=左右的变量类型不匹配——</p>
+<p><u>情形1：</u>指针变量赋值为值或数据变量赋值为指针；</p>
+<p><u>情形2：</u>指针变量的数据类型不对应（可以通过强制转换解决）；</p>
+<p><u>情形3：</u>结构体分量的理解错误导致不不对应；</p>
+<p><u>情形4：</u>试图修改常变量或常量；</p>
+<p><u>情形5：</u>==写成了=；</p>
+<p><strong>C2114左侧指针；需要右侧的整数值</strong>：复合赋值运算符操作于指针也需要右侧为整数；</p>
+<blockquote>
+<p><strong>C2143语法错误缺少符号在类型前</strong>：情况可能复杂——</p>
+<p><u>情形1：</u>在本行或（一般是）上一行报错位置漏打了这个符号；</p>
+<p><u>情形2：</u>有的时候在for的()里定义函数不被承认，需提前定义变量之后再在for()里使用；</p>
+<p><u>情形3：</u>有的时候编译器会要求所有变量的定义都发生在函数的最开始；</p>
+<p><u>情形4：</u>符号常量定义的时候多打了分号；</p>
+<p><strong>C2146语法错误缺少符号在变量前</strong>：在该行漏打了这个符号；</p>
+</blockquote>
+<p><strong>C2181没有匹配if的非法else</strong>：某处漏打}或if语句的结构打错了；</p>
+<p><strong>C2231左操作数指向struct，使用-&gt;</strong>：.和*运算优先级搞错了，需要添加括号；</p>
+<p><strong>C2297非法，右操作数包含某某类型</strong>：复合赋值运算符需要右侧数为整数；</p>
+<p><strong>C2371重定义不同基类型</strong>：函数没有声明；</p>
+<p><strong>C2440无法从某指针类型转换为某类型</strong>：赋值运算符=一侧是指针一侧不是指针；</p>
+<blockquote>
+<p><strong>C4013某某函数未定义</strong>：报错会提示哪个函数出现了问题——</p>
+<p><u>情形1：</u>没有包含运用该函数需要的头文件；</p>
+<p><u>情形2：</u>没有定义或声明这个函数就使用了；</p>
+<p><u>情形3：</u>函数名打错了；</p>
+</blockquote>
+<p><strong>C4716必须返回一个值</strong>：函数体没有写return；</p>
+<p><strong>LNK2019
+无法解析的外部符号</strong>：函数名不存在或未声明或打错了；</p>
+<p><strong>运行过程中出现弹窗</strong>：</p>
+<blockquote>
+<p><u><strong>操作</strong>：中断→顶栏红色方形→（右上角如果有紫色的文件显示就关掉）→修改程序</u>；</p>
+</blockquote>
+<p><strong>Run-Time Check Failure #2 - Stack around the variable '***'
+was corrupted.</strong>：scanf%后变量格式错误；</p>
+<blockquote>
+<p><strong>Run-Time Check Failure #3 - The variable '***' is being used
+without being initialized.</strong>：变量未初始化——</p>
+<p><u>情形1：</u>scanf漏打&amp;；</p>
+<p><u>情形2：</u>没有对变量赋初值（或野指针），随机初值使后续运行出错；</p>
+</blockquote>
+<p><strong>0x******** (***.dll) (***.exe
+中)处有未经处理的异常</strong>：存入数据失败——</p>
+<p><u>情形1：</u>scanf漏打&amp;；</p>
+<p><u>情形2：</u>数组越界、死循环等算法错误使存入数据的地址波及到禁止使用的部分；</p>
+<p><u>情形3：</u>试图改变常变量；</p>
+<p><strong>触发了一个断点</strong>：指针运算异常，可能是某处引用错了指针；</p>
+<h3 id="程序调试"> 0.5 程序调试</h3>
+<p><strong>原则</strong>：报错不一定就准，没有报错不一定就对（算法问题）！</p>
+<p><strong>流程</strong>：选择尽可能全的多种情况进行实验，检查输出是否符合要求，若不符合，找出错误修改；</p>
+<p><strong>常见简单的调试改错方法</strong>：</p>
+<p><strong>注释法</strong>：把一些语句前面加上//变成注释，使它在检查时不运行，后续删除//恢复语句——</p>
+<p><u>情形1：</u>把已知正确的语句加上//，如果运行出错，则确定错误出现在未注释的部分；</p>
+<p><u>情形2：</u>把想检查是否出错的语句加上//，如果运行正常，则确定错误是注释的语句；</p>
+<p><strong>输出法</strong>：在各个节点添加printf，查看各处运行情况——</p>
+<p><u>情形1：</u>printf输出变量值，查看这个地方的变量是否是按照预想规律计算的；</p>
+<p><u>情形2：</u>printf输出字符串，确定发生错误的点在这一句之前还是之后；</p>
+<p><strong>断点法</strong>：设置断点检查程序运行到某步前的各变量值——</p>
+<p><u>设置断点：</u>在检测代码左侧细灰栏中点击，出现红点即为断点（编辑、调试时均可操作）；</p>
+<p><u>删除断点：</u>再次点击红点即删除（编辑、调试时均可操作）；</p>
+<p><u>调试过程：</u></p>
+<p>点击绿箭头“本地Windows调试器”开始调试；</p>
+<p>遇到断点会自动暂停，下栏返回各变量值；</p>
+<p>点击绿箭头“继续”执行直到下一个断点；</p>
+<p>点击上栏蓝箭头选择逐语句/逐过程/跳出继续缓慢调试；</p>
+<p>点击上栏红方块结束调试；</p>
+<p>遇到输入处调试界面无法操作，只能输入值并回车，此后继续；</p>
+<p><u>数据查看：</u></p>
+<p>下栏“自动窗口”和“局部变量”自动显示部分变量、数组和指针的值；</p>
+<p>数组还会在大括号中显示数组内的各值，左边的加号点开可以看到各个分量；</p>
+<p>指针会在地址后面显示指向的值；</p>
+<p>调试过程中右键代码区的变量，选择“添加监视”，可在“监视1”窗口查看；</p>
+<h3 id="程序运行"> 0.6 程序运行</h3>
+<p><strong>多道题连续验收时的保存处理方式：</strong></p>
+<p><strong>分项目保存</strong>：每道题目代码单独设一个文件保存，切换文件前记得保存代码！</p>
+<p><strong>同项目保存</strong>：两个main函数不能同时编译——</p>
+<p><u>用注释区分：</u>每个程序运行时把另一个程序开头结尾使用/*和*/注释掉；</p>
+<p><u>用属性区分：</u>右键左侧栏源文件名-选择“属性”，在“从生成中排除”中填“是”或“否”；</p>
+<h3 id="常见错误"> 0.7 常见错误</h3>
+<p><strong>野指针</strong>：指针没有指定指向地址即开始对其进行操作；</p>
+<p><strong>全局变量不修改</strong>：在函数中使用全局变量后没有恢复初值，导致再次调用时已经不是初值了；</p>
+<p><strong>循环变量重复使用</strong>：循环嵌套循环用了同一个循环变量；</p>
+<p><strong>缺少退出条件</strong>：递归或循环进入死循环；</p>
+<p><strong>变量类型错误</strong>：不注意函数返回值或指针的变量数据类型；</p>
+<p><strong>用了不还</strong>：malloc借用空间不free，或读写文件之后不fclose；</p>
+<p><strong>结构体取分量和取指针的运算优先级</strong>：.的优先级高于*，注意打括号；</p>
+<p><strong>指针变量内容搞错</strong>：到底是几级指针、指针对应空间长度是多少；</p>
+<p><strong>忘记强制转换</strong>：malloc等涉及到指针变量类型的地方类型不匹配；</p>
+<p><strong>指针/数组和一般的变量名搞混</strong>：特别出在输入输出包含字符串/数组的时候；</p>
+<p><strong>判断相等写成赋值</strong>：==写成了=；</p>
+<p><strong>未进行初始化</strong>：没有对变量赋初值或者变量的存储类型错误定义造成初值与自己所想不同；</p>
+<p><strong>字符串终止符遗漏</strong>：字符串定义空间不足或赋值错误造成末尾不存在’\0’无法正常处理；</p>
+<p><strong>分号处理错误</strong>：漏打分号或把逗号和分号搞混；</p>
+<h2 id="一c语言程序最基本的格式">一、C语言程序最基本的格式</h2>
+<h3 id="示例插入处为自定义部分"> 1.1 示例（“插入”处为自定义部分）</h3>
+<blockquote>
+<p><mark>#include&lt;stdio.h&gt;/*正常运行必需的头文件*/</mark></p>
+<p><mark>#include&lt;stdlib.h&gt;/*system pause所需的头文件*/</mark></p>
+<p><mark>#pragma
+warning(disable:4996)/*取消把输入输出函数加_s的报错*/</mark></p>
+<p><mark>/*插入其它文件、头文件的文件包含*/</mark></p>
+<p><mark>/*插入宏定义、全局变量定义或声明、函数的定义或声明*/</mark></p>
+<p><mark>int main(){/*定义主函数*/</mark></p>
+<p><mark>/*插入主函数体程序*/</mark></p>
+<p><mark>system("pause");/*使运行页面停留方便检查*/</mark></p>
+<p><mark>return
+0;/*主函数回复值，如果定义的主函数类型是void，则不写*/</mark></p>
+<p><mark>}</mark></p>
+<p><mark>/*插入全局变量的定义、函数的定义*/</mark></p>
+</blockquote>
+<h3 id="语句"> 1.2 语句</h3>
+<blockquote>
+<p><em><mark><u><strong>注</strong>：从这里开始，后续文字中的“[]”均只表示分隔，无实义，不出现在程序中；</u></mark></em></p>
+</blockquote>
+<p><strong>结构</strong>：[表达式];；</p>
+<p><strong>意义</strong>：C程序的基本单位；</p>
+<p><strong>复合语句</strong>：{[表达式1]; [表达式2]; …}——</p>
+<p><u>定义：</u>只要打花括号一般就是复合语句，即几个语句的组合，一般可以代替单个语句；</p>
+<p><u>注意：</u>复合语句中定义的变量和声明的函数只在花括号内作用，一定不要忘右括号；</p>
+<p><em><mark><u>说明：</u>从这里开始，后续文字中无特殊说明“[语句]”均包含复合语句的情形；</mark></em></p>
+<h3 id="注释"> 1.3 注释</h3>
+<p><strong>格式</strong>：/*[注释内容]*/或//[注释内容]；</p>
+<p><strong>作用</strong>：编译时直接忽略，但是可以增强可读性，便于检查；</p>
+<p><strong>位置</strong>：任意位置均可；</p>
+<h3 id="缩进"> 1.4 缩进</h3>
+<p><strong>方式</strong>：tab键插入制表符，编译器在之后的输入中也会按规律自动添加；</p>
+<p><strong>作用</strong>：编译时直接忽略，但是可以增强可读性，体现结构，便于检查；</p>
+<p><strong>位置</strong>：有无、在什么位置理论上都无所谓，但是一般使用在——</p>
+<p><u>情形1：</u>复合语句内部增加相同缩进表示同层，编译器会对大括号自动产生、结束；</p>
+<p><u>情形2：</u>选择结构else
+if太多的时候表示判断的次数，需要自己添加；</p>
+<h3 id="匈牙利命名法"> 1.5 匈牙利命名法</h3>
+<p><strong>方式</strong>：小写类型缩写+首字母大写变量/函数意义单词；</p>
+<p><strong>作用</strong>：方便一眼认出变量/函数的意思，增强可读性；</p>
+<h2 id="二数据类型"><mark>二、数据类型</mark></h2>
+<h3 id="数据类型一览"> 2.1 数据类型一览</h3>
+<p><em><u><strong>注1</strong>：占用内存空间长度为vs2012中的情形，各个编译器或有差异，但是大小关系出入不大；</u></em></p>
+<p><em><u><strong>注2</strong>：%x/%X为十六进制格式，%o为八进制格式，%e/E为指数形式格式，输出大小写同说明；</u></em></p>
+<p><em><u><strong>注3</strong>：实型的取值范围为理论上的大约取值范围，其实根本取不到；</u></em></p>
+<p><em><u><strong>注4</strong>：嫌short还是太长可以用char存储整型变量；</u></em></p>
+<p><em><u><strong>注5</strong>：bool类型在vs2012中无法使用；</u></em></p>
+<p><em><u><strong>注6</strong>：指针用整型格式输出也是差不多的，32位中长度为4B；</u></em></p>
+<p><em><u><strong>注7：</strong>指针的空间占用指保存其需要的空间，非其增量的基本长度；</u></em></p>
+<p><em><u><strong>注8：</strong>表中给出的仅为常见数据类型，C语言还可以自定义数据类型；</u></em></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 19%" />
+<col style="width: 14%" />
+<col style="width: 15%" />
+<col style="width: 10%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>大类</th>
+<th>类型</th>
+<th>关键字</th>
+<th>格式说明</th>
+<th>空间</th>
+<th>取值范围</th>
+<th>编码方式</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="7">基本类型</td>
+</tr>
+<tr class="even">
+<td rowspan="8">整型</td>
+<td>无符号短整型</td>
+<td>unsigned short</td>
+<td>%hu</td>
+<td>2B</td>
+<td>0~2^16-1</td>
+<td rowspan="8">补码</td>
+</tr>
+<tr class="odd">
+<td>短整型</td>
+<td>short</td>
+<td>%h</td>
+<td>2B</td>
+<td>-2^15~2^15-1</td>
+</tr>
+<tr class="even">
+<td>无符号整型</td>
+<td>unsigned int</td>
+<td>%u</td>
+<td>4B</td>
+<td>0~2^32-1</td>
+</tr>
+<tr class="odd">
+<td>整型</td>
+<td>int</td>
+<td>%i(%x/%X/%o)</td>
+<td>4B</td>
+<td>-2^31~2^31-1</td>
+</tr>
+<tr class="even">
+<td>无符号长整型</td>
+<td>unsigned long</td>
+<td>%lu</td>
+<td>4B</td>
+<td>0~2^32-1</td>
+</tr>
+<tr class="odd">
+<td>长整型</td>
+<td>long</td>
+<td>%ld</td>
+<td>4B</td>
+<td>-2^31~2^31-1</td>
+</tr>
+<tr class="even">
+<td>无符号超长整型</td>
+<td>unsigned __int64</td>
+<td>%I64u/%llu</td>
+<td>8B</td>
+<td>0~2^64-1</td>
+</tr>
+<tr class="odd">
+<td>超长整型</td>
+<td>__int64</td>
+<td>%I64d/%lld</td>
+<td>8B</td>
+<td>-2^63~2^63-1</td>
+</tr>
+<tr class="even">
+<td rowspan="3">实型（浮点型）</td>
+<td>单精度实型</td>
+<td>float</td>
+<td>%f(%e/%E)</td>
+<td>4B</td>
+<td>1E-37~1E38</td>
+<td rowspan="3">偏移码</td>
+</tr>
+<tr class="odd">
+<td>双精度实型</td>
+<td>double</td>
+<td>%lf(%le/%E)</td>
+<td>8B</td>
+<td>1E-307~1E308</td>
+</tr>
+<tr class="even">
+<td>长精度实型</td>
+<td>long double</td>
+<td>%llf(%lle/%llE)</td>
+<td>8B</td>
+<td>1E-307~1E308</td>
+</tr>
+<tr class="odd">
+<td>字符型</td>
+<td>字符型</td>
+<td>char</td>
+<td>%c</td>
+<td>1B</td>
+<td>0~2^8-1</td>
+<td>ASCII码</td>
+</tr>
+<tr class="even">
+<td>布尔型</td>
+<td>布尔型</td>
+<td>bool</td>
+<td>——</td>
+<td>1B</td>
+<td>0和1</td>
+<td>——</td>
+</tr>
+<tr class="odd">
+<td colspan="7">指针类型</td>
+</tr>
+<tr class="even">
+<td rowspan="3">指针</td>
+<td>一级指针</td>
+<td>[类型] *</td>
+<td rowspan="3">%p</td>
+<td>8B</td>
+<td rowspan="3">——</td>
+<td rowspan="3">二进制数</td>
+</tr>
+<tr class="odd">
+<td>n级指针</td>
+<td>[类型][n个*]</td>
+<td>8B</td>
+</tr>
+<tr class="even">
+<td>行指针</td>
+<td>[类型](*)[长度]</td>
+<td>8*[长度]B</td>
+</tr>
+<tr class="odd">
+<td colspan="7">空类型</td>
+</tr>
+<tr class="even">
+<td>空类型</td>
+<td>空类型</td>
+<td>void</td>
+<td>——</td>
+<td>0B</td>
+<td>——</td>
+<td>——</td>
+</tr>
+<tr class="odd">
+<td colspan="7">构造类型</td>
+</tr>
+<tr class="even">
+<td rowspan="3">数组</td>
+<td>一维数组</td>
+<td>[类型][[长度]]</td>
+<td rowspan="2">——</td>
+<td>[类型长]*[长度]B</td>
+<td rowspan="3">——</td>
+<td rowspan="2">与类型同</td>
+</tr>
+<tr class="odd">
+<td>二维数组</td>
+<td>[类型][[长度]] [[长度]]</td>
+<td>[类型长]*[总长]B</td>
+</tr>
+<tr class="even">
+<td>字符串</td>
+<td>char *[长度]</td>
+<td>%s</td>
+<td>[长度]B</td>
+<td>ASCII码</td>
+</tr>
+<tr class="odd">
+<td>结构体</td>
+<td>结构体</td>
+<td>struct [类型]</td>
+<td>——</td>
+<td>有关对齐</td>
+<td>——</td>
+<td>与分量同</td>
+</tr>
+<tr class="even">
+<td>共用体</td>
+<td>共用体（联合体）</td>
+<td>union [类型]</td>
+<td>——</td>
+<td>最大分量</td>
+<td>——</td>
+<td>与分量同</td>
+</tr>
+<tr class="odd">
+<td>枚举型</td>
+<td>枚举型</td>
+<td>enum [类型]</td>
+<td>——</td>
+<td>4B</td>
+<td>-2^31~2^31-1</td>
+<td>补码</td>
+</tr>
+</tbody>
+</table>
+<h3 id="数的表示"> 2.2 数的表示</h3>
+<p><em><u><strong>注</strong>：计算机不知道什么原码、反码之类的，它只知道二进制机器码！这些是方便人理解制造的！</u></em></p>
+<p><strong>原码</strong>：原数；</p>
+<p><strong>反码</strong>：正数反码和原码相同，负数反码是对原码除符号位外取反；</p>
+<p><strong>补码</strong>：整数补码和原码相同，负数补码是反码加1，规定首位为1其它位为0为最低的负数；</p>
+<p><em><u>亦即：</u>对最大的二的幂次<strong>取模</strong>；</em></p>
+<p><strong>偏移码</strong>：补码的符号位取反（保持对最大的二的幂次取模的顺序不变）；</p>
+<p><strong>加法运算</strong>：补码之和为和的补码，偏移码之和符号位取反为和的偏移码，原码反码不能做加法；</p>
+<p><strong>减法运算</strong>：减数取相反数进行加法运算；</p>
+<h3 id="常量"> 2.3 常量</h3>
+<p><em><u><strong>注</strong>：常量储存在代码区！</u></em></p>
+<p><strong>整型常量</strong>：输入整数默认整型，0开头默认八进制，0x开头默认十六进制；</p>
+<p><strong>实型常量</strong>：输入小数点默认小数形式双精度实型，中间加E默认指数形式双精度实型；</p>
+<p><em><u>调整实型常量数据类型：</u>末尾加L代表长精度，末尾加f代表单精度；</em></p>
+<p><em><u>实型常量比较大小：</u>由于有误差，不可以使用“==”，可以两数相减小于1E-10之类的方式；</em></p>
+<p><strong>字符型常量</strong>：单个字符——</p>
+<p><u>单撇号表示法：</u>对一般字符，一对’’括起来一个字符（但不能是单撇好或者反斜杠\）；</p>
+<p><u>转义字符表示法：</u>对特殊字符，\[字符或三位数]——</p>
+<p>[三位数]为三位八进制数——八进制数代表的ASCII码对应的字符；</p>
+<p>[三位数]为x+二位十六进制数——十六进制数代表的ASCII码对应的字符；</p>
+<p>[字符]对应的字符如下：</p>
+<table>
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 25%" />
+<col style="width: 14%" />
+<col style="width: 8%" />
+<col style="width: 26%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>形式</th>
+<th>含义</th>
+<th>ASCII码</th>
+<th>形式</th>
+<th>含义</th>
+<th>ASCII码</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>\n</td>
+<td>换行</td>
+<td>10</td>
+<td><strong>\t</strong></td>
+<td>横向跳格（制表符）</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>\r</td>
+<td>回车（回行首）</td>
+<td>13</td>
+<td><strong>\v</strong></td>
+<td>竖向跳格</td>
+<td>11</td>
+</tr>
+<tr class="odd">
+<td>\b</td>
+<td>退格</td>
+<td>8</td>
+<td><strong>\\</strong></td>
+<td>反斜杠字符</td>
+<td>92</td>
+</tr>
+<tr class="even">
+<td>\f</td>
+<td>走纸换行</td>
+<td>12</td>
+<td><strong>\’</strong></td>
+<td>单引号字符</td>
+<td>39</td>
+</tr>
+</tbody>
+</table>
+<h3 id="符号常量"> 2.4 符号常量</h3>
+<p><strong>本质</strong>：无参宏；</p>
+<p><strong>定义方式</strong>：预编译指令中#define [宏名]
+[值]；（<em><u>没有分号！</u></em>）</p>
+<p><strong>编码方式</strong>：补码（所以只能是<u>整型/字符型</u>）；</p>
+<blockquote>
+<p><strong>优点</strong>：增强可读性，方便修改；</p>
+</blockquote>
+<h3 id="常变量"> 2.5 常变量</h3>
+<p><strong>特点</strong>：定义后后续程序不可将其值更改；</p>
+<p><strong>定义方式</strong>：定义时const [变量类型]=[值];；</p>
+<p><strong>优点</strong>：比符号常量类型更加多样，比一般变量增强了编辑合作时的安全性；</p>
+<h3 id="类别转换"> 2.6 类别转换</h3>
+<p><strong>原因</strong>：运算需要编码方式相同才能正确进行，函数实参和形参的数据类型产生了差异；</p>
+<p><strong>强制类别转换</strong>：手动按自己的意愿进行，<u>格式</u>——([转换到的类型关键字])
+[被转换的量];；</p>
+<p><em><u><strong>注</strong>：malloc的返回值必须强制类型转换为所需的指针类型！</u></em></p>
+<p><strong>自动类别转换</strong>：计算机默认的转换规则，可能不合自己的意愿，规则如下逐步进行：</p>
+<p>char/short→int→unsigned
+int→long→<strong>double</strong>（最万不得已的结果）←float</p>
+<p><em><u><strong>注1</strong>：强制转换/计算自动转换整型⇔实型时补码和偏移码会互相转换，但是输入输出不会！</u></em></p>
+<p><em><u><strong>注2</strong>：与指针进行运算的整型值会自动转换为对应指针的类型对应长度增值；</u></em></p>
+<h2 id="三常见运算符"><mark>三、常见运算符</mark></h2>
+<h3 id="多个运算符时的使用原则"> 3.1 多个运算符时的使用原则</h3>
+<p>用括号控制运算顺序可以更直观、减少出错；</p>
+<p>在无法确定优先级的时候可以拆分表达式；</p>
+<h3 id="一些相关概念"> 3.2 一些相关概念</h3>
+<p><strong>结合律</strong>：同一个运算符连续出现多次时，<strong>左结合</strong>是从左往右依次做，<strong>右结合</strong>是从右往左依次做；</p>
+<p><strong>优先级</strong>：不同运算符在一个语句中出现时，先执行优先级高的部分，同一优先级参考结合律；</p>
+<p><em><u><strong>注</strong>：括号可以调整运算顺序，使运算不按照默认的结合律和优先级进行，优先括号内；</u></em></p>
+<h3 id="常见简单运算符列表"> 3.3 常见简单运算符列表</h3>
+<p><em><u><strong>注</strong>：表中优先级对应的数越小说明优先级越高；</u></em></p>
+<table>
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 34%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 9%" />
+<col style="width: 22%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>运算符</th>
+<th>含义</th>
+<th>目数</th>
+<th>结合律</th>
+<th>优先级</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="6">算术运算符（5种+自增自减各1种）</td>
+</tr>
+<tr class="even">
+<td rowspan="2">+</td>
+<td>加法</td>
+<td>双目</td>
+<td>左结合</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>正值</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td>一般可以省略</td>
+</tr>
+<tr class="even">
+<td rowspan="2">-</td>
+<td>减法</td>
+<td>双目</td>
+<td>左结合</td>
+<td>5</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>负值</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>*</td>
+<td>乘法</td>
+<td>双目</td>
+<td>左结合</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>/</td>
+<td>除法（求商）</td>
+<td>双目</td>
+<td>左结合</td>
+<td>4</td>
+<td>整型结果向下取整</td>
+</tr>
+<tr class="even">
+<td>%</td>
+<td>除法（求余数）</td>
+<td>双目</td>
+<td>左结合</td>
+<td>4</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><em>++(i)</em></td>
+<td>前置自增（i=i+1，使用i）</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><em>(i)++</em></td>
+<td>后置自增（使用i，i=i+1）</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><em>--(i)</em></td>
+<td>前置自减（i=i-1，使用i）</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td><em>(i)--</em></td>
+<td>后置自减（使用i，i=i-1）</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="6">赋值运算符（1种+10种复合赋值运算符[减少计算次数]）</td>
+</tr>
+<tr class="even">
+<td>=</td>
+<td>计算右边值赋给左边变量</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>(y)+=(x)</td>
+<td>y=y+x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>(y)-=(x)</td>
+<td>y=y-x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>(y)*=(x)</td>
+<td>y=y*x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>(y)/=(x)</td>
+<td>y=y/x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>(y)%=(x)</td>
+<td>y=y%x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>(y)&lt;&lt;=(x)</td>
+<td>y=y&lt;&lt;x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>(y)&gt;&gt;=(x)</td>
+<td>y=y&gt;&gt;x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>(y)&amp;=(x)</td>
+<td>y=y&amp;x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>(y)|=(x)</td>
+<td>y=y|x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>(y)^=(x)</td>
+<td>y=y^x</td>
+<td>双目</td>
+<td>右结合</td>
+<td>15</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="6">关系运算符（6种[真返回1，假返回0]）</td>
+</tr>
+<tr class="even">
+<td>&lt;</td>
+<td>小于</td>
+<td>双目</td>
+<td>左结合</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>&lt;=</td>
+<td>小于等于</td>
+<td>双目</td>
+<td>左结合</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>&gt;</td>
+<td>大于</td>
+<td>双目</td>
+<td>左结合</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>&gt;=</td>
+<td>大于等于</td>
+<td>双目</td>
+<td>左结合</td>
+<td>7</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>==</td>
+<td>等于</td>
+<td>双目</td>
+<td>左结合</td>
+<td>8</td>
+<td>不要只写一个=</td>
+</tr>
+<tr class="odd">
+<td>!=</td>
+<td>不等于</td>
+<td>双目</td>
+<td>左结合</td>
+<td>8</td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="6">逻辑运算符（3种[只要能出确定结果就不往右做了]）</td>
+</tr>
+<tr class="odd">
+<td>！</td>
+<td>非</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>&amp;&amp;</td>
+<td>与</td>
+<td>双目</td>
+<td>左结合</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>||</td>
+<td>或</td>
+<td>双目</td>
+<td>左结合</td>
+<td>13</td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="6">位运算符（6种[处理二进制位的问题，现在用不上]）</td>
+</tr>
+<tr class="odd">
+<td>&lt;&lt;</td>
+<td>左移</td>
+<td>双目</td>
+<td>左结合</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>&gt;&gt;</td>
+<td>右移</td>
+<td>双目</td>
+<td>左结合</td>
+<td>6</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>&amp;</td>
+<td>位逻辑与</td>
+<td>双目</td>
+<td>左结合</td>
+<td>9</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>|</td>
+<td>位逻辑或</td>
+<td>双目</td>
+<td>左结合</td>
+<td>11</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>^</td>
+<td>位逻辑异或</td>
+<td>双目</td>
+<td>左结合</td>
+<td>10</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>~</td>
+<td>位逻辑非</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="6">逗号运算符（1种）</td>
+</tr>
+<tr class="even">
+<td>,</td>
+<td>连接多个表达式返回末式值</td>
+<td>双目</td>
+<td>左结合</td>
+<td>16</td>
+<td>常在for()中用</td>
+</tr>
+<tr class="odd">
+<td colspan="6">求字节数运算符（1种）</td>
+</tr>
+<tr class="even">
+<td>sizeof(x)</td>
+<td>求x在内存中占的字节数</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td>x为类型或运算值</td>
+</tr>
+<tr class="odd">
+<td colspan="6">条件运算符（1种）</td>
+</tr>
+<tr class="even">
+<td>?:</td>
+<td>一个表达式完成选择结构</td>
+<td>三目</td>
+<td>右结合</td>
+<td>14</td>
+<td>详见“选择结构”</td>
+</tr>
+<tr class="odd">
+<td colspan="6">指针运算符（2种）</td>
+</tr>
+<tr class="even">
+<td>&amp;</td>
+<td>取地址</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td>详见“指针”</td>
+</tr>
+<tr class="odd">
+<td>*</td>
+<td>取指针对应值、定义指针</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td>详见“指针”</td>
+</tr>
+<tr class="even">
+<td colspan="6">分量运算符（2种）</td>
+</tr>
+<tr class="odd">
+<td>.</td>
+<td>取结构体分量</td>
+<td>双目</td>
+<td>左结合</td>
+<td>1</td>
+<td>详见“结构体”</td>
+</tr>
+<tr class="even">
+<td>-&gt;</td>
+<td>取指针对应结构体的分量</td>
+<td>双目</td>
+<td>左结合</td>
+<td>1</td>
+<td>详见“结构体”</td>
+</tr>
+<tr class="odd">
+<td colspan="6">强制类型转换运算符（1种）</td>
+</tr>
+<tr class="even">
+<td>(类型)</td>
+<td>强制转换为该类型值</td>
+<td>单目</td>
+<td>右结合</td>
+<td>2</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="6">函数调用运算符（1种）</td>
+</tr>
+<tr class="even">
+<td colspan="4">()</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td colspan="6">下标运算符（1种）</td>
+</tr>
+<tr class="even">
+<td colspan="4">[]</td>
+<td>1</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2 id="四输入函数的使用"><mark>四、输入函数的使用</mark></h2>
+<p><u><strong>一般规则</strong>：缓冲区非空先按要求提取缓冲区，若缓冲区空，要求操作者输入存入缓冲区，继续提取；</u></p>
+<h3 id="格式化输入scanf"> 4.1 格式化输入scanf</h3>
+<p><strong>功能</strong>：一次性进行任意类型的输入，与scanf_s差异不大；</p>
+<p><strong>使用结构</strong>：scanf(“%[类型][分隔符]%[类型]…”,&amp;[变量名],[变量地址],…);；</p>
+<p><em><u><strong>注</strong>：&amp;指取地址，所以指针/字符数组名不能加&amp;！并且不能直接读入整型或浮点型数组！</u></em></p>
+<p><strong>%类型</strong>：存储空间和编码方式<strong><u>必须与对应变量类型一致</u></strong>，顺序和后面的变量名顺序一致；</p>
+<p><strong>分隔变量</strong>：系统分隔变量的时机可能是——</p>
+<p><u>情形1：</u>当遇到指定分隔符的时候；</p>
+<p><u>情形2：</u>当变量对应空间存满了的时候（如%c）；</p>
+<p><u>情形3：</u>如果没有指定分隔符，那么任何空白（空格、制表符等）都被认为是分隔符；</p>
+<p>/*如果”%d
+”则是读取完全部非空白数字；”%s”遇到分隔符则停止读取并补’\0’*/</p>
+<p><strong>输入相关的提示信息</strong>：不要出现在scanf里，在scanf前加一个printf语句输出提示；</p>
+<p><strong>字符输入</strong>：%c只能吃一个字符，后续的字符和\n\r都移到了下一个输入的变量——</p>
+<p><u>解决方法1：</u>紧跟一个%c，把缓冲区的内容存入另一个在之后不会再碰的字符变量中；</p>
+<p><u>解决方法2：</u>在%c之后结束本次输入，下一行写getchar();，然后再继续scanf；</p>
+<p><em><u><strong>注</strong>：scanf完成整型或浮点型录入之后缓冲区里剩下的内容不定是什么，尽可能一次录入各变量！</u></em></p>
+<h3 id="字符输入getchar"> 4.2 字符输入getchar</h3>
+<p><strong>功能</strong>：从缓冲区中提取<strong>一个字符</strong>（字节），若缓冲区空，先存入缓冲区再提取；</p>
+<p><strong>使用结构</strong>：[变量名]=getchar();</p>
+<p><strong>注意</strong>：getchar是无参函数，且只能输入一个字符，提示信息在前面用printf；</p>
+<p><strong>回车换行</strong>：单独作为一个字符需要提取，vs2012中提取出来为\n（ASCII：10）；</p>
+<h3 id="字符输入getch"> 4.3 字符输入getch</h3>
+<p><u><strong>需要头文件</strong>：conio.h；</u></p>
+<p><strong>功能</strong>：从缓冲区中提取一个<strong>字符</strong>（字节），若缓冲区空，<strong>直接读取键盘操作对应字符</strong>；</p>
+<p><strong>使用结构</strong>：[变量名]=getch();</p>
+<p><strong>注意</strong>：getch是无参函数，且只能输入一个字符，提示信息在前面用printf；</p>
+<p><strong>回车换行</strong>：单独作为一个字符，vs2012中提取出来为\r（ASCII：13）；</p>
+<h3 id="字符串输入gets"> 4.4 字符串输入gets</h3>
+<p><strong>功能</strong>：一次性读取整行字符串，除了回车不认其它分隔符，一律保存进入字符串；</p>
+<p><strong>使用结构</strong>：gets([字符数组名]);</p>
+<h2 id="五输出函数的使用">五、输出函数的使用</h2>
+<h3 id="格式化输出printf"> 5.1 格式化输出printf</h3>
+<p><strong>功能</strong>：一次性输入各类常量、变量；</p>
+<p><strong>使用结构</strong>：printf(“[字符串]%[类型][字符串]%[类型]…”,[变量名],*[变量地址],…);；</p>
+<p><em><u><strong>注1</strong>：“[变量名]”可以改为直接写出的常量或表达式；</u></em></p>
+<p><em><u><strong>注2</strong>：注意指针需要添加取值运算符*（字符串除外），不可以直接输出整型或浮点型数组！</u></em></p>
+<p><strong>字符串常量输出</strong>：原样输出，可以包含\n，\t等转义字符实现输出的调整；</p>
+<p><strong>整型输出的位数调整</strong>：%[位数][类型]，位数表示至少输出多少位，不足的用空格补；</p>
+<p><strong>浮点型输出的位数调整</strong>：%[输出位数][类型][小数位数]——</p>
+<p><u>输出位数：</u>整个浮点数输出的最小占用位数，小数点算一位；</p>
+<p><u>小数位数：</u>保留小数的最少位数，保留位数太多会因为进制转换而产生误差；</p>
+<p><strong>输出字符的ASCII码</strong>：鉴于字符型以补码形式存储，以%d或%h的形式输出ASCII码；</p>
+<p><strong>指针输出</strong>：%p与%X结果相同，%x输出小写字母的十六进制，%d转换为十进制；</p>
+<h3 id="字符输出putchar"> 5.2 字符输出putchar</h3>
+<p><strong>功能</strong>：输出一个字符；</p>
+<p><strong>使用结构</strong>：putchar([字符]);；</p>
+<p><strong>注意</strong>：如果字符写的是数，那么转换成ASCII码；如果字符写的是字符串，会出问题；</p>
+<h3 id="字符串输出puts"> 5.3 字符串输出puts</h3>
+<p><strong>功能</strong>：输出字符串，把’\0’变为’\n’；</p>
+<p><strong>使用结构</strong>：puts([字符数组名]);</p>
+<h2 id="六选择结构">六、选择结构</h2>
+<h3 id="if语句"> 6.1 if语句</h3>
+<p><strong>使用结构</strong>：if ([表达式]) [语句] else if ([表达式])
+[语句]}… else [语句]；</p>
+<p><em><u><strong>注</strong>：如果没有需要的话，else
+if和else可以省略任意个，也可以加无数个else if；</u></em></p>
+<p><strong>执行流程</strong>：按顺序判断，符合条件就执行——</p>
+<p><u>第一步：</u>判断if里的表达式——</p>
+<p><u>情形1：</u>若为1，则执行后面的语句，结束选择；</p>
+<p><u>情形2：</u>若为0，且选择结构截止，直接结束选择；</p>
+<p><u>情形3：</u>若为0，且之后就是else，执行第三步；</p>
+<p><u>情形4：</u>若为0，且之后还有else if，跳到最近的else
+if，执行第二步；</p>
+<p><u>第二步：</u>判断else if里的表达式——</p>
+<p><u>情形1：</u>若为1，则执行后面的语句，结束选择；</p>
+<p><u>情形2：</u>若为0，且选择结构截止，直接结束选择；</p>
+<p><u>情形3：</u>若为0，且之后就是else，执行第三步；</p>
+<p><u>情形4：</u>若为0，且之后还有else if，跳到最近的else
+if，执行第二步；</p>
+<p><u>第三步：</u>判断else里的表达式——</p>
+<p><u>情形1：</u>若为1，则执行后面的语句，结束选择；</p>
+<p><u>情形2：</u>若为0，且选择结构截止，直接结束选择；</p>
+<p><u>情形3：</u>若为0，且之后就是else，执行第三步；</p>
+<p><u>情形4：</u>若为0，且之后还有else if，跳到最近的else
+if，执行第二步；</p>
+<h3 id="条件表达式"> 6.2 条件表达式</h3>
+<p><strong>使用结构</strong>：[变量名]=[表达式1]?[表达式2]:[表达式3];；</p>
+<p><em><u><strong>注</strong>：三个表达式都不能是复合语句；如果不需要赋值，可以省略前面的变量名；</u></em></p>
+<p><strong>执行流程</strong>：判断表达式1的值——</p>
+<p><u>情形1：</u>若为1，执行表达式2并为变量赋值；</p>
+<p><u>情形2：</u>若为0，执行表达式3并为变量赋值；</p>
+<h3 id="switch语句"> 6.3 switch语句</h3>
+<p><strong>使用结构</strong>：switch([变量名]){case [值]: [语句];break;
+… default: [语句]}；</p>
+<p><em><u><strong>注</strong>：case可以有多个，中间的break可以不写，default可以不写然后省略最后一个case的break；</u></em></p>
+<p><strong>执行流程</strong>：从上到下比对变量的值和case的值直到相等，从上到下执行后续语句直到break；</p>
+<p><em><u><strong>注</strong>：default包括了所有case后没有的值的情况，如果没有default，则未出现的值就不执行；</u></em></p>
+<h2 id="七循环结构">七、循环结构</h2>
+<p><em><u><strong>注</strong>：为了防止死循环，一般循环内语句为复合语句；</u></em></p>
+<h3 id="循环的调控语句"> 7.1 循环的调控语句</h3>
+<p><strong>break;</strong>：终止循环，开始执行循环结束后的语句；</p>
+<p><strong>continue;</strong>：结束本次循环过程，进行下一轮；</p>
+<h3 id="while事件控制当型循环语句"> 7.2 while事件控制当型循环语句</h3>
+<p><strong>使用结构</strong>：while ([表达式])[语句]；</p>
+<p><strong>执行流程</strong>：每次循环开始时判断，若表达式值为1，执行一次循环语句，否则跳出循环；</p>
+<h3 id="do-while事件控制直到型循环语句"> 7.3
+do-while事件控制直到型循环语句</h3>
+<p><strong>使用结构</strong>：do [语句] while ([表达式]);；</p>
+<p><strong>执行流程</strong>：先执行再判断——</p>
+<p><u>第一步：</u>执行一次语句，再执行第二步；</p>
+<p><u>第二步：</u>判断表达式的值，若为1，执行第一步，否则跳出循环；</p>
+<h3 id="for计数控制当型循环语句"> 7.4 for计数控制当型循环语句</h3>
+<p><strong>使用结构</strong>：for([表达式1];[表达式2];[表达式3])[语句]；</p>
+<p><u><strong>注</strong>：表达式1一般是循环变量的赋初值，但是对循环变量的定义最好发生在循环之前；</u></p>
+<p><strong>执行流程</strong>：三部曲——</p>
+<p><u>第一步：</u>执行表达式1，再执行第二步；</p>
+<p><u>第二步：</u>判断表达式2的值，若为0，跳出循环，若为1，执行第三步；</p>
+<p><u>第三步：</u>执行表达式3，再执行第二步；</p>
+<h2 id="八其它简单的常用库函数">八、其它简单的常用库函数</h2>
+<h3 id="数学函数"> 8.1 数学函数</h3>
+<p><em><u><strong>注</strong>：使用本部分函数前需要<strong>#include
+&lt;math.h&gt;</strong>；</u></em></p>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 41%" />
+<col style="width: 20%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>函数名</th>
+<th>函数与形参类型</th>
+<th>函数返回值</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td colspan="4">三角函数（无cot、sec、csc，亦无long double形式）</td>
+</tr>
+<tr class="even">
+<td>sin</td>
+<td>double sin (double x)</td>
+<td>sin(x)</td>
+<td>x单位为弧度</td>
+</tr>
+<tr class="odd">
+<td>cos</td>
+<td>double cos (double x)</td>
+<td>cos(x)</td>
+<td>x单位为弧度</td>
+</tr>
+<tr class="even">
+<td>tan</td>
+<td>double tan (double x)</td>
+<td>tan(x)</td>
+<td>x单位为弧度</td>
+</tr>
+<tr class="odd">
+<td>sinf</td>
+<td>float sin (float x)</td>
+<td>sin(x)</td>
+<td>x单位为弧度</td>
+</tr>
+<tr class="even">
+<td>cosf</td>
+<td>float cos (float x)</td>
+<td>cos(x)</td>
+<td>x单位为弧度</td>
+</tr>
+<tr class="odd">
+<td>tanf</td>
+<td>float tan (float x)</td>
+<td>tan(x)</td>
+<td>x单位为弧度</td>
+</tr>
+<tr class="even">
+<td colspan="4">反三角函数（无arccot、arcsec、arccsc）</td>
+</tr>
+<tr class="odd">
+<td>asin</td>
+<td>double asin (double x)</td>
+<td>arcsin(x)</td>
+<td>-1&lt;=x&lt;=1</td>
+</tr>
+<tr class="even">
+<td>acos</td>
+<td>double acos (double x)</td>
+<td>arccos(x)</td>
+<td>-1&lt;=x&lt;=1</td>
+</tr>
+<tr class="odd">
+<td>atan</td>
+<td>double atan (double x)</td>
+<td>arctan(x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>asinf</td>
+<td>float asin (float x)</td>
+<td>arcsin(x)</td>
+<td>-1&lt;=x&lt;=1</td>
+</tr>
+<tr class="odd">
+<td>acosf</td>
+<td>float acos (float x)</td>
+<td>arccos(x)</td>
+<td>-1&lt;=x&lt;=1</td>
+</tr>
+<tr class="even">
+<td>atanf</td>
+<td>float atan (float x)</td>
+<td>arctan(x)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>asinl</td>
+<td>long double asin (long double x)</td>
+<td>arcsin(x)</td>
+<td>-1&lt;=x&lt;=1</td>
+</tr>
+<tr class="even">
+<td>acosl</td>
+<td>long double acos (long double x)</td>
+<td>arccos(x)</td>
+<td>-1&lt;=x&lt;=1</td>
+</tr>
+<tr class="odd">
+<td>atanl</td>
+<td>long double atan (long double x)</td>
+<td>arctan(x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="4">双曲函数（无coth、sech、csch，亦无反双曲函数）</td>
+</tr>
+<tr class="odd">
+<td>sinh</td>
+<td>double sinh (double x)</td>
+<td>sinh(x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>cosh</td>
+<td>double cosh (double x)</td>
+<td>cosh(x)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>tanh</td>
+<td>double tanh (double x)</td>
+<td>tanh(x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>sinhj</td>
+<td>float sinh (float x)</td>
+<td>sinh(x)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>coshf</td>
+<td>float cosh (float x)</td>
+<td>cosh(x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>tanhf</td>
+<td>float tanh (float x)</td>
+<td>tan(x)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>sinhl</td>
+<td>long double sinh (long double x)</td>
+<td>sinh(x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>coshl</td>
+<td>long double cosh (long double x)</td>
+<td>cosh(x)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>tanhl</td>
+<td>long double tanh (long double x)</td>
+<td>tanh(x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="4">乘幂相关函数（C语言没有直接进行乘幂的运算符）</td>
+</tr>
+<tr class="odd">
+<td>exp</td>
+<td>double exp (double x)</td>
+<td>e^x</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>pow</td>
+<td>double pow (double x, double y)</td>
+<td>x^y</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>sqrt</td>
+<td>double sqrt (double x)</td>
+<td>x^(1/2)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>expf</td>
+<td>float exp (float x)</td>
+<td>e^x</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>powf</td>
+<td>float pow (float x, float y)</td>
+<td>x^y</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>sqrtf</td>
+<td>float sqrt (float x)</td>
+<td>x^(1/2)</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>expl</td>
+<td>long double exp (long double x)</td>
+<td>e^x</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>powl</td>
+<td>long double pow (long double x, long double y)</td>
+<td>x^y</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>sqrtl</td>
+<td>long double sqrt (long double x)</td>
+<td>x^(1/2)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td colspan="4">对数函数</td>
+</tr>
+<tr class="odd">
+<td>log</td>
+<td>double log (double x)</td>
+<td>ln(x)</td>
+<td>x&gt;0</td>
+</tr>
+<tr class="even">
+<td>log10</td>
+<td>double log10 (double x)</td>
+<td>log<sub>10</sub>(x)</td>
+<td>x&gt;0</td>
+</tr>
+<tr class="odd">
+<td>logf</td>
+<td>float log (float x)</td>
+<td>ln(x)</td>
+<td>x&gt;0</td>
+</tr>
+<tr class="even">
+<td>log10f</td>
+<td>float log10 (float x)</td>
+<td>log<sub>10</sub>(x)</td>
+<td>x&gt;0</td>
+</tr>
+<tr class="odd">
+<td>logl</td>
+<td>long double log (long double x)</td>
+<td>ln(x)</td>
+<td>x&gt;0</td>
+</tr>
+<tr class="even">
+<td>log10l</td>
+<td>long double log10 (long double x)</td>
+<td>log<sub>10</sub>(x)</td>
+<td>x&gt;0</td>
+</tr>
+<tr class="odd">
+<td colspan="4">绝对值函数</td>
+</tr>
+<tr class="even">
+<td>abs</td>
+<td>int abs (int x)</td>
+<td>|x|</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>fabs</td>
+<td>double fabs (double x)</td>
+<td>|x|</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>fabsf</td>
+<td>float fabsf (float x)</td>
+<td>|x|</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>fabsl</td>
+<td>long double fabsl (long double x)</td>
+<td>|x|</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>labs</td>
+<td>long int labs (long int x)</td>
+<td>|x|</td>
+<td>头文件为stdlib.h</td>
+</tr>
+<tr class="odd">
+<td>llabs</td>
+<td>long long int llabs (long long int x)</td>
+<td>|x|</td>
+<td>头文件为stdlib.h</td>
+</tr>
+<tr class="even">
+<td colspan="4">其它常用数学函数</td>
+</tr>
+<tr class="odd">
+<td>floor</td>
+<td>double floor (double x)</td>
+<td>[x]</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>fmod</td>
+<td>double fmod (double x, double y)</td>
+<td>x/y的余数</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="时间函数"> 8.2 时间函数</h3>
+<p><em><u><strong>注</strong>：使用本部分函数前需要<strong>#include
+&lt;time.h&gt;</strong>，计时标准点为1970年1月1日0点整；</u></em></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 49%" />
+<col style="width: 36%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>函数名称</th>
+<th>函数与形参类型</th>
+<th>函数作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>clock</td>
+<td>int clock (NULL)</td>
+<td>从程序开始运行到现在的毫秒数</td>
+</tr>
+<tr class="even">
+<td>time</td>
+<td>int time (int)<em><u>（形参输入0或NULL，但不可空）</u></em></td>
+<td>从计时标准点开始到现在的秒数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="随机函数"> 8.3 随机函数</h3>
+<p><em><u><strong>注</strong>：使用本部分函数前不需要额外添加头文件；</u></em></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 22%" />
+<col style="width: 63%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>函数名称</th>
+<th>函数与形参类型</th>
+<th>函数作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>srand</td>
+<td>int srand (unsigned int)</td>
+<td>修改系统默认的“种子”</td>
+</tr>
+<tr class="even">
+<td>rand</td>
+<td>void rand()</td>
+<td>根据种子做复杂递推得到一个无从得知的整数（0~32767）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="字符函数"> 8.4 字符函数</h3>
+<blockquote>
+<p><em><u><strong>注</strong>：使用本部分函数前需要<strong>#include
+&lt;string.h&gt;</strong>；</u></em></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 22%" />
+<col style="width: 63%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>函数名称</th>
+<th>函数与形参类型</th>
+<th>函数作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>isalnum</td>
+<td>int isalnum (int ch)</td>
+<td>ch是数字返回4，是字母返回1，否则返回0</td>
+</tr>
+<tr class="even">
+<td>isalpha</td>
+<td>int isalpha (int ch)</td>
+<td>ch是字母返回1，否则返回0</td>
+</tr>
+<tr class="odd">
+<td>iscntrl</td>
+<td>int iscntrl (int ch)</td>
+<td>ch是控制字符返回1，否则返回0</td>
+</tr>
+<tr class="even">
+<td>isdigit</td>
+<td>int isdigit (int ch)</td>
+<td>ch是数字返回1，否则返回0</td>
+</tr>
+<tr class="odd">
+<td>isgraph</td>
+<td>int isgraph (int ch)</td>
+<td>ch是可打印字符（不包括空格）返回1，否则返回0</td>
+</tr>
+<tr class="even">
+<td>islower</td>
+<td>int islower (int ch)</td>
+<td>ch是小写字母返回1，否则返回0</td>
+</tr>
+<tr class="odd">
+<td>isprint</td>
+<td>int isprint (int ch)</td>
+<td>ch是可打印字符（包括空格）返回1，否则返回0</td>
+</tr>
+<tr class="even">
+<td>ispunct</td>
+<td>int ispunct (int ch)</td>
+<td>ch是标点字符（不包括空格）返回1，否则返回0</td>
+</tr>
+<tr class="odd">
+<td>isspace</td>
+<td>int isspace (int ch)</td>
+<td>ch是空格、跳格符或换行符返回1，否则返回0</td>
+</tr>
+<tr class="even">
+<td>isupper</td>
+<td>int isupper (int ch)</td>
+<td>ch是大写字母返回1，否则返回0</td>
+</tr>
+<tr class="odd">
+<td>isxdigit</td>
+<td>int isxdigit (int ch)</td>
+<td>ch是十六进制字符返回1，否则返回0</td>
+</tr>
+<tr class="even">
+<td>tolower</td>
+<td>int tolower (char ch)</td>
+<td>把ch转换为小写字母，返回该字母</td>
+</tr>
+<tr class="odd">
+<td>toupper</td>
+<td>int toupper (char ch)</td>
+<td>把ch转换为大写字母，返回该字母</td>
+</tr>
+</tbody>
+</table>
+<h3 id="字符串函数"> 8.5 字符串函数</h3>
+<blockquote>
+<p><em><u><strong>注</strong>：使用本部分函数前需要<strong>#include
+&lt;string.h&gt;</strong>；</u></em></p>
+</blockquote>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 30%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>函数名称</th>
+<th>函数与形参类型</th>
+<th>函数作用</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>strcat</td>
+<td>char *strcat (char* str1, char* str2)</td>
+<td>把str2接到str1（去掉’\0’后）后面，返回字符串</td>
+</tr>
+<tr class="even">
+<td>strchr</td>
+<td>char *strchr (char *str, int ch)</td>
+<td>str中找到第一次出现ch位置返回该指针，否则NULL</td>
+</tr>
+<tr class="odd">
+<td>strcmp</td>
+<td>int strcmp(char *str1, char *str2)</td>
+<td>按字典顺序比较字符串，返回小于-1，等于0，大于1</td>
+</tr>
+<tr class="even">
+<td>strcpy</td>
+<td>char *strcpy (char *str1,char *str2)</td>
+<td>把str2指向的字符串复制到str1，返回str1指针</td>
+</tr>
+<tr class="odd">
+<td>strlen</td>
+<td>unsigned int strlen (char *str)</td>
+<td>返回str中字符（不包括’\0’）的个数</td>
+</tr>
+<tr class="even">
+<td>strncpy</td>
+<td>char *strncpy (char*str1,char*str2,int n)</td>
+<td>把str2前n个字符复制到str1中，返回str1指针</td>
+</tr>
+<tr class="odd">
+<td>strstr</td>
+<td>char *strstr (char *str1,char *str2)</td>
+<td>str1中str2第一次出现的位置返回指针，否则NULL</td>
+</tr>
+</tbody>
+</table>
+<h2 id="九一些简单的算法">九、一些简单的算法</h2>
+<p><em><u><strong>注</strong>：代码中的标记可能是需要替换掉的，只表示思路，请勿直接照搬。</u></em></p>
+<h3 id="求迭代多次的结果递推法"> 9.1 求迭代多次的结果——递推法</h3>
+<p><strong>单变量递推</strong>：若有a=f(a)，求fn(a)——</p>
+<blockquote>
+<p><mark>int a;</mark></p>
+<p><mark>int i=0;</mark></p>
+<p><mark>for (;i&lt;n;++i){</mark></p>
+<p><mark> a=f(a);</mark></p>
+<p><mark>}</mark></p>
+<p><mark>printf("%d",a);</mark></p>
+<p><mark><strong>n个变量递推</strong>：若有a</mark>=g(f<sub>1</sub>(a<sub>1</sub>),…,f<sub>n-1</sub>(a<sub>n-1</sub>))，求g<sup>mn</sup>(a)——</p>
+<p><mark>int a1,a2,...,an;</mark></p>
+<p><mark>int i=0;</mark></p>
+<p><mark>for (;i&lt;n;++i){</mark></p>
+<p><mark> a1=g(f(a2),f(a3),...,f(an);</mark></p>
+<p><mark> a2=g(f(a3),...,f(an),f(a1);</mark></p>
+<p><mark> ...;</mark></p>
+<p><mark> an=g(f(a1),f(a2),f(a3),...);</mark></p>
+<p><mark>}</mark></p>
+<p><mark>printf("%d",an);</mark></p>
+</blockquote>
+<h3 id="求符合条件的情况穷举法"> 9.2 求符合条件的情况——穷举法</h3>
+<p><strong>思想</strong>：把每种情况全部列举，挑出符合条件的情况进行输出；</p>
+<p><strong>实现</strong>：使用循环的嵌套，每轮循环解决一类的情况；</p>
+<h3 id="比大小打擂台法"> 9.3 比大小——打擂台法</h3>
+<p>求输入n个数中的最大值并输出——</p>
+<blockquote>
+<p><mark>int x,y,i;</mark></p>
+<p><mark>scanf("%d",&amp;x);</mark></p>
+<p><mark>for (i=1;i&lt;n;i++){</mark></p>
+<p><mark> scanf("%d",&amp;y);</mark></p>
+<p><mark> (y&gt;=x)?(x=y):(x=x);</mark></p>
+<p><mark>}</mark></p>
+<p><mark>printf("%d",x);</mark></p>
+</blockquote>
+<h3 id="判断是否为质数"> 9.4 判断是否为质数</h3>
+<p>判断输入的整数x是否为素数（需要提前包含math.h以求平方根）——</p>
+<blockquote>
+<p><mark>#define prime 0</mark></p>
+<p><mark>#define not_prime 1</mark></p>
+<p><mark>int x,i,iFlag=prime;</mark></p>
+<p><mark>scanf("%d",&amp;x);</mark></p>
+<p><mark>for (i=2;i&lt;=(int)sqrt((double)x);i++){</mark></p>
+<p><mark> if (x%i==0){iFlag=not_prime;break;}</mark></p>
+<p><mark>}</mark></p>
+<p><mark>(iFlag)?printf("%d不是质数。",x):printf("%d是质数。",x);</mark></p>
+</blockquote>
+<h3 id="求最大公约数辗转相除法"> 9.5 求最大公约数——辗转相除法</h3>
+<p>求a和b的最大公约数——</p>
+<blockquote>
+<p><mark>int a,b;</mark></p>
+<p><mark>scanf("%d%d",&amp;a,&amp;b);</mark></p>
+<p><mark>while (1){</mark></p>
+<p><mark> if (b&gt;0){</mark></p>
+<p><mark> a%=b;</mark></p>
+<p><mark> if (a&gt;0) b%=a;</mark></p>
+<p><mark> else break;</mark></p>
+<p><mark> }</mark></p>
+<p><mark> else break;</mark></p>
+<p><mark>}</mark></p>
+<p><mark>printf("最大公约数是%d。",(a==0)?b:a);</mark></p>
+</blockquote>
+<h3 id="得到随机数"> 9.6 得到随机数</h3>
+<p><strong>求m到n之间的伪随机数</strong>：每次启动程序输出是一样的——</p>
+<p><mark>int i=rand()%(n-m+1)+m;</mark>；</p>
+<p><strong>求m到n之间的比较真的随机数</strong>：引入运行时间，每次的输出就不一样了——</p>
+<p><mark>#include&lt;time.h&gt;</mark></p>
+<blockquote>
+<p><mark>int i;/*定义保存随机数的变量*/</mark></p>
+<p><mark>srand(time(0));/*利用当前时间生成随机种子*/</mark></p>
+<p><mark>i=rand()%(n-m+1)+1;/*根据种子生成一个大数，取模并平移到所需范围*/</mark></p>
+</blockquote>
+<h3 id="交换位置"> 9.7 交换位置</h3>
+<p><strong>把a和b交换位置</strong>：增加一个暂时储存的变量——</p>
+<p><mark>#include &lt;stdio.h&gt;</mark></p>
+<blockquote>
+<p><mark>#include &lt;stdlib.h&gt;</mark></p>
+<p><mark>int a,b;</mark></p>
+<p><mark>int iSwap(){</mark></p>
+<p><mark>int *pa=&amp;a, *pb=&amp;b,</mark></p>
+<p><mark> //暂时存储被转出的变量</mark></p>
+<p><mark> iTemp=*pa;</mark></p>
+<p><mark>*pa=*pb;</mark></p>
+<p><mark>*pb=iTemp;</mark></p>
+<p><mark>return 0;</mark></p>
+<p><mark>}</mark></p>
+<p><mark>int main(){</mark></p>
+<p><mark>iSwap();</mark></p>
+<p><mark>system("pause");</mark></p>
+<p><mark>return 0;</mark></p>
+<p><mark>}</mark></p>
+</blockquote>
+<h2 id="十ascii码">十、ASCII码</h2>
+<h3 id="ascii码分配规律"> 10.1 ASCII码分配规律</h3>
+<p><strong>标点符号</strong>：0x20~0x2F 0x3A~0x40 0x5B~0x60
+7B~7E，即32~47 58~64 91~96 123~126；</p>
+<p><strong>数字</strong>：0x30~0x39，即48~57，数字N对应0x3N，即48+N；</p>
+<p><strong>大写字母</strong>：0x41~0x5A，即65~90，按A~Z顺序依次排；</p>
+<p><strong>小写字母</strong>：0x61~0x7A，即97~122，按a~z顺序排，同字母小写码=大写码+32；</p>
+<h3 id="ascii码总表"> 10.2 ASCII码总表</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 14%" />
+<col style="width: 30%" />
+<col style="width: 18%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><p>Bin</p>
+<p>(二进制)</p></th>
+<th><p>Oct</p>
+<p>(八进制)</p></th>
+<th><p>Dec</p>
+<p>(十进制)</p></th>
+<th><p>Hex</p>
+<p>(十六进制)</p></th>
+<th>缩写/字符</th>
+<th>解释</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0000 0000</td>
+<td>00</td>
+<td>0</td>
+<td>0x00</td>
+<td>NUL(null)</td>
+<td>空字符</td>
+</tr>
+<tr class="even">
+<td>0000 0001</td>
+<td>01</td>
+<td>1</td>
+<td>0x01</td>
+<td>SOH(start of headline)</td>
+<td>标题开始</td>
+</tr>
+<tr class="odd">
+<td>0000 0010</td>
+<td>02</td>
+<td>2</td>
+<td>0x02</td>
+<td>STX (start of text)</td>
+<td>正文开始</td>
+</tr>
+<tr class="even">
+<td>0000 0011</td>
+<td>03</td>
+<td>3</td>
+<td>0x03</td>
+<td>ETX (end of text)</td>
+<td>正文结束</td>
+</tr>
+<tr class="odd">
+<td>0000 0100</td>
+<td>04</td>
+<td>4</td>
+<td>0x04</td>
+<td>EOT (end of transmission)</td>
+<td>传输结束</td>
+</tr>
+<tr class="even">
+<td>0000 0101</td>
+<td>05</td>
+<td>5</td>
+<td>0x05</td>
+<td>ENQ (enquiry)</td>
+<td>请求</td>
+</tr>
+<tr class="odd">
+<td>0000 0110</td>
+<td>06</td>
+<td>6</td>
+<td>0x06</td>
+<td>ACK (acknowledge)</td>
+<td>收到通知</td>
+</tr>
+<tr class="even">
+<td>0000 0111</td>
+<td>07</td>
+<td>7</td>
+<td>0x07</td>
+<td>BEL (bell)</td>
+<td>响铃</td>
+</tr>
+<tr class="odd">
+<td>0000 1000</td>
+<td>010</td>
+<td>8</td>
+<td>0x08</td>
+<td>BS (backspace)</td>
+<td>退格</td>
+</tr>
+<tr class="even">
+<td>0000 1001</td>
+<td>011</td>
+<td>9</td>
+<td>0x09</td>
+<td>HT (horizontal tab)</td>
+<td>水平制表符</td>
+</tr>
+<tr class="odd">
+<td>0000 1010</td>
+<td>012</td>
+<td>10</td>
+<td>0x0A</td>
+<td>LF (NL line feed, new line)</td>
+<td>换行键</td>
+</tr>
+<tr class="even">
+<td>0000 1011</td>
+<td>013</td>
+<td>11</td>
+<td>0x0B</td>
+<td>VT (vertical tab)</td>
+<td>垂直制表符</td>
+</tr>
+<tr class="odd">
+<td>0000 1100</td>
+<td>014</td>
+<td>12</td>
+<td>0x0C</td>
+<td>FF (NP form feed, new page)</td>
+<td>换页键</td>
+</tr>
+<tr class="even">
+<td>0000 1101</td>
+<td>015</td>
+<td>13</td>
+<td>0x0D</td>
+<td>CR (carriage return)</td>
+<td>回车键</td>
+</tr>
+<tr class="odd">
+<td>0000 1110</td>
+<td>016</td>
+<td>14</td>
+<td>0x0E</td>
+<td>SO (shift out)</td>
+<td>不用切换</td>
+</tr>
+<tr class="even">
+<td>0000 1111</td>
+<td>017</td>
+<td>15</td>
+<td>0x0F</td>
+<td>SI (shift in)</td>
+<td>启用切换</td>
+</tr>
+<tr class="odd">
+<td>0001 0000</td>
+<td>020</td>
+<td>16</td>
+<td>0x10</td>
+<td>DLE (data link escape)</td>
+<td>数据链路转义</td>
+</tr>
+<tr class="even">
+<td>0001 0001</td>
+<td>021</td>
+<td>17</td>
+<td>0x11</td>
+<td>DC1 (device control 1)</td>
+<td>设备控制1</td>
+</tr>
+<tr class="odd">
+<td>0001 0010</td>
+<td>022</td>
+<td>18</td>
+<td>0x12</td>
+<td>DC2 (device control 2)</td>
+<td>设备控制2</td>
+</tr>
+<tr class="even">
+<td>0001 0011</td>
+<td>023</td>
+<td>19</td>
+<td>0x13</td>
+<td>DC3 (device control 3)</td>
+<td>设备控制3</td>
+</tr>
+<tr class="odd">
+<td>0001 0100</td>
+<td>024</td>
+<td>20</td>
+<td>0x14</td>
+<td>DC4 (device control 4)</td>
+<td>设备控制4</td>
+</tr>
+<tr class="even">
+<td>0001 0101</td>
+<td>025</td>
+<td>21</td>
+<td>0x15</td>
+<td>NAK (negative acknowledge)</td>
+<td>拒绝接收</td>
+</tr>
+<tr class="odd">
+<td>0001 0110</td>
+<td>026</td>
+<td>22</td>
+<td>0x16</td>
+<td>SYN (synchronous idle)</td>
+<td>同步空闲</td>
+</tr>
+<tr class="even">
+<td>0001 0111</td>
+<td>027</td>
+<td>23</td>
+<td>0x17</td>
+<td>ETB (end of trans. block)</td>
+<td>结束传输块</td>
+</tr>
+<tr class="odd">
+<td>0001 1000</td>
+<td>030</td>
+<td>24</td>
+<td>0x18</td>
+<td>CAN (cancel)</td>
+<td>取消</td>
+</tr>
+<tr class="even">
+<td>0001 1001</td>
+<td>031</td>
+<td>25</td>
+<td>0x19</td>
+<td>EM (end of medium)</td>
+<td>媒介结束</td>
+</tr>
+<tr class="odd">
+<td>0001 1010</td>
+<td>032</td>
+<td>26</td>
+<td>0x1A</td>
+<td>SUB (substitute)</td>
+<td>代替</td>
+</tr>
+<tr class="even">
+<td>0001 1011</td>
+<td>033</td>
+<td>27</td>
+<td>0x1B</td>
+<td>ESC (escape)</td>
+<td>换码(溢出)</td>
+</tr>
+<tr class="odd">
+<td>0001 1100</td>
+<td>034</td>
+<td>28</td>
+<td>0x1C</td>
+<td>FS (file separator)</td>
+<td>文件分隔符</td>
+</tr>
+<tr class="even">
+<td>0001 1101</td>
+<td>035</td>
+<td>29</td>
+<td>0x1D</td>
+<td>GS (group separator)</td>
+<td>分组符</td>
+</tr>
+<tr class="odd">
+<td>0001 1110</td>
+<td>036</td>
+<td>30</td>
+<td>0x1E</td>
+<td>RS (record separator)</td>
+<td>记录分隔符</td>
+</tr>
+<tr class="even">
+<td>0001 1111</td>
+<td>037</td>
+<td>31</td>
+<td>0x1F</td>
+<td>US (unit separator)</td>
+<td>单元分隔符</td>
+</tr>
+<tr class="odd">
+<td>0010 0000</td>
+<td>040</td>
+<td>32</td>
+<td>0x20</td>
+<td>(space)</td>
+<td>空格</td>
+</tr>
+<tr class="even">
+<td>0010 0001</td>
+<td>041</td>
+<td>33</td>
+<td>0x21</td>
+<td>!</td>
+<td>叹号</td>
+</tr>
+<tr class="odd">
+<td>0010 0010</td>
+<td>042</td>
+<td>34</td>
+<td>0x22</td>
+<td>"</td>
+<td>双引号</td>
+</tr>
+<tr class="even">
+<td>0010 0011</td>
+<td>043</td>
+<td>35</td>
+<td>0x23</td>
+<td>#</td>
+<td>井号</td>
+</tr>
+<tr class="odd">
+<td>0010 0100</td>
+<td>044</td>
+<td>36</td>
+<td>0x24</td>
+<td>$</td>
+<td>美元符</td>
+</tr>
+<tr class="even">
+<td>0010 0101</td>
+<td>045</td>
+<td>37</td>
+<td>0x25</td>
+<td>%</td>
+<td>百分号</td>
+</tr>
+<tr class="odd">
+<td>0010 0110</td>
+<td>046</td>
+<td>38</td>
+<td>0x26</td>
+<td>&amp;</td>
+<td>和号</td>
+</tr>
+<tr class="even">
+<td>0010 0111</td>
+<td>047</td>
+<td>39</td>
+<td>0x27</td>
+<td>'</td>
+<td>闭单引号</td>
+</tr>
+<tr class="odd">
+<td>0010 1000</td>
+<td>050</td>
+<td>40</td>
+<td>0x28</td>
+<td>(</td>
+<td>开括号</td>
+</tr>
+<tr class="even">
+<td>0010 1001</td>
+<td>051</td>
+<td>41</td>
+<td>0x29</td>
+<td>)</td>
+<td>闭括号</td>
+</tr>
+<tr class="odd">
+<td>0010 1010</td>
+<td>052</td>
+<td>42</td>
+<td>0x2A</td>
+<td>*</td>
+<td>星号</td>
+</tr>
+<tr class="even">
+<td>0010 1011</td>
+<td>053</td>
+<td>43</td>
+<td>0x2B</td>
+<td>+</td>
+<td>加号</td>
+</tr>
+<tr class="odd">
+<td>0010 1100</td>
+<td>054</td>
+<td>44</td>
+<td>0x2C</td>
+<td>,</td>
+<td>逗号</td>
+</tr>
+<tr class="even">
+<td>0010 1101</td>
+<td>055</td>
+<td>45</td>
+<td>0x2D</td>
+<td>-</td>
+<td>减号/破折号</td>
+</tr>
+<tr class="odd">
+<td>0010 1110</td>
+<td>056</td>
+<td>46</td>
+<td>0x2E</td>
+<td>.</td>
+<td>句号</td>
+</tr>
+<tr class="even">
+<td>0010 1111</td>
+<td>057</td>
+<td>47</td>
+<td>0x2F</td>
+<td>/</td>
+<td>斜杠</td>
+</tr>
+<tr class="odd">
+<td>0011 0000</td>
+<td>060</td>
+<td>48</td>
+<td>0x30</td>
+<td>0</td>
+<td>字符0</td>
+</tr>
+<tr class="even">
+<td>0011 0001</td>
+<td>061</td>
+<td>49</td>
+<td>0x31</td>
+<td>1</td>
+<td>字符1</td>
+</tr>
+<tr class="odd">
+<td>0011 0010</td>
+<td>062</td>
+<td>50</td>
+<td>0x32</td>
+<td>2</td>
+<td>字符2</td>
+</tr>
+<tr class="even">
+<td>0011 0011</td>
+<td>063</td>
+<td>51</td>
+<td>0x33</td>
+<td>3</td>
+<td>字符3</td>
+</tr>
+<tr class="odd">
+<td>0011 0100</td>
+<td>064</td>
+<td>52</td>
+<td>0x34</td>
+<td>4</td>
+<td>字符4</td>
+</tr>
+<tr class="even">
+<td>0011 0101</td>
+<td>065</td>
+<td>53</td>
+<td>0x35</td>
+<td>5</td>
+<td>字符5</td>
+</tr>
+<tr class="odd">
+<td>0011 0110</td>
+<td>066</td>
+<td>54</td>
+<td>0x36</td>
+<td>6</td>
+<td>字符6</td>
+</tr>
+<tr class="even">
+<td>0011 0111</td>
+<td>067</td>
+<td>55</td>
+<td>0x37</td>
+<td>7</td>
+<td>字符7</td>
+</tr>
+<tr class="odd">
+<td>0011 1000</td>
+<td>070</td>
+<td>56</td>
+<td>0x38</td>
+<td>8</td>
+<td>字符8</td>
+</tr>
+<tr class="even">
+<td>0011 1001</td>
+<td>071</td>
+<td>57</td>
+<td>0x39</td>
+<td>9</td>
+<td>字符9</td>
+</tr>
+<tr class="odd">
+<td>0011 1010</td>
+<td>072</td>
+<td>58</td>
+<td>0x3A</td>
+<td>:</td>
+<td>冒号</td>
+</tr>
+<tr class="even">
+<td>0011 1011</td>
+<td>073</td>
+<td>59</td>
+<td>0x3B</td>
+<td>;</td>
+<td>分号</td>
+</tr>
+<tr class="odd">
+<td>0011 1100</td>
+<td>074</td>
+<td>60</td>
+<td>0x3C</td>
+<td>&lt;</td>
+<td>小于</td>
+</tr>
+<tr class="even">
+<td>0011 1101</td>
+<td>075</td>
+<td>61</td>
+<td>0x3D</td>
+<td>=</td>
+<td>等号</td>
+</tr>
+<tr class="odd">
+<td>0011 1110</td>
+<td>076</td>
+<td>62</td>
+<td>0x3E</td>
+<td>&gt;</td>
+<td>大于</td>
+</tr>
+<tr class="even">
+<td>0011 1111</td>
+<td>077</td>
+<td>63</td>
+<td>0x3F</td>
+<td>?</td>
+<td>问号</td>
+</tr>
+<tr class="odd">
+<td>0100 0000</td>
+<td>0100</td>
+<td>64</td>
+<td>0x40</td>
+<td>@</td>
+<td>电子邮件符号</td>
+</tr>
+<tr class="even">
+<td>0100 0001</td>
+<td>0101</td>
+<td>65</td>
+<td>0x41</td>
+<td>A</td>
+<td>大写字母A</td>
+</tr>
+<tr class="odd">
+<td>0100 0010</td>
+<td>0102</td>
+<td>66</td>
+<td>0x42</td>
+<td>B</td>
+<td>大写字母B</td>
+</tr>
+<tr class="even">
+<td>0100 0011</td>
+<td>0103</td>
+<td>67</td>
+<td>0x43</td>
+<td>C</td>
+<td>大写字母C</td>
+</tr>
+<tr class="odd">
+<td>0100 0100</td>
+<td>0104</td>
+<td>68</td>
+<td>0x44</td>
+<td>D</td>
+<td>大写字母D</td>
+</tr>
+<tr class="even">
+<td>0100 0101</td>
+<td>0105</td>
+<td>69</td>
+<td>0x45</td>
+<td>E</td>
+<td>大写字母E</td>
+</tr>
+<tr class="odd">
+<td>0100 0110</td>
+<td>0106</td>
+<td>70</td>
+<td>0x46</td>
+<td>F</td>
+<td>大写字母F</td>
+</tr>
+<tr class="even">
+<td>0100 0111</td>
+<td>0107</td>
+<td>71</td>
+<td>0x47</td>
+<td>G</td>
+<td>大写字母G</td>
+</tr>
+<tr class="odd">
+<td>0100 1000</td>
+<td>0110</td>
+<td>72</td>
+<td>0x48</td>
+<td>H</td>
+<td>大写字母H</td>
+</tr>
+<tr class="even">
+<td>0100 1001</td>
+<td>0111</td>
+<td>73</td>
+<td>0x49</td>
+<td>I</td>
+<td>大写字母I</td>
+</tr>
+<tr class="odd">
+<td>01001010</td>
+<td>0112</td>
+<td>74</td>
+<td>0x4A</td>
+<td>J</td>
+<td>大写字母J</td>
+</tr>
+<tr class="even">
+<td>0100 1011</td>
+<td>0113</td>
+<td>75</td>
+<td>0x4B</td>
+<td>K</td>
+<td>大写字母K</td>
+</tr>
+<tr class="odd">
+<td>0100 1100</td>
+<td>0114</td>
+<td>76</td>
+<td>0x4C</td>
+<td>L</td>
+<td>大写字母L</td>
+</tr>
+<tr class="even">
+<td>0100 1101</td>
+<td>0115</td>
+<td>77</td>
+<td>0x4D</td>
+<td>M</td>
+<td>大写字母M</td>
+</tr>
+<tr class="odd">
+<td>0100 1110</td>
+<td>0116</td>
+<td>78</td>
+<td>0x4E</td>
+<td>N</td>
+<td>大写字母N</td>
+</tr>
+<tr class="even">
+<td>0100 1111</td>
+<td>0117</td>
+<td>79</td>
+<td>0x4F</td>
+<td>O</td>
+<td>大写字母O</td>
+</tr>
+<tr class="odd">
+<td>0101 0000</td>
+<td>0120</td>
+<td>80</td>
+<td>0x50</td>
+<td>P</td>
+<td>大写字母P</td>
+</tr>
+<tr class="even">
+<td>0101 0001</td>
+<td>0121</td>
+<td>81</td>
+<td>0x51</td>
+<td>Q</td>
+<td>大写字母Q</td>
+</tr>
+<tr class="odd">
+<td>0101 0010</td>
+<td>0122</td>
+<td>82</td>
+<td>0x52</td>
+<td>R</td>
+<td>大写字母R</td>
+</tr>
+<tr class="even">
+<td>0101 0011</td>
+<td>0123</td>
+<td>83</td>
+<td>0x53</td>
+<td>S</td>
+<td>大写字母S</td>
+</tr>
+<tr class="odd">
+<td>0101 0100</td>
+<td>0124</td>
+<td>84</td>
+<td>0x54</td>
+<td>T</td>
+<td>大写字母T</td>
+</tr>
+<tr class="even">
+<td>0101 0101</td>
+<td>0125</td>
+<td>85</td>
+<td>0x55</td>
+<td>U</td>
+<td>大写字母U</td>
+</tr>
+<tr class="odd">
+<td>0101 0110</td>
+<td>0126</td>
+<td>86</td>
+<td>0x56</td>
+<td>V</td>
+<td>大写字母V</td>
+</tr>
+<tr class="even">
+<td>0101 0111</td>
+<td>0127</td>
+<td>87</td>
+<td>0x57</td>
+<td>W</td>
+<td>大写字母W</td>
+</tr>
+<tr class="odd">
+<td>0101 1000</td>
+<td>0130</td>
+<td>88</td>
+<td>0x58</td>
+<td>X</td>
+<td>大写字母X</td>
+</tr>
+<tr class="even">
+<td>0101 1001</td>
+<td>0131</td>
+<td>89</td>
+<td>0x59</td>
+<td>Y</td>
+<td>大写字母Y</td>
+</tr>
+<tr class="odd">
+<td>0101 1010</td>
+<td>0132</td>
+<td>90</td>
+<td>0x5A</td>
+<td>Z</td>
+<td>大写字母Z</td>
+</tr>
+<tr class="even">
+<td>0101 1011</td>
+<td>0133</td>
+<td>91</td>
+<td>0x5B</td>
+<td>[</td>
+<td>开方括号</td>
+</tr>
+<tr class="odd">
+<td>0101 1100</td>
+<td>0134</td>
+<td>92</td>
+<td>0x5C</td>
+<td>\</td>
+<td>反斜杠</td>
+</tr>
+<tr class="even">
+<td>0101 1101</td>
+<td>0135</td>
+<td>93</td>
+<td>0x5D</td>
+<td>]</td>
+<td>闭方括号</td>
+</tr>
+<tr class="odd">
+<td>0101 1110</td>
+<td>0136</td>
+<td>94</td>
+<td>0x5E</td>
+<td>^</td>
+<td>脱字符</td>
+</tr>
+<tr class="even">
+<td>0101 1111</td>
+<td>0137</td>
+<td>95</td>
+<td>0x5F</td>
+<td>_</td>
+<td>下划线</td>
+</tr>
+<tr class="odd">
+<td>0110 0000</td>
+<td>0140</td>
+<td>96</td>
+<td>0x60</td>
+<td>`</td>
+<td>开单引号</td>
+</tr>
+<tr class="even">
+<td>0110 0001</td>
+<td>0141</td>
+<td>97</td>
+<td>0x61</td>
+<td>a</td>
+<td>小写字母a</td>
+</tr>
+<tr class="odd">
+<td>0110 0010</td>
+<td>0142</td>
+<td>98</td>
+<td>0x62</td>
+<td>b</td>
+<td>小写字母b</td>
+</tr>
+<tr class="even">
+<td>0110 0011</td>
+<td>0143</td>
+<td>99</td>
+<td>0x63</td>
+<td>c</td>
+<td>小写字母c</td>
+</tr>
+<tr class="odd">
+<td>0110 0100</td>
+<td>0144</td>
+<td>100</td>
+<td>0x64</td>
+<td>d</td>
+<td>小写字母d</td>
+</tr>
+<tr class="even">
+<td>0110 0101</td>
+<td>0145</td>
+<td>101</td>
+<td>0x65</td>
+<td>e</td>
+<td>小写字母e</td>
+</tr>
+<tr class="odd">
+<td>0110 0110</td>
+<td>0146</td>
+<td>102</td>
+<td>0x66</td>
+<td>f</td>
+<td>小写字母f</td>
+</tr>
+<tr class="even">
+<td>0110 0111</td>
+<td>0147</td>
+<td>103</td>
+<td>0x67</td>
+<td>g</td>
+<td>小写字母g</td>
+</tr>
+<tr class="odd">
+<td>0110 1000</td>
+<td>0150</td>
+<td>104</td>
+<td>0x68</td>
+<td>h</td>
+<td>小写字母h</td>
+</tr>
+<tr class="even">
+<td>0110 1001</td>
+<td>0151</td>
+<td>105</td>
+<td>0x69</td>
+<td>i</td>
+<td>小写字母i</td>
+</tr>
+<tr class="odd">
+<td>0110 1010</td>
+<td>0152</td>
+<td>106</td>
+<td>0x6A</td>
+<td>j</td>
+<td>小写字母j</td>
+</tr>
+<tr class="even">
+<td>0110 1011</td>
+<td>0153</td>
+<td>107</td>
+<td>0x6B</td>
+<td>k</td>
+<td>小写字母k</td>
+</tr>
+<tr class="odd">
+<td>0110 1100</td>
+<td>0154</td>
+<td>108</td>
+<td>0x6C</td>
+<td>l</td>
+<td>小写字母l</td>
+</tr>
+<tr class="even">
+<td>0110 1101</td>
+<td>0155</td>
+<td>109</td>
+<td>0x6D</td>
+<td>m</td>
+<td>小写字母m</td>
+</tr>
+<tr class="odd">
+<td>0110 1110</td>
+<td>0156</td>
+<td>110</td>
+<td>0x6E</td>
+<td>n</td>
+<td>小写字母n</td>
+</tr>
+<tr class="even">
+<td>0110 1111</td>
+<td>0157</td>
+<td>111</td>
+<td>0x6F</td>
+<td>o</td>
+<td>小写字母o</td>
+</tr>
+<tr class="odd">
+<td>0111 0000</td>
+<td>0160</td>
+<td>112</td>
+<td>0x70</td>
+<td>p</td>
+<td>小写字母p</td>
+</tr>
+<tr class="even">
+<td>0111 0001</td>
+<td>0161</td>
+<td>113</td>
+<td>0x71</td>
+<td>q</td>
+<td>小写字母q</td>
+</tr>
+<tr class="odd">
+<td>0111 0010</td>
+<td>0162</td>
+<td>114</td>
+<td>0x72</td>
+<td>r</td>
+<td>小写字母r</td>
+</tr>
+<tr class="even">
+<td>0111 0011</td>
+<td>0163</td>
+<td>115</td>
+<td>0x73</td>
+<td>s</td>
+<td>小写字母s</td>
+</tr>
+<tr class="odd">
+<td>0111 0100</td>
+<td>0164</td>
+<td>116</td>
+<td>0x74</td>
+<td>t</td>
+<td>小写字母t</td>
+</tr>
+<tr class="even">
+<td>0111 0101</td>
+<td>0165</td>
+<td>117</td>
+<td>0x75</td>
+<td>u</td>
+<td>小写字母u</td>
+</tr>
+<tr class="odd">
+<td>0111 0110</td>
+<td>0166</td>
+<td>118</td>
+<td>0x76</td>
+<td>v</td>
+<td>小写字母v</td>
+</tr>
+<tr class="even">
+<td>0111 0111</td>
+<td>0167</td>
+<td>119</td>
+<td>0x77</td>
+<td>w</td>
+<td>小写字母w</td>
+</tr>
+<tr class="odd">
+<td>0111 1000</td>
+<td>0170</td>
+<td>120</td>
+<td>0x78</td>
+<td>x</td>
+<td>小写字母x</td>
+</tr>
+<tr class="even">
+<td>0111 1001</td>
+<td>0171</td>
+<td>121</td>
+<td>0x79</td>
+<td>y</td>
+<td>小写字母y</td>
+</tr>
+<tr class="odd">
+<td>0111 1010</td>
+<td>0172</td>
+<td>122</td>
+<td>0x7A</td>
+<td>z</td>
+<td>小写字母z</td>
+</tr>
+<tr class="even">
+<td>0111 1011</td>
+<td>0173</td>
+<td>123</td>
+<td>0x7B</td>
+<td>{</td>
+<td>开花括号</td>
+</tr>
+<tr class="odd">
+<td>0111 1100</td>
+<td>0174</td>
+<td>124</td>
+<td>0x7C</td>
+<td>|</td>
+<td>垂线</td>
+</tr>
+<tr class="even">
+<td>0111 1101</td>
+<td>0175</td>
+<td>125</td>
+<td>0x7D</td>
+<td>}</td>
+<td>闭花括号</td>
+</tr>
+<tr class="odd">
+<td>0111 1110</td>
+<td>0176</td>
+<td>126</td>
+<td>0x7E</td>
+<td>~</td>
+<td>波浪号</td>
+</tr>
+<tr class="even">
+<td>0111 1111</td>
+<td>0177</td>
+<td>127</td>
+<td>0x7F</td>
+<td>DEL (delete)</td>
+<td>删除</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ascii码查询程序"> 10.3 ASCII码查询程序</h3>
+<p><strong>十进制ASCII码查询</strong>：printf(“%d”,’[字符]’)；</p>
+<p><strong>十六进制ASCII码查询</strong>：printf(“%x”,’[字符]’)；</p>
+<blockquote>
+<p><strong>八进制ASCII码查询</strong>：printf(“%o”,’[字符]’)；</p>
+</blockquote>
+<h2 id="十一变量存储类型">十一、变量存储类型</h2>
+<h3 id="动态区栈区变量"> 11.1 动态区（栈区）变量</h3>
+<p><strong>定义方式</strong>：大括号内定义的变量自动为动态区，大括号外定义需要前置auto；</p>
+<p><strong>初值定义</strong>：默认初值是无法使用的CC，动态刷新改变值；</p>
+<p><strong>生命周期</strong>：只在大括号内存在，出大括号自动释放空间；</p>
+<p><em><u><strong>注</strong>：在大括号外但是在生命周期内时需要指针间接调用；</u></em></p>
+<h3 id="动态区堆区变量"> 11.2 动态区（堆区）变量</h3>
+<p><strong>定义方式</strong>：malloc([字节数]);申请堆区空间，返回void*指针指向第一个字节；</p>
+<p><em><u><strong>注1</strong>：使用malloc后需要检查返回值是否为NULL（无连续空间）；</u></em></p>
+<p><em><u><strong>注2</strong>：使用完空间一定要记得在程序里用free([指针]);释放！但是程序爆掉会自行释放；</u></em></p>
+<p><strong>初值定义</strong>：默认值是无法使用的FE，动态刷新改变值；</p>
+<p><strong>生命周期</strong>：存在直到空间释放；</p>
+<h3 id="静态区变量"> 11.3 静态区变量</h3>
+<p><strong>定义方式</strong>：程序开始时大括号外的全局变量自动为静态区，大括号内定义需前置static；</p>
+<p><strong>初值定义</strong>：默认初始值0，只会被初始化一次；</p>
+<p><strong>生命周期</strong>：程序运行时始终存在，但是在一些区域无法直接调用，需要使用指针；</p>
+<h2 id="十二函数">十二、函数</h2>
+<h3 id="函数的定义"> 12.1 函数的定义</h3>
+<p><strong>有参函数</strong>：[类型名] [函数名] ([类型名] [形参名],…){
+[语句]; return [返回值];}</p>
+<p><strong>无参函数</strong>：[类型名] [函数名] (void){ [语句]; return
+[返回值];}</p>
+<p><strong>无类型函数</strong>（不推荐）：void [函数名] ([类型名]
+[形参名],…){ [语句]; }</p>
+<p><em><u><strong>注1：</strong>函数的类型等同于其返回值的类型；</u></em></p>
+<p><em><u><strong>注2：</strong>函数形参名可以与函数外变量（甚至是实参）相同，函数体内部优先表示形参；</u></em></p>
+<h3 id="函数的声明"> 12.2 函数的声明</h3>
+<p><strong>场合</strong>：在程序中函数定义的代码之前调用函数，需要在相关程序的开头声明函数；</p>
+<p><strong>格式</strong>：[类型名] [函数名] ([类型名],[类型名],…);</p>
+<p><em><u><strong>注：</strong>数组形参声明时可以写全数组形参名和所有参数（如：int
+a[4][2]）；</u></em></p>
+<h3 id="函数的调用"> 12.3 函数的调用</h3>
+<p><strong>格式</strong>：[函数名] ([实参名],…);</p>
+<p><strong>场合</strong>：赋值、表达式、输入输出语句；</p>
+<p><em><u><strong>注：</strong>函数每次调用都会完整执行里面的代码，所以无论返回值有没有用，函数的代码都执行了；</u></em></p>
+<h3 id="函数参数的传递"> 12.4 函数参数的传递</h3>
+<p><strong>调用开始</strong>：调用函数时断点保护压栈，形参分配存储空间，实参赋给形参；</p>
+<p><strong>调用过程</strong>：实参无法直接调用，形参是函数处理的变量，全局变量可以直接或间接调用；</p>
+<p><strong>调用结束</strong>：函数返回一个值，形参空间被释放，里面保存的信息消失；</p>
+<p><strong>参数双向传递的情形：</strong></p>
+<p><strong>地址结合</strong>：无法直接调用的在生命期里的变量可在函数中通过指针进行修改，调用结束不恢复；</p>
+<p><strong>数组形参</strong>：数组名在形参中即相当于一个指针，二维数组的长度说明了对应行指针变量的长度；</p>
+<h3 id="函数的返回值"> 12.5 函数的返回值</h3>
+<p><strong>一般情况</strong>：函数只能返回一个值；</p>
+<p><strong>返回多个值的方法：</strong></p>
+<p><strong>返回一组类型相同的值</strong>：在函数内定义数组保存这些值，返回这个数组对应的行指针或首地址；</p>
+<p><strong>返回一组类型不同的值</strong>：定义结构体，使函数返回保存这些值的结构体；</p>
+<h3 id="函数存储类型"> 12.6 函数存储类型</h3>
+<p><strong>外部函数</strong>：可被项目中其它文件调用的函数，为一般默认情形，在其它文件调用前需要声明；</p>
+<p><strong>外部函数的声明</strong>：extern+一般的声明方式；</p>
+<p><strong>内部函数</strong>：定义时前缀static，只能在本代码文件中调用；</p>
+<h3 id="函数指针">12.7 函数指针</h3>
+<p><strong>函数的地址</strong>：函数名即代表函数首条语句在代码区中的地址；</p>
+<p><strong>函数指针定义</strong>：[函数类型] (*[指针变量名])
+([形参类型]…);</p>
+<p><strong>函数指针赋值</strong>：[指针变量名]=[函数名];</p>
+<p><strong>函数指针调用</strong>：[指针变量名] ([实参名]…);</p>
+<p><strong>函数指针意义</strong>：在一个函数需要根据不同需求调用不同函数时使用统一形参表示这些函数；</p>
+<h3 id="递归调用"> 12.8 递归调用</h3>
+<p><strong>含义</strong>：函数直接或间接的自我调用；</p>
+<blockquote>
+<p><strong>两个要素</strong>：边界条件（使递归为有限次数）、递归关系（实现自我调用）；</p>
+</blockquote>
+<p><strong>使用原因</strong>：实现函数自我调用的需求，或者使比较复杂的循环简单化；</p>
+<h3 id="排序算法"> 12.9 排序算法</h3>
+<p><strong>插入排序</strong>：n个数的数组a内从大到小进行排序——</p>
+<blockquote>
+<p><mark>#include &lt;stdio.h&gt;</mark></p>
+<p><mark>#include &lt;stdlib.h&gt;</mark></p>
+<p><mark>int a[];</mark></p>
+<p><mark>int iArrange(int iIndex){</mark></p>
+<p><mark>if (iIndex==0) return 0;//边界条件</mark></p>
+<p><mark>else{</mark></p>
+<p><mark> int i=0;</mark></p>
+<p><mark> iArrange(iIndex-1);//先对前面的数排序</mark></p>
+<p><mark> for (;i&lt;iIndex;i++){</mark></p>
+<p><mark> //把更大的数换到前面</mark></p>
+<p><mark> if (*(a+i)&lt;*(a+iIndex)){</mark></p>
+<p><mark> int iTemp=*(a+iIndex);</mark></p>
+<p><mark> *(a+iIndex)=*(a+i);</mark></p>
+<p><mark> *(a+i)=iTemp;</mark></p>
+<p><mark> }</mark></p>
+<p><mark> }</mark></p>
+<p><mark> return 0;</mark></p>
+<p><mark>}</mark></p>
+<p><mark>}</mark></p>
+<p><mark>int main(){</mark></p>
+<p><mark>iArrange(数组长度);</mark></p>
+<p><mark>system("pause");</mark></p>
+<p><mark>return 0;</mark></p>
+<p><mark>}</mark></p>
+</blockquote>
+<p><mark><strong>选择排序</strong>：</mark>n个数的数组a内从大到小进行排序——</p>
+<p><mark>#include &lt;stdio.h&gt;</mark></p>
+<blockquote>
+<p><mark>#include &lt;stdlib.h&gt;</mark></p>
+<p><mark>int a[];</mark></p>
+<p><mark>int iArrange(int iLen){</mark></p>
+<p><mark>int i,j;</mark></p>
+<p><mark>for (i=0;i&lt;iLen-1;i++){</mark></p>
+<p><mark> //选择数组中第n大的放到第n个</mark></p>
+<p><mark> for (j=i;j&lt;iLen;j++){</mark></p>
+<p><mark> if (*(a+j)&gt;*(a+i)){</mark></p>
+<p><mark> //遇到更大的就换到第n个</mark></p>
+<p><mark> int iTemp=*(a+j);</mark></p>
+<p><mark> *(a+j)=*(a+i);</mark></p>
+<p><mark> *(a+i)=iTemp;</mark></p>
+<p><mark> }</mark></p>
+<p><mark> }</mark></p>
+<p><mark>}</mark></p>
+<p><mark>return 0;</mark></p>
+<p><mark>}</mark></p>
+<p><mark>int main(){</mark></p>
+<p><mark>iArrange(数组长度);</mark></p>
+<p><mark>system("pause");</mark></p>
+<p><mark>return 0;</mark></p>
+<p><mark>}</mark></p>
+</blockquote>
+<p><strong>冒泡排序</strong>：n个数的数组a内从大到小进行排序——</p>
+<p><mark>#include &lt;stdio.h&gt;</mark></p>
+<blockquote>
+<p><mark>#include &lt;stdlib.h&gt;</mark></p>
+<p><mark>int a[];</mark></p>
+<p><mark>int iArrange(int iLen){</mark></p>
+<p><mark>int i=0,j;</mark></p>
+<p><mark>for (;i&lt;iLen-1;i++){</mark></p>
+<p><mark> //使第i位变成其后所有位的最大值</mark></p>
+<p><mark> for (j=iLen-2;j&gt;=i;j--){</mark></p>
+<p><mark> //相邻数让大的在前</mark></p>
+<p><mark> if (*(a+j)&lt;*(a+j+1)){</mark></p>
+<p><mark> int iTemp=*(a+j+1);</mark></p>
+<p><mark> *(a+j+1)=*(a+j);</mark></p>
+<p><mark> *(a+j)=iTemp;</mark></p>
+<p><mark> }</mark></p>
+<p><mark> }</mark></p>
+<p><mark>}</mark></p>
+<p><mark>return 0;</mark></p>
+<p><mark>}</mark></p>
+<p><mark>int main(){</mark></p>
+<p><mark>iArrange(数组长度);</mark></p>
+<p><mark>system("pause");</mark></p>
+<p><mark>return 0;</mark></p>
+<p><mark>}</mark></p>
+</blockquote>
+<h2 id="十三指针和数组">十三、指针和数组</h2>
+<h3 id="指针变量概念"> 13.1 指针变量概念</h3>
+<p><strong>指针</strong>：变量（或代码）存储的（首）地址；</p>
+<p><strong>指针变量</strong>：存储变量（或代码）指针的变量；</p>
+<p><strong>变量长度</strong>：64位为8B，32位为4B；</p>
+<p><strong>指针变量两个属性</strong>：保存的指针指向的变量、指向的变量类型（基类型）；</p>
+<p><strong>指针变量数据类型</strong>：基类型*的类型（或void*）；</p>
+<p><strong>空类型</strong>：void*，空类型指针可以指向任何一类变量，取具体类型需要强制类型转换；</p>
+<p><em><u><strong>注1：</strong>指针变量的数据类型既不是基类型，也不是一般化的“指针”类型；</u></em></p>
+<p><em><u><strong>注2：</strong>空类型指针不确定长度无法进行加减整数的偏移运算，但是可以强制类型转换；</u></em></p>
+<h3 id="指针变量操作"> 13.2 指针变量操作</h3>
+<p><strong>定义</strong>：[基类型] *[变量名];</p>
+<p><em><u><strong>注：</strong>高级指针即连着打多个*，其变量类型也是多个*的高级指针类型；</u></em></p>
+<p><strong>初始化</strong>：定义时可以同时初始化，也可以不初始化，但是不能不赋值直接使用野指针——</p>
+<p><u>方法1：</u>[基类型] *[变量名]=[现有指针变量];</p>
+<p><u>方法2：</u>[基类型] *[变量名]=&amp;[所指变量名];</p>
+<p><u>方法3：</u>[基类型] *[变量名]=([基类型]*)malloc([所需字节数]);
+<em><u>（<strong>注：</strong>相当于数组，用完需要free）</u></em></p>
+<p><u>方法4：</u>[基类型] *[变量名]= ([基类型]*)[具体地址];</p>
+<p><strong>赋值和操作</strong>：与初始化类似——</p>
+<p><u>方法1：</u>[变量名]=[现有指针];</p>
+<p><em><u><strong>注1：</strong>后面可以进行加减法使指针指向偏移，加减法整数自动转换为基类型对应长度；</u></em></p>
+<p><em><u><strong>注2：</strong>现有指针可为指针变量、数组/字符串名（首地址）、函数名（入口地址）等；</u></em></p>
+<p><u>方法2：</u>[变量名]=&amp;[所指变量名];</p>
+<p><u>方法3：</u>[变量名]= ([基类型]*)[具体地址];</p>
+<p><u>方法4：</u>[变量名]+= [向后移动基类型变量个数整数];</p>
+<blockquote>
+<p><em><u><strong>注：</strong>+=可以换成-=；</u></em></p>
+</blockquote>
+<p><em><u><strong>注1：</strong>函数操作指针与操作其它变量无异，包括形参的单向传递等；</u></em></p>
+<p><em><u><strong>注2：</strong>指针形参可以间接访问作用范围外的变量，对这些变量的操作可不因函数结束恢复；</u></em></p>
+<h3 id="变量访问方式"> 13.3 变量访问方式</h3>
+<p><strong>直接访问</strong>：变量名代表存储空间，在变量作用范围内利用变量名直接访问；</p>
+<p><strong>间接访问</strong>：&amp;[变量名]取变量地址，*[指针]获得变量存储空间，在变量生命周期内即可间接访问；</p>
+<p><em><u><strong>注：</strong>访问变量都是访问存储空间，变量的值在存储空间中以一定编码方式储存，二者时常混用；</u></em></p>
+<h3 id="数组基本操作"> 13.4 数组基本操作</h3>
+<p><strong>数组定义</strong>：数组名即数组首个元素的指针——</p>
+<p><u>方法1：</u>[元素类型] [数组名][[数组长度]];</p>
+<p><em><u><strong>注1：</strong>高维数组定义[类型] [数组名]
+[[最高维长度]]…[[最低维长度]];</u></em></p>
+<p><em><u><strong>注2：</strong>数组长度的表示只能是常量，常变量也不行！</u></em></p>
+<p><em><u><strong>注3：</strong>指针类型可以定义数组——[基类型]*[数组名][[数组长度]];</u></em></p>
+<p><em><u><strong>注4：</strong>紧跟在变量名后面有[]，就意味着这个变量名指的是数组；</u></em></p>
+<p><u>方法2：</u>[元素类型] *[数组名]=
+([元素类型]*)malloc([长度*元素类型对应存储空间大小]);</p>
+<p><em><u><strong>注1：</strong>这与指针定义无异，用完需要free，需要检查返回值是否为NULL；</u></em></p>
+<p><em><u><strong>注2：</strong>本定义左右可以拆开，数组长度不受指针类型和长度的制约；</u></em></p>
+<p><em><u><strong>注3：</strong>malloc申请的空间大小可以是变量，但是记得乘以元素类型长度；</u></em></p>
+<p><strong>一维数组初始化</strong>：[元素类型]
+[数组名][[数组长度]]={[元素值],[元素值],…};</p>
+<p><strong>一维字符数组初始化另一种方式</strong>：char
+[字符串名][[字符串长度]]=”[字符串内容]”;</p>
+<p><em><u><strong>注1：</strong>字符串内容长度应当比字符串长度至少小1，以便末尾自动补’\0’；</u></em></p>
+<p><em><u><strong>注2：</strong>运用字符串相关的函数和功能均需要末尾存在’\0’作为终止符；</u></em></p>
+<p><strong>数组不完全初始化时的自动初始化</strong>：数组空间中的填充内容为——</p>
+<p><u>定义在静态区：</u>紧着前面的元素初始化，后面所有元素自动补0（对字符串就是’\0’）；</p>
+<p><u>定义在动态区：</u>紧着前面的元素初始化，后面所有字节补CC（字符串缺少终止符）；</p>
+<p><strong>高维数组初始化</strong>：不完全初始化时紧着前面的元素初始化——</p>
+<p><u>按各个维定义：</u>[元素类型]
+[数组名][[数组长度]]={{[元素值],…},{[元素值],…},…};</p>
+<p><u>按一维数组定义：</u>[元素类型]
+[数组名][[数组长度]]={[元素值],[元素值],…};</p>
+<p><em><u><strong>注：</strong>此时紧着靠前的数组元素初始化；</u></em></p>
+<p><em><u><strong>注1：</strong>高维数组存储时即为按最小级别元素顺序排列成的一维数组的顺序存储；</u></em></p>
+<p><em><u><strong>注2：</strong>高维数组和一维数组的区别在于调用的方式和相关指针的类型；</u></em></p>
+<p><strong>数组的使用</strong>：除了初始化之外均只能分元素而不能整体使用（字符串有特殊使用方式）；</p>
+<p><strong>数组作为函数参数</strong>：当作指针常量理解；</p>
+<h3 id="数组退化为指针"> 13.5 数组退化为指针</h3>
+<p><strong>一维数组</strong>：数组名为指针常量，其值为首元素地址，其类型即基类型为其元素类型的指针类型；</p>
+<p><strong>高维数组</strong>：看作元素为低一维数组的一维数组，x维数组名需要x个*才能得到首元素的值；</p>
+<p><strong>字符串常量</strong>：存储在代码区，首位的地址即其指针，其内容不可以被修改；</p>
+<p><em><u><strong>注1：</strong>二维数组名的指针类型是行指针，取值一次得到“行”，即该行首元素的地址；</u></em></p>
+<p><em><u><strong>注2：</strong>[]运算符可以看作指针加了内部的整数之后进行了一次取值；</u></em></p>
+<h3 id="一维数组元素值的表示"> 13.6 一维数组元素值的表示</h3>
+<p><em><u><strong>注：</strong>数组的位次序号都是从0开始的！</u></em></p>
+<p><strong>下标法</strong>：[数组名][[位次序号]]；</p>
+<p><strong>指针法</strong>：*([数组名]+[位次序号])；<em><u><strong>注：</strong>此时位次序号自动转换为了数组名对应的指针变量类型；</u></em></p>
+<h3 id="二维数组元素值的表示"> 13.7 二维数组元素值的表示</h3>
+<p><strong>下标法</strong>：[数组名][[行序号]][[行内位次序号]]；</p>
+<p><strong>指针法</strong>：*(*([数组名]+[行序号])+[位次序号])；</p>
+<p><strong>混合法</strong>：*([数组名] [[行序号]]+ [位次序号])；</p>
+<h3 id="空指针"> 13.8 空指针</h3>
+<p><strong>概念</strong>：有类型但不指向任何地址的指针；</p>
+<p><strong>定义</strong>：[基类型] *[指针名]=NULL;
+<em><u><strong>注：</strong>头文件已有#define NULL 0；</u></em></p>
+<p><em><u><strong>注：</strong>空指针不是野指针！</u></em></p>
+<h3 id="指针变量定义的相关模糊表述一览"> 13.9
+指针变量定义的相关模糊表述一览</h3>
+<p><em><u><strong>注1：</strong>紧跟[]的名称就是数组名（即变成加*的类型）；</u></em></p>
+<p><em><u><strong>注2：</strong>末尾为([形参])的代表函数；</u></em></p>
+<p><em><u><strong>注3：</strong>*裸露在外面即指针类型或其组成的数组；</u></em></p>
+<p><strong>[基类型] *p</strong>：基类型指针变量p；</p>
+<blockquote>
+<p><strong>[基类型] **p</strong>：基类型二级指针变量p；</p>
+</blockquote>
+<p><strong>[基类型]
+*p[n]</strong>：基类型指针变量组成的指针数组p，长度为n；</p>
+<p><strong>[基类型] (*p)
+[n]</strong>：基类型行指针变量p，+1代表前进n*基类型长度个字节，二维数组名为此类型；</p>
+<blockquote>
+<p><strong>[基类型] *(*p)
+[n]</strong>：基类型长n的行指针变量的指针类型p（一种二级指针）；</p>
+</blockquote>
+<p><strong>[基类型]
+*p[n][m]</strong>：+1代表前进n*m*基类型长度个字节，三维基类型数组名即为此类型；</p>
+<blockquote>
+<p><strong>[基类型] (*p[n])[m]</strong>：基类型长n的行指针变量数组；</p>
+<p><strong>[基类型] *p([形参])</strong>：返回值为指针的函数p；</p>
+<p><strong>[基类型]( *p)([形参])</strong>：函数指针p；</p>
+<p><strong>[基类型](
+*p[n])([形参])</strong>：长度为n的函数指针数组p；</p>
+<p><strong>[基类型]*(
+*p)([形参])</strong>：返回基类型指针变量类型的函数指针p；</p>
+<p><strong>[基类型]* *p([形参])</strong>：返回值为二级指针的函数p；</p>
+</blockquote>
+<h2 id="十四结构体">十四、结构体</h2>
+<p><em><u><strong>注：</strong>结构体变量用在函数、数组中与一般的基本类型变量区别不大；</u></em></p>
+<h3 id="结构体类型的申明变量定义和初始化方法"> 14.1
+结构体类型的申明、变量定义和初始化方法</h3>
+<p><em><u><strong>注：</strong>结构体类型申明的末尾无论是什么都有分号！</u></em></p>
+<p><strong>做法1</strong>：最标准但最繁琐的做法（可以不进行初始化）——</p>
+<p>struct [结构体类型名]{[分量类型] [分量名];…;};</p>
+<p>struct [结构体类型名] [结构体变量名] = {[分量值],[分量值],…};</p>
+<p><strong>做法2</strong>：联合申明和变量定义（变量定义同时可以初始化）——</p>
+<p>struct [结构体类型名]{[分量类型] [分量名];…;}[变量名],[变量名],…;</p>
+<p><strong>做法3</strong>：只使用一次的结构体类型（变量定义同时可以初始化）——</p>
+<p>struct{[分量类型] [分量名];…;}[变量名],[变量名],…;</p>
+<p><strong>做法4</strong>：可以在申明完成后使用时省略struct（但是申明过程中用结构体指针仍然需要）——</p>
+<p>typedef struct [结构体类型名]{[分量类型] [分量名];…;}
+[结构体类型名];</p>
+<p>[结构体类型名] [结构体变量名] = {[分量值],[分量值],…};</p>
+<h3 id="结构体类型变量存储规则"> 14.2 结构体类型变量存储规则</h3>
+<p><em><u><strong>注：</strong>规则比较抽象，反正比所有分量总和一般来说是大的；</u></em></p>
+<p><strong>规则一</strong>：第一个成员首地址为结构体变量首地址；</p>
+<p><strong>规则二</strong>：其它成员的首地址都较结构体首地址向后偏移了对齐数的整数倍个字节；</p>
+<p><em><u><strong>注：</strong>对齐数=min{成员类型存储空间大小,系统默认值（vs2012为8）}；</u></em></p>
+<p><strong>规则三</strong>：结构体总存储空间大小要求为最大对齐数的整数倍（不行就扩充）；</p>
+<p><strong>规则四</strong>：嵌套结构体时，嵌套的结构体对齐到自己最大对齐数的整数倍；</p>
+<h3 id="结构体变量的引用"> 14.3 结构体变量的引用</h3>
+<p><strong>作为整体引用</strong>：仅限于取地址、为同类型结构体变量赋值等少数情况；</p>
+<p><strong>变量名分量引用</strong>：[结构体变量名].[成员名]；</p>
+<p><strong>指针指向分量引用</strong>：[指向结构体变量的指针]-&gt;[成员名]；</p>
+<h3 id="结构体的意义"> 14.4 结构体的意义</h3>
+<p><strong>函数返回多维参数</strong>：定义返回值为结构体的函数可以等效于返回多个长度不一定相同的值；</p>
+<p><strong>方便排序</strong>：方便根据某类量的某个性质的顺序进行对这类量的所有性质的排序；</p>
+<p><strong>性质紧密相关</strong>：可以使不可分割的不同性质真正地“不分割”了；</p>
+<h3 id="链表"> 14.5 链表</h3>
+<p><strong>概念</strong>：一个结构体，其分量包含指向同类另一个/一些结构体的指针；</p>
+<p><strong>含义</strong>：通过结构体中的指针将不同的结构体串成一条链，较数组处理起来更加自由；</p>
+<p><strong>操作</strong>：通过分配和释放空间、改变结构体中指针的指向进行链表操作，视情况具体而定；</p>
+<p><strong>建立</strong>：辅助定义三个指针（首指针、尾指针、新变量指针）；</p>
+<h2 id="十五其它自定义变量类型">十五、其它自定义变量类型</h2>
+<h3 id="枚举类型"> 15.1 枚举类型</h3>
+<p><strong>类型说明</strong>：enum [类型标识符]
+{[元素]=[整数],[元素],…};</p>
+<p><em><u><strong>注：</strong>每个元素后都可以赋一个整数值，如果没有赋值自动定义为上一个元素的整数值加一；</u></em></p>
+<p><strong>变量定义和初始化</strong>：可以不同时进行初始化——</p>
+<blockquote>
+<p><u>方法1：</u>enum [类型说明符] [变量名]=[元素];</p>
+<p><u>方法2：</u>enum [类型说明符] [变量名]=(enum
+[类型说明符])[整数];</p>
+</blockquote>
+<p><em><u><strong>注：</strong>enum类型的元素都是实打实的值，不能够说明后再对其赋值！</u></em></p>
+<p><strong>枚举型变量可以进行的操作</strong>：计算、赋值、自增自减（不推荐）、判断比较；</p>
+<p><strong>枚举型变量不可以进行的操作</strong>：用枚举元素输入输出；</p>
+<p><strong>意义</strong>：增强可读性；</p>
+<h3 id="定义类型别名"> 15.2 定义类型别名</h3>
+<p><strong>定义方式</strong>：typedef [已有类型名] [自定义类型名];</p>
+<p><strong>使用</strong>：在作用范围（大括号内或全局）可以直接用自定义类型名替换已有类型名；</p>
+<p><strong>意义</strong>：增强可读性、区分自己定义的变量类型和已有类型；</p>
+</div>
+<footer class="article-footer"><a href="index.html">← 返回文章目录</a></footer>
+</main>
+</div>
+</body></html>

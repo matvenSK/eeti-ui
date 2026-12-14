@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="尝试从线性代数与泛函分析出发，建立量子力学入门概念之间的联系。">
+<title>量子力学初次整理 · 孟芳邻的资料库</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">孟芳邻的资料库</a><a class="back" href="index.html">← Articles</a></header>
+<div class="reading-layout">
+<main class="article">
+<div class="article-meta"><span>物理 · 学习笔记</span><span>未注明</span></div>
+<h1 class="page-title">量子力学初次整理</h1>
+<p class="dek">尝试从线性代数与泛函分析出发，建立量子力学入门概念之间的联系。</p>
+<div class="article-body"><blockquote>
+<p>“Shut up and calculate.” (David Mermin)</p>
+<p>« Les mathématiques sont l’art de donner des noms différents à la
+même chose. » (Henri Poincaré)</p>
+<p>“工科福利。”（张颢）</p>
+</blockquote>
+<h1 class="TOC-Heading" id="目录">目录</h1>
+<p><a href="#零引言">零、引言 1</a></p>
+<p><a href="#一线性代数">一、线性代数 2</a></p>
+<blockquote>
+<p><a href="#线性空间">1.1 线性空间 2</a></p>
+<p><a href="#相似">1.2 相似 3</a></p>
+<p><a href="#酉空间">1.3 酉空间 3</a></p>
+</blockquote>
+<p><a href="#二泛函分析">二、泛函分析 4</a></p>
+<blockquote>
+<p><a href="#lebesgue空间">2.1 Lebesgue空间 4</a></p>
+<p><a href="#fourier变换">2.2 Fourier变换 5</a></p>
+<p><a href="#dirac函数">2.3 Dirac函数 5</a></p>
+</blockquote>
+<p><a href="#三基本公设">三、基本公设 6</a></p>
+<blockquote>
+<p><a href="#波函数">3.1 波函数 6</a></p>
+<p><a href="#算符公设">3.2 算符公设 6</a></p>
+<p><a href="#测量公设">3.3 测量公设 7</a></p>
+</blockquote>
+<p><a href="#四薛定谔方程">四、薛定谔方程 7</a></p>
+<blockquote>
+<p><a href="#动量算符">4.1 动量算符 7</a></p>
+<p><a href="#薛定谔方程的自洽性">4.2 薛定谔方程的自洽性 8</a></p>
+</blockquote>
+<h1 id="零引言">零、引言</h1>
+<p>由于笔者的线性代数功底很差，量子也是刚刚开始学，因此本文多会有不严谨的地方，仅为提供一种理解的新思路，请见谅。由于笔者看不懂（或者说懒得看）大部分定理的证明，因此大部分定理将不附带证明。本文撰写过程中参考了《量子力学基础教程》（王向斌等）、《线性代数入门》（梁鑫等）、《高等代数学》（张贤科等）、《离散数学》（左孝凌等）、《信号与系统》（郑君里等）、《电动力学》（郭硕鸿等）和智谱清言ChatGLM，有关的概念、定理和证明详情请参阅这些。</p>
+<p>量子力学的出现是建立在经典的牛顿力学和分析力学无法解决微观问题的基础上的，特点是使用<strong>波函数</strong>描述了粒子的所有物理信息，用<strong>算符</strong>对应并替代了经典的物理量，并导致了量子化和测不准等与宏观世界截然不同的规律。入门的量子力学讨论的仍然是<strong>低速情形</strong>，近光速的粒子（如光子）并不满足本文中提到的许多规律（如薛定谔方程、位置算符等），需要用相对论量子力学、量子光学等中更普遍的公设进行解释。对非纠缠混合粒子体系，<strong>密度矩阵</strong>会作为波函数的推广用于理论计算，本文也不涉及。</p>
+<p>量子力学首先需要解决的两个基本问题：</p>
+<ol type="1">
+<li><p>波函数和观测结果是什么关系？→<strong>算符和测量公设</strong>；</p></li>
+<li><p>波函数的演化规律如何？→<strong>薛定谔方程</strong>。</p></li>
+</ol>
+<p>一般的量子力学讲法是先沿历史发展顺序讨论量子力学的起源，再试图直观地引入波函数并用波恩规则解释其物理含义，先引入似乎更形象的波动力学再用似乎更抽象的矩阵力学与之对应。事实证明，这样总会导致逻辑混乱，并且大量重复自己专业已熟习的数学知识。因此，本文试图直接从先前课程已反复给出的数学定理入手，在数学意义上根据<strong>薛定谔绘景</strong>围绕两个基本问题对量子力学入门规律进行绘景框架上的解释。</p>
+<p>这里需要注意的是，任何一种语言（图像、代数、物理、程序、自然语言……）都是某种意义上现实世界的同态，不同语言选取的基不同，导致不同语言表象下对世界的描述复杂程度出现显著的差异，我们自然可以先寻找最简单的语言，再去寻找语言之间的同态关系。</p>
+<h1 id="一线性代数">一、线性代数</h1>
+<h2 id="线性空间">1.1 线性空间</h2>
+<p><strong>定义：</strong>给定非空集合<span
+class="math inline">\(\mathcal{V}\)</span>和数域<span
+class="math inline">\(\mathfrak{F}\)</span>，若<span
+class="math inline">\(\mathcal{V}\)</span>上定义了加法（存在结合律、交换律、单位元、逆元），<span
+class="math inline">\(\mathcal{V}\)</span>与<span
+class="math inline">\(\mathfrak{F}\)</span>之间定义数乘（存在单位元、结合律、左右分配律），则称<span
+class="math inline">\(\mathcal{V}\)</span>为<span
+class="math inline">\(\mathfrak{F}\)</span>上的<strong>线性空间</strong>，元素称为<strong>向量</strong>，有限维线性空间中的向量可以用坐标表示，有限列坐标可以拼成矩阵。</p>
+<p><strong>定义：</strong>线性空间<span
+class="math inline">\(\mathcal{V}\)</span>的非空子集<span
+class="math inline">\(\mathcal{M}\)</span>关于对应加法和数乘也构成线性空间，则称其为<strong>子空间</strong>。</p>
+<p><strong>定义：</strong><span
+class="math inline">\(\mathcal{V}\)</span>的两个子空间<span
+class="math inline">\(\mathcal{M}_{1},\mathcal{M}_{2}\)</span>对应集合的交集可以参与构成子空间，称为<strong>子空间的交</strong>；集合<span
+class="math inline">\(\mathcal{M}_{1} + \mathcal{M}_{2} ≔ \text{\{}m +
+n\text{|}m \in \mathcal{M}_{1},n \in
+\mathcal{M}_{2}\text{\}}\)</span>可以参与构成子空间，称为<strong>子空间的和</strong>；若子空间的和中任意向量的分解式<span
+class="math inline">\(m = m_{1} + m_{2},m_{1} \in \mathcal{M}_{1},m_{2}
+\in \mathcal{M}_{2}\)</span>唯一，称<span
+class="math inline">\(\mathcal{M
+=}\mathcal{M}_{1}\bigoplus_{}^{}\mathcal{M}_{2}\)</span>为它们的<strong>直和</strong>。</p>
+<p><strong>定义：</strong>两个线性空间<span
+class="math inline">\(\mathcal{U,V}\)</span>，定义它们的<strong>张量积</strong>为<span
+class="math inline">\(\mathcal{U \otimes V ≔}\text{\{}uv\text{|}u \in
+\mathcal{U,}v \in
+\mathcal{V}\text{\}}\)</span>，也是线性空间，维数为原线性空间维数之积，注意这里向量之间的并矢运算不满足交换律。</p>
+<p>[此处应有但为偷懒而省略线性相关、线性无关、线性表示、基、维数、零空间、列空间等概念的定义，详见《线性代数入门》2.2节、7.2节]</p>
+<p><strong>定义：</strong>线性空间<span
+class="math inline">\(\mathcal{U,V}\)</span>，若映射<span
+class="math inline">\(f:\mathcal{U} \rightarrow
+\mathcal{V}\)</span>满足对<span class="math inline">\(\forall a,b \in
+\mathcal{U,}k,l \in \mathfrak{F,}f(ka + lb) = kf(a) +
+lf(b)\)</span>，称其为<strong>线性映射</strong>；若两线性空间相同，称其为<strong>线性变换</strong>。有限维线性映射可以用矩阵表示，有限维线性变换可以用方阵表示。</p>
+<h2 id="相似">1.2 相似</h2>
+<p><strong>定义：</strong>对给定<span
+class="math inline">\(\mathcal{U}\)</span>线性变换<span
+class="math inline">\(f\)</span>，若对<span
+class="math inline">\(\lambda \in
+\mathfrak{F}\)</span>，存在非零向量<span class="math inline">\(x \in
+\mathcal{U}\)</span>使得<span class="math inline">\(f(x) = \lambda
+x\)</span>，则称<span class="math inline">\(\lambda\)</span>为<span
+class="math inline">\(f\)</span>的一个<strong>特征值</strong>，向量<span
+class="math inline">\(x\)</span>为属于<span
+class="math inline">\(\lambda\)</span>的一个<strong>特征向量</strong>，称<span
+class="math inline">\(\lambda I -
+f\)</span>的零空间为<strong>特征子空间</strong>。</p>
+<p><strong>定理：</strong>非零向量<span
+class="math inline">\(x\)</span>为属于<span
+class="math inline">\(\lambda\)</span>的一个特征向量，当且仅当<span
+class="math inline">\(x\)</span>在其特征子空间中。</p>
+<p><strong>定理：</strong>属于不同特征值的特征向量线性无关。</p>
+<p><strong>定义：</strong>方阵<span
+class="math inline">\(A\)</span>的特征值<span
+class="math inline">\(\lambda_{i}\)</span>的<strong>代数重数</strong>定义为<span
+class="math inline">\(|\lambda I - A|\)</span>（行列式）中因式<span
+class="math inline">\(\lambda -
+\lambda_{i}\)</span>的次数，<strong>几何重数</strong>定义为<span
+class="math inline">\(\lambda_{i}\)</span>对应特征子空间的维数。</p>
+<p><strong>定义：</strong>对方阵<span class="math inline">\(A,\
+B\)</span>，若存在可逆矩阵<span class="math inline">\(P\)</span>使<span
+class="math inline">\(B = P^{-
+1}AP\)</span>，称两矩阵<strong>相似</strong>。</p>
+<p><strong>定理：</strong>线性空间做基变换，其上线性变换的矩阵做相似变换。基变换下线性变换（矩阵）特征值（不变因子）保持不变。</p>
+<p><strong>定理：</strong>矩阵相似于Jordan标准型，当各特征值的代数重数等于几何重数时，Jordan标准型为对角矩阵（即<strong>可对角化</strong>），对角矩阵各元素为各特征值，使用的可逆矩阵对应位置列向量为对应特征向量。</p>
+<p><strong>定义：</strong>若存在可逆矩阵<span
+class="math inline">\(P\)</span>使<span class="math inline">\(P^{-
+1}AP\)</span>和<span class="math inline">\(P^{-
+1}BP\)</span>均为对角阵，则称<span
+class="math inline">\(A,B\)</span>可<strong>同时对角化</strong>。若<span
+class="math inline">\(AB = BA\)</span>，则称<span
+class="math inline">\(A,B\)</span><strong>可交换</strong>。<u>若</u><span
+class="math inline">\(A,B\)</span><u>的列空间不一致，将不加说明地用</u><span
+class="math inline">\(A\bigotimes_{}^{}I\)</span><u>和</u><span
+class="math inline">\(I\bigotimes_{}^{}B\)</span><u>替换原矩阵。</u></p>
+<p><strong>定理：</strong>同时对角化、存在一组共同的完备<em>（若列空间一致，即维数个线性无关的；若列空间不一致，即</em><span
+class="math inline">\(\text{dim}\left( A\bigotimes_{}^{}B
+\right)\)</span><em>个线性无关的）</em>特征向量、可交换，三个条件互相等价。</p>
+<h2 id="酉空间">1.3 酉空间</h2>
+<p><strong>定义：</strong>给定<span
+class="math inline">\(\mathbb{C}\)</span>上线性空间<span
+class="math inline">\(\mathcal{V}\)</span>，若其上定义的二元函数<span
+class="math inline">\(\left\langle \bullet , \bullet \right\rangle
+\rightarrow \mathbb{C}\)</span>满足：</p>
+<ol type="1">
+<li><p><strong>共轭</strong>对称性：<span class="math inline">\(\forall
+a,b \in \mathcal{V,}\left\langle a,b \right\rangle =
+\overline{\left\langle b,a \right\rangle}\)</span>；</p></li>
+<li><p>（<strong>共轭</strong>）线性性：<span
+class="math inline">\(\forall a_{1},a_{2},b \in \mathcal{V,}k_{1},k_{2}
+\in \mathbb{C,}\left\langle k_{1}a_{1} + k_{2}a_{2},b \right\rangle =
+k_{1}\left\langle a_{1},b \right\rangle + k_{2}\left\langle a_{2},b
+\right\rangle\)</span>；</p></li>
+<li><p>正定性：<span class="math inline">\(\forall a \in
+\mathcal{V,}\left\langle a,a \right\rangle \geq
+0\)</span>，等号当且仅当<span class="math inline">\(a =
+0\)</span>；</p></li>
+</ol>
+<p>则称该二元函数为空间上一<strong>内积</strong>，该空间为<strong>酉空间</strong>（复内积空间），称内积为0两向量<strong>正交</strong>。</p>
+<p><strong>定理：</strong>酉空间中有<strong>Cauchy-Schwarz不等式</strong><span
+class="math inline">\(\left| \left\langle a,b \right\rangle \right| \leq
+\left| |a| \right|\left| |b|
+\right|\)</span>，取等当且仅当共线。从而可以定义向量<strong>模长</strong><span
+class="math inline">\(\left| |a| \right| =
+a^{H}a\)</span>，即其共轭转置和自身的点积。</p>
+<p><strong>定义：</strong>若对<span class="math inline">\(\forall x,\
+y,\ \langle f(x),\ y\rangle = \langle x,\ g(y)\
+\rangle\)</span>，称<span class="math inline">\(g =
+f^{*}\)</span>为<span
+class="math inline">\(f\)</span>的<strong>伴随映射</strong>，若<span
+class="math inline">\(f\)</span>有矩阵表示<span
+class="math inline">\(F\)</span>，则<span
+class="math inline">\(g\)</span>的矩阵表示为其<strong>共轭转置</strong><span
+class="math inline">\(F^{H}\)</span>。</p>
+<p><strong>定理：自伴变换</strong> <span class="math inline">\(\mathbf{f
+=}\mathbf{f}^{\mathbf{*}}\)</span>对应矩阵为<strong>Hermite矩阵</strong>
+<span class="math inline">\(A^{H} = A\)</span>；<strong>酉变换</strong>
+<span class="math inline">\(f^{*}f = ff^{*} =
+id_{\mathcal{V}}\)</span>对应矩阵为<strong>酉矩阵</strong> <span
+class="math inline">\(A^{H}A = AA^{H} =
+I_{n}\)</span>；<strong>正规变换</strong> <span
+class="math inline">\(ff^{*} =
+f^{*}f\)</span>对应矩阵为<strong>正规矩阵</strong> <span
+class="math inline">\(AA^{H} =
+A^{H}A\)</span>；自伴变换、酉变换都是正规变换；Hermite矩阵、酉矩阵都是正规矩阵。</p>
+<p><strong>定理：</strong>酉矩阵的行（列）向量组构成标准正交基，反之亦然，正交基变换下原变换矩阵<span
+class="math inline">\(F\)</span>做<strong>酉相似</strong>变换得到新的变换矩阵<span
+class="math inline">\(U^{- 1}FU = U^{H}FU\)</span>。</p>
+<p><strong>定理：</strong>酉相似标准型为上三角矩阵，有<strong>Schur分解</strong>
+<span class="math inline">\(U^{H}AU = T\)</span>，<span
+class="math inline">\(U\)</span>为酉矩阵，<span
+class="math inline">\(T\)</span>为上三角矩阵，且其对角元为<span
+class="math inline">\(A\)</span>的特征值（计重数）。</p>
+<p><strong>定理：Hermite矩阵特征值均为实数，酉矩阵特征值模均为1</strong>，矩阵是正规矩阵当且仅当它酉相似标准型为对角矩阵。</p>
+<p><strong>定理：</strong>若<span class="math inline">\(\lambda x =
+Ax\)</span>，则<strong>Rayleigh商</strong> <span
+class="math inline">\(\frac{x^{H}Ax}{x^{H}x} =
+\lambda\)</span>，证明显然。</p>
+<h1 id="二泛函分析">二、泛函分析</h1>
+<h2 id="lebesgue空间">2.1 Lebesgue空间</h2>
+<p><strong>定义：</strong>设<span class="math inline">\(L^{p} =
+L^{p}(E)\)</span>为可测集<span class="math inline">\(E \subset
+\mathbb{R}\)</span>上<span class="math inline">\(p \geq
+1\)</span>方可积的实或复值可测函数<span
+class="math inline">\(f\)</span>全体，令几乎处处相等两函数在空间中被认为相等。定义<strong>内积</strong>
+<span class="math inline">\(\left\langle f,g \right\rangle =
+\int_{E}^{}{\overline{f(x)}g(x)\text{d}x}\)</span>，<span
+class="math inline">\(\mathbf{p}\)</span><strong>方可积</strong> <span
+class="math inline">\(\int_{}^{}{\left| f(x) \right|^{p}\text{d}x} &lt;
+\infty\)</span>，<span
+class="math inline">\(\mathbf{p}\)</span><strong>-范数</strong> <span
+class="math inline">\(\left| |f| \right|_{p} = \left( \int_{E}^{}{\left|
+f(x) \right|^{p}\text{d}x}
+\right)^{1\text{/}p}\)</span>，<strong>度量</strong><span
+class="math inline">\(d(f,g) = \left| |f - g|
+\right|_{p}\)</span>，则对<span class="math inline">\(p,q \geq 1,\
+1\text{/}p + 1\text{/}q = 1\)</span>有<strong>Hölder不等式</strong>
+<span class="math inline">\(\left| |fg| \right|_{1} \leq \left| |f|
+\right|_{p}\left| |g| \right|_{q}\)</span>（<span
+class="math inline">\(p = q =
+2\)</span>即退化为为<strong>Cauchy不等式</strong>，内积定义有效）和<strong>Minkowsky不等式</strong>
+<span class="math inline">\(\left| |f + g| \right|_{p} \leq \left| |f|
+\right|_{p} + \left| |g|
+\right|_{p}\)</span>（范数定义有效）。称<strong>无穷维度量线性空间</strong><span
+class="math inline">\(L^{p}\)</span>为<strong>Lebesgue空间</strong>，性质与酉空间类似，其中的变换称为<strong>算子</strong>，从函数到数的算子称为<strong>泛函</strong>，从数到数的泛函称为<strong>函数</strong>。对多项式，可类似定义<strong>经典Hilbert空间</strong><span
+class="math inline">\(l^{p}\)</span>及其中各概念，只需将积分号转换为求和号，其也有相似的各定理。以下的讨论中默认<span
+class="math inline">\(E\mathbb{= R,\ }p = 2\)</span>。</p>
+<p><strong>定理：</strong>对内积空间<span
+class="math inline">\(V\)</span>，若<span
+class="math inline">\(S\)</span>为其完备凸子集，则<span
+class="math inline">\(\forall a \in V\)</span>在<span
+class="math inline">\(S\)</span>中有唯一<strong>最佳逼近</strong>，即存在唯一<span
+class="math inline">\(\widehat{s} \in S\)</span>使得<span
+class="math inline">\(\left| \left| a - \widehat{s} \right| \right| =
+\inf_{s \in S}\left| |a - s|
+\right|\)</span>，记该值为对应<strong>距离</strong>。若<span
+class="math inline">\(S\)</span>为<span
+class="math inline">\(V\)</span>完备子空间，则<strong>最佳逼近</strong>即满足<span
+class="math inline">\(\left( a - \widehat{s} \right)\bot
+S\)</span>的唯一向量<span class="math inline">\(\widehat{s} \in
+S\)</span>。与<span
+class="math inline">\(S\)</span>中任何向量正交的<span
+class="math inline">\(V\)</span>中向量全体构成<span
+class="math inline">\(S\)</span>的<strong>正交补</strong>，它与<span
+class="math inline">\(S\)</span>的正交直和即<span
+class="math inline">\(V\)</span>。</p>
+<h2 id="fourier变换">2.2 Fourier变换</h2>
+<p><strong>定义：</strong> <span
+class="math inline">\(L^{2}\)</span>空间中的<strong>Fourier基</strong><span
+class="math inline">\(\psi_{k}(x) =
+\text{e}^{ikx}\)</span>，满足<strong>正交性</strong>（<span
+class="math inline">\(\left\langle \psi_{j}(x),\psi_{k}(x) \right\rangle
+=
+\delta_{jk}\)</span>）和<strong>完备性</strong>（Bessel不等式和Parseval等式）。Fourier基下函数表达为<strong>Fourier变换</strong><span
+class="math inline">\(\mathcal{F}\left\lbrack \Psi(x) \right\rbrack =
+C(k) = \frac{1}{2\pi}\left\langle \psi_{k}(x),\Psi(x)
+\right\rangle\)</span>，<strong>Fourier逆变换</strong><span
+class="math inline">\(\mathcal{F}^{- 1}\left\lbrack C(k) \right\rbrack =
+\Psi(x) = \langle C(k)^{H}\ ,\
+\psi_{k}(x)\rangle\)</span>，<em>计算积分时</em><span
+class="math inline">\(C(k)^{H}\)</span><em>在左即直接使用</em><span
+class="math inline">\(C(k)\)</span><em>本身</em>。</p>
+<p><strong>定理：</strong><span
+class="math inline">\(L^{2}\)</span>空间中Fourier基的<strong>Parseval等式</strong>即<span
+class="math inline">\(\int_{- \infty}^{+ \infty}{\left| \Psi(x)
+\right|^{2}\text{d}x} = 2\pi\int_{- \infty}^{+ \infty}{\left| C(k)
+\right|^{2}\text{d}k}\)</span>，给出其完备性。</p>
+<p><strong>定理：</strong>对周期函数，Fourier基同构于<span
+class="math inline">\(l^{2}\)</span>空间的完备正交基，从而有周期函数<span
+class="math inline">\(f(t)\)</span>的<strong>Fourier级数</strong>定义<span
+class="math inline">\(f(t) = \sum_{n = - \infty}^{+
+\infty}{F(n\omega)\text{e}^{\text{i}n\omega
+t}}\)</span>，其中<strong>Fourier系数</strong>为<span
+class="math inline">\(F_{n} = \frac{1}{T}\int_{t_{0}}^{t_{0} +
+T}{f(t)\text{e}^{- \text{i}n\omega
+t}\text{d}t}\)</span>，为对应变换离散形式。</p>
+<p>[此处应有但为偷懒而省略Fourier变换的线性、对称性、尺度变换、平移、微分、积分、抽样、卷积等性质，详见《信号与系统》3.8节表3
+- 2]</p>
+<p><strong>定理：</strong><em>对分布函数傅立叶变换对</em><span
+class="math inline">\(h(t)\)</span><em>和</em><span
+class="math inline">\(H\left( \text{i}\omega
+\right)\)</span><em>，中心化前后方差模长不变，即中心化不影响讨论，中心化后方差</em><span
+class="math inline">\(\Delta t = \sqrt{\frac{\int_{- \infty}^{+
+\infty}{t^{2}h^{2}(t)\text{d}t}}{\int_{- \infty}^{+
+\infty}{h^{2}(t)\text{d}t}}}\)</span>，<span
+class="math inline">\(\Delta\omega = \sqrt{\frac{\int_{- \infty}^{+
+\infty}{\omega^{2}\left| H\left( \text{i}\omega \right)
+\right|\text{d}}\omega}{\int_{- \infty}^{+ \infty}{\left| H\left(
+\text{i}\omega \right)
+\right|\text{d}}\omega}}\)</span>，<em>代入傅立叶变换时域微分特性和帕塞瓦尔定理，修改</em><span
+class="math inline">\(\Delta\omega\)</span><em>形式得到</em><span
+class="math inline">\(\Delta t\Delta\omega = \sqrt{\frac{\int_{-
+\infty}^{+ \infty}{t^{2}h^{2}(t)\text{d}t}}{\int_{- \infty}^{+
+\infty}{h^{2}(t)\text{d}t}}}\sqrt{\frac{2\pi\int_{- \infty}^{+
+\infty}{\left| h^{&#39;}(t) \right|^{2}\text{d}t}}{2\pi\int_{-
+\infty}^{+
+\infty}{h^{2}(t)\text{d}t}}}\)</span>，<em>代入Cauchy-Schwarz不等式得到下限</em><span
+class="math inline">\(\Delta t\Delta\omega \geq \left| \frac{\int_{-
+\infty}^{+ \infty}{th(t)h^{&#39;}(t)\text{d}t}}{\int_{- \infty}^{+
+\infty}{h^{2}(t)\text{d}t}} \right| = \left| \frac{\int_{- \infty}^{+
+\infty}{t\text{d}h^{2}(t)}}{2\int_{- \infty}^{+
+\infty}{h^{2}(t)\text{d}t}} \right| =
+\frac{1}{2}\)</span><em>，最后一步用到分部积分公式</em>。得到<strong>测不准原理</strong>（Gabor关系式）：傅立叶变换对方差关系为<span
+class="math inline">\(\Delta t\Delta\omega \geq
+\frac{1}{2}\)</span>。</p>
+<h2 id="dirac函数">2.3 Dirac函数</h2>
+<p><strong>定义：Dirac泛函</strong><span
+class="math inline">\(\delta(t)\)</span>满足<span
+class="math inline">\(\delta(t - a) = 0(t \neq a),\int_{- \infty}^{+
+\infty}{\delta(t - a)f(t)\text{d}t} = f(a)\)</span>。</p>
+<p><strong>定理：</strong>Dirac函数的性质有<span
+class="math inline">\(\delta(at) = \frac{\delta(t)}{|a|}(a \neq
+0)\)</span>，<span class="math inline">\(\int_{- \infty}^{+
+\infty}{\delta(t)\text{d}t} = 1\)</span>，<span
+class="math inline">\(\delta(t) = \frac{1}{2\pi}\int_{- \infty}^{+
+\infty}{\text{e}^{\text{i}\omega
+t}\text{d}\omega}\)</span>，使用Dirac函数可以在连续空间中描述离散的行为，使描述统一且遵循相近规律。</p>
+<h1 id="三基本公设">三、基本公设</h1>
+<h2 id="波函数">3.1 波函数</h2>
+<p><strong>定义：波函数</strong><span
+class="math inline">\(\mathbf{\psi}\)</span>描述了一个研究对象的所有信息，表示这个对象当前的<strong>状态</strong>，<u>它投影到某子空间的某些基下可以表示为某些变量的<strong>函数</strong>或有限维<strong>向量</strong>，以在该坐标表象下表示其取值分布</u>。<em>类似的理解可以是一个人本身就是其“波函数”，包含了他的位置、质量、品德、智商等许多信息，但是可以只看其独立的位置信息，但是又由于人具有体积所以其位置的表示不可能是完全精确的一个点。</em></p>
+<p><strong>说明：</strong>波函数的模长和初相对自身属性来说不具有物理意义，因此在单独处理时可以进行归一化<span
+class="math inline">\(\frac{\psi}{|\psi|}\)</span>对后续运算进行简化，或乘以任意常的<span
+class="math inline">\(\text{e}^{\text{i}\theta}\)</span>修改初相而不影响模长。</p>
+<h2 id="算符公设">3.2 算符公设</h2>
+<p><strong>公设：</strong>每个物理量<span
+class="math inline">\(a\)</span>对应一个<strong>线性厄密算符</strong><span
+class="math inline">\(\widehat{\mathbf{a}}\)</span>，其特征值变量<span
+class="math inline">\(a\)</span>的各种取值即物理量的<strong>本征值</strong>，特征函数或向量<span
+class="math inline">\(\psi\)</span>即物理量对应的<strong>本征态</strong>（<em>体系的本征状态</em>），满足<span
+class="math inline">\(\widehat{a}\psi =
+a\psi\)</span>，本征态可以线性组合出任何真实存在的状态。</p>
+<p><strong>说明：</strong>由于线性厄密算符的特征值均为实数，且可被酉对角化，因此其具有<strong>完备的实特征值和特征向量</strong>，构成对应维度的特征子空间，波函数在其中的投影即其对应物理量的分布。</p>
+<p><strong>定义：</strong>若对任意波函数<span
+class="math inline">\(\psi\)</span>，算符<span
+class="math inline">\(A,B\)</span>满足<span class="math inline">\(AB\psi
+- BA\psi = 0\)</span>，则称两算符<strong>对易</strong>。</p>
+<p><strong>定理：</strong>对易算符具有一套共同的完备本征态，即可被同时对角化。</p>
+<p><strong>说明：</strong>比较常见的情况下，<u>对易算符的特征子空间相互正交，共同的完备本征态是二者本征态之间的张量积</u>，向量的张量积在函数中体现为相乘。这一方面意味着其中一个算符对应的物理量如何变化不会直接影响另一个对应的物理量，从而可以只讨论波函数在部分子空间下的投影，<em>但是这种投影可能导致部分算符的本征态投影为零向量，从而本征值亏损甚至缺失，使连续本征值量子化（如能量）乃至直接失去算符属性（时间）</em>；另一方面意味着具有共同完备本征态在分析上对应着变量分离，即对应波动方程的分离变量解法。<u>不对易的算符在特征子空间重叠的同时本征态有一定夹角</u>，利用酉变换可以进行基变换，从而酉变换可以实现算符之间、本征态之间的转换。</p>
+<p><strong>定理：</strong>若选定一组基并在该组基底下表达了波函数，本征态即为Dirac函数<span
+class="math inline">\(\delta\)</span>，算符即为左乘以对应物理量变量。</p>
+<h2 id="测量公设">3.3 测量公设</h2>
+<p><strong>公设：</strong>对一个物理量的测量即使波函数坍缩到对应算符的一个本征态上，对应本征值即测量值。对一个算符，总可将归一化的波函数展开为其对应各不相同本征值的本征态的线性叠加，对应系数的模平方即坍缩到该本征态的概率。</p>
+<p><strong>定义：</strong>当多个本征态对应一个本征值时，称为本征态<strong>简并</strong>。简并的本征态构成线性空间，其中任意态均为对应该本征值的本征态，因而不影响测量公设。</p>
+<p><strong>定理：</strong>测量的期望（<strong>平均值</strong>）即波函数对该算符的<strong>Rayleigh商</strong>。</p>
+<p><strong>定理：</strong>不对易的两算符，对其一对应的物理量进行测量时，必然且必须改变另一对应物理量的分布。对易的两算符，可以同时获得测量值，波函数坍缩到共同的本征态。</p>
+<p><strong>定理：</strong>归一化波函数在位置表象下，其各点取值的模平方为粒子的出现概率，即<strong>波恩规则</strong>。</p>
+<h1 id="四薛定谔方程">四、薛定谔方程</h1>
+<p><strong>薛定谔方程：</strong>波函数时间演化遵循波动方程公设<span
+class="math inline">\(\text{i}\hslash\frac{\partial}{\partial
+t}\psi(x,t) = \left( - \frac{\hslash^{2}}{2m} \bigtriangleup + V(x,t)
+\right)\psi(x,t)\)</span>。<u>它可以从德布罗意波的假说推导出来，然后得到一系列自洽结论</u>。</p>
+<h2 id="动量算符">4.1 动量算符</h2>
+<p><strong>猜想：</strong>根据光的波粒二象性，猜想对动量、动能确定的自由粒子，有<strong>德布罗意关系</strong>
+<span class="math inline">\(p = \hslash k,\ E =
+\hslash\omega\)</span>，从而在位置-时间表象下，动量-动能算符的本征函数即<span
+class="math inline">\(\psi(x,t) = \text{e}^{- \text{i}\text{(}\omega t -
+k \bullet x)} = \text{e}^{- \frac{\text{i}}{\hslash}(Et - p \bullet
+x)}\)</span>。</p>
+<p><strong>定理：</strong>在位置-时间表象下，位置算符<span
+class="math inline">\(\widehat{x} = x\)</span>，动量算符为<span
+class="math inline">\(\widehat{p} = -
+i\hslash\nabla\)</span>，若一个物理量在经典力学中表示为代数方程<span
+class="math inline">\(A =
+f(x,p,t,m,q,\ldots)\)</span>，则它的算符表示为<span
+class="math inline">\(\widehat{A} = f\left(
+\widehat{x},\widehat{p},t,m,q,\ldots
+\right)\)</span>，对具体情形可具体自洽证明。</p>
+<p><strong>定理：</strong>经典力学下动能<span
+class="math inline">\(E_{k} =
+\frac{p^{2}}{2m}\)</span>，从而动能算符<span
+class="math inline">\(\widehat{H_{k}} = - \frac{\hslash^{2}}{2m}
+\bigtriangleup\)</span>；经典势能为<span
+class="math inline">\(V(x,t)\)</span>时，能量算符（<strong>哈密顿量</strong>）<span
+class="math inline">\(\widehat{H} = - \frac{\hslash^{2}}{2m}
+\bigtriangleup + V\left( \widehat{x},t \right)\)</span>；速度算符<span
+class="math inline">\(\widehat{v} =
+\frac{\widehat{p}}{m}\)</span>，电流算符<span
+class="math inline">\(\widehat{I} = q\widehat{v}\)</span>。</p>
+<p><strong>定理：</strong>根据动量-动能算符的本征函数形式，可知以位置-时间为变量表示的波函数（位置-时间表象）和以动量-能量为变量表示的波函数（动量-能量表象）互为<strong>傅立叶变换对</strong>，<em>该变换体现波函数在傅立叶基下的展开。自由粒子动量、能量算符对易，束缚粒子动量、能量算符不对易，动量、能量算符的特征子空间不正交，一般只单独对位置-动量之间或时间-能量之间进行表象变换而不同时进行</em>。</p>
+<p><strong>说明：</strong><em>能量在现实中无法在全实数轴取值，即在现实空间中的投影使能量算符的本征值大量丢失，能量算符奇异化，根据泡利定理，时间没有对应的线性厄密算符（即无法测量），可以粗略理解为现实空间即时间的切片，因而“时间算符”的各“本征态”都被投影为了零向量</em>。</p>
+<p><strong>定理：</strong>位置-动量算符不对易，根据傅立叶变换的性质，有<strong>测不准关系</strong>
+<span class="math inline">\(\Delta p\Delta x \geq
+\frac{\hslash}{2},\Delta E\Delta t \geq
+\frac{\hslash}{2}\)</span>，表示在一对表象下另一对物理量可描述的最小精度具有内禀的限制。</p>
+<h2 id="薛定谔方程的自洽性">4.2 薛定谔方程的自洽性</h2>
+<p><strong>定理：</strong>根据自由空间中动量-能量本征态的形式，自然得到该本征态在位置-时间表象下应满足的波动方程形式为<span
+class="math inline">\(\text{i}\hslash\frac{\partial}{\partial
+t}\psi(x,t) = - \frac{\hslash^{2}}{2m} \bigtriangleup
+\psi(x,t)\)</span>，推广到一般情形得到<strong>薛定谔方程</strong> <span
+class="math inline">\(\text{i}\hslash\frac{\partial}{\partial
+t}\psi(x,t) = \left( - \frac{\hslash^{2}}{2m} \bigtriangleup + V(x,t)
+\right)\psi(x,t)\)</span>，它给出了波函数在各位置分布的时间演化规律满足的方程。</p>
+<p><strong>定理：</strong>在势能项不含时时，可以对时间、位置进行<strong>分离变量求解</strong>得到位置-时间表象下<strong>哈密顿量的本征态</strong>，该本征态的随时间变化能量保持不变，相位以复指数形式变化。</p>
+<p><strong>定理：</strong>特定能量约束下，系统所有可能的波函数均可以由对应哈密顿量的本征态线性组合得到，确定零时刻的本征态线性组合形式，后续时刻该线性组合形式不发生变化，即能量守恒。</p>
+<p><strong>定理：</strong>自由体系薛定谔方程<span
+class="math inline">\(V =
+0\)</span>，本征态即德布罗意关系给定的复指数波函数，<u>实现了德布罗意波假设和薛定谔方程公设之间的等价证明</u>，即假设一者就能推出另一者。</p>
+<p><strong>定理：</strong>波函数在特定坐标取值下的分布为<strong>几率密度</strong>
+<span class="math inline">\(w =
+|\Psi|^{2}\)</span>，定义<strong>几率流</strong> <span
+class="math inline">\(J = \text{Re}\left( \Psi^{*}\widehat{v}\Psi
+\right)\)</span>和经典意义下速度的分布对应，则有<strong>几率守恒定律</strong>
+<span class="math inline">\(\frac{\partial w}{\partial t} + \nabla
+\bullet J =
+0\)</span>保证全空间几率密度积分不变，<u>即初态归一化的波函数在演化后依然是归一化的</u>。</p>
+</div>
+<footer class="article-footer"><a href="index.html">← 返回文章目录</a></footer>
+</main>
+</div>
+</body></html>

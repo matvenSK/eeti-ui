@@ -1,0 +1,1106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="面向对象程序设计、输入输出流与 C++ 语言工具的期末复习笔记。">
+<title>程设 2 期末复习整理 · 孟芳邻的资料库</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="index.html">孟芳邻的资料库</a><a class="back" href="index.html">← Articles</a></header>
+<div class="reading-layout">
+<main class="article">
+<div class="article-meta"><span>C++ · 考试复习</span><span>未注明</span></div>
+<h1 class="page-title">程设 2 期末复习整理</h1>
+<p class="dek">面向对象程序设计、输入输出流与 C++ 语言工具的期末复习笔记。</p>
+<div class="article-body"><p>程设2期末复习整理</p>
+<p><a href="#一面向对象的程序设计">一、面向对象的程序设计 1</a></p>
+<p><a href="#支线预备知识">1.1 支线预备知识 1</a></p>
+<p><a href="#类和对象">1.2 类和对象 2</a></p>
+<p><a href="#继承">1.3 继承 3</a></p>
+<p><a href="#静态成员">1.4静态成员 4</a></p>
+<p><a href="#访问属性">1.5访问属性 5</a></p>
+<p><a href="#构造函数">1.5 构造函数 6</a></p>
+<p><a href="#析构函数">1.6 析构函数 7</a></p>
+<p><a href="#构造函数和析构函数的执行顺序">1.7
+构造函数和析构函数的执行顺序 8</a></p>
+<p><a href="#对象的空间分配">1.8 对象的空间分配 8</a></p>
+<p><a href="#二输入输出流">二、输入输出流 9</a></p>
+<p><a href="#输入输出流基本信息">2.1 输入输出流基本信息 9</a></p>
+<p><a href="#标准输入输出流">2.2 标准输入输出流 10</a></p>
+<p><a href="#文件输入输出流">2.3 文件输入输出流 10</a></p>
+<p><a href="#字串输入输出流">2.4 字串输入输出流 12</a></p>
+<p><a href="#缓冲区操作">2.5 缓冲区操作 12</a></p>
+<p><a href="#输入流操作">2.6 输入流操作 13</a></p>
+<p><a href="#输出流操作">2.7 输出流操作 14</a></p>
+<p><a href="#三c语言工具">三、C++语言工具 15</a></p>
+<p><a href="#命名空间">3.1 命名空间 15</a></p>
+<p><a href="#运算符重载">3.2 运算符重载 15</a></p>
+<p><a href="#数据保护的常类型">3.3 数据保护的常类型 17</a></p>
+<p><strong>注：</strong>本文件的程序输出参考Windows环境下vs2010编译器。整理顺序完全随机。</p>
+<h1 id="一面向对象的程序设计">一、面向对象的程序设计</h1>
+<h2 id="支线预备知识">1.1 支线预备知识</h2>
+<h3 id="内联函数inline关键字">1.1.1内联函数inline关键字</h3>
+<p><strong>特点：</strong>在编译时将被调函数代码直接展开嵌入主调函数，而不是在函数执行时调用。</p>
+<p><strong>意义：</strong>函数调用需要一定的时间空间开销，内联函数可以节省。</p>
+<p><strong>声明方式：</strong>在声明/定义首行左端增加关键字inline，声明和定义需要同时写。</p>
+<h3 id="引用">1.1.2引用</h3>
+<p><strong>概念：</strong>对象或变量的别名。</p>
+<p><strong>初始化方法：</strong>类名&amp; 引用名=引用对象名;。</p>
+<p><strong>特点：</strong>与被引用对象共占同一段存储单元，是被引用对象的指针的解引用。</p>
+<p><em>形参/函数类型为引用，只能在形参/函数类型声明时确定，参数变量/对象名处无法体现。</em></p>
+<p>引用和指针都可以在函数间双向传递参数的变量值。</p>
+<h3 id="函数的重载">1.1.3 函数的重载</h3>
+<p><strong>概念：</strong>同名函数实现不同功能。</p>
+<p><strong>要求：</strong>同一作用域内，重载的函数和原函数函数名相同，参数个数、参数类型有所不同。</p>
+<p><strong>案例：</strong>构造函数重载、同一类族函数同名替代……</p>
+<h2 id="类和对象">1.2 类和对象</h2>
+<h3 id="面向对象的程序设计的含义">1.2.1 面向对象的程序设计的含义</h3>
+<p><strong>范式：</strong>程序=对象+消息（+工具）；</p>
+<p><strong>思想：</strong>系统由若干对象构成，对象间通过消息构成系统，程序以数据（对象）为核心。</p>
+<p><strong>特点；</strong>数据和函数捆绑，即属性和行为是对象不可分的两个特征。</p>
+<p><strong>核心问题：</strong>对象的设计与封装。</p>
+<p><strong>基本方法：</strong>对象定义→消息调用。</p>
+<p><strong>程序组织：</strong>类的声明→成员函数实现→主函数对象调用。</p>
+<h3 id="对象">1.2.2 对象</h3>
+<p><strong>概念：</strong>任何具备属性和行为两要素的事物。</p>
+<p>对象是构成系统的基本单位，通过发送和接收消息互相联系。</p>
+<p>对象由数据（属性）和函数（方法）两部分组成，通过类描述。</p>
+<p>可用sizeof(对象)获得对象存储空间的大小。</p>
+<h3 id="类">1.2.3 类</h3>
+<p>类描述相同对象的共同特征，二者关系类似结构体类型和结构体变量。</p>
+<p>先声明类，再用类定义对象；可以用别人已声明的类库定义对象。</p>
+<p>类是抽象的，不占用内存；对象是具体的，占用内存。</p>
+<p><strong>定义格式：</strong>class 类名{成员访问限定符:
+数据/函数;};。</p>
+<p><em>类可以在定义前声明 class 类名;，以提前使用该类。</em></p>
+<p>可用sizeof(类名)获得类对象存储空间的大小。</p>
+<h3 id="类的封装性的体现">1.2.4 类的封装性的体现</h3>
+<p>进行数据和行为的绑定；</p>
+<p>实现公有接口和私有实现的分离——</p>
+<p>引入成员函数、成员访问限制和常类型保护，让数据的访问限定在特定函数内。</p>
+<h3 id="成员函数">1.2.5 成员函数</h3>
+<p>与非成员函数相同，具有返回值和函数类型。</p>
+<p>成员函数可以访问本类各对象中的任何成员。</p>
+<p><strong>定义方式：</strong>类内定义、类外定义。</p>
+<p>类外定义时，需要在类内声明，并在定义时函数名前补充作用域限定（类名::）。</p>
+<p>类内声明内联成员函数可省略inline关键字：无循环控制结构编译其时自动视为inline。</p>
+<h3 id="对象相关指针">1.2.6 对象相关指针</h3>
+<p><strong>（1）指向对象的指针变量</strong>：即对象的指针，指向对象空间的起始地址——</p>
+<p><strong>初始化方法：</strong>类名 *指针名=地址;；</p>
+<p><strong>（2）指向对象数据成员的指针变量：</strong>指向对象某个数据成员的起始地址——</p>
+<p>初始化方法与普通变量的指针相同，类外使用数据成员指针只能访问公有成员；</p>
+<p>指针访问对象成员变量破坏了对象的封装。</p>
+<p><strong>（3）指向对象成员函数的指针变量：</strong>指向对象某个成员函数的入口地址——</p>
+<p><strong>定义：</strong>函数类型 (类名::*指针变量名)(参数表列);；</p>
+<p><strong>指向函数三方面匹配：</strong>参数类型和个数、返回值类型、所属类；</p>
+<p><strong>赋值：</strong>指针变量名=&amp;类名::成员函数名;；</p>
+<p><strong>引用：</strong>(对象.*指针变量)(实参);；</p>
+<p><em><strong>特殊使用形式原因：</strong>成员函数带有对象的this指针，在调用时需要绑定对象；</em></p>
+<p><strong>绑定：</strong>定义、赋值时不能绑定，调用时方可绑定。</p>
+<p>每个成员函数自动包含一个this指针，指向调用函数的对象的起始地址，表征调用对象。</p>
+<h3 id="引用对象三种方法">1.2.7引用对象三种方法</h3>
+<p>通过对象名和成员运算符.访问对象的成员；</p>
+<p>通过指向对象的指针（和成员运算符-&gt;）访问对象的成员；</p>
+<p>通过对象的引用变量（和成员运算符.）访问对象的成员。</p>
+<h3 id="类的组合">1.2.8 类的组合</h3>
+<p><strong>子对象：</strong>类声明时包含另一个类对象作为数据成员。</p>
+<p><strong>类的组合：</strong>包含子对象的类声明（类似结构体嵌套）。</p>
+<p><strong>作用：</strong>有效利用已有类资源，是不同类族的横向关系。</p>
+<h2 id="继承">1.3 继承</h2>
+<h3 id="基本概念">1.3.1 基本概念</h3>
+<p><strong>类继承：</strong>新类（派生类）从已有类（基类）获得特性；</p>
+<p><strong>类派生：</strong>父类（基类）产生新的子类（派生类）。</p>
+<p><strong>单继承：</strong>一个派生类只从一个基类派生，形成树形结构；</p>
+<p><strong>多重继承：</strong>一个派生类从多个基类派生。</p>
+<h3 id="派生类">1.3.2 派生类</h3>
+<p><strong>声明：</strong>class 派生类名: 继承方式
+基类名,…{新增成员};。（…处补更多基类）</p>
+<p><strong>构造：</strong>接收全部基类成员；改变访问属性、增加新成员、同名屏蔽。</p>
+<h3 id="二义性问题">1.3.3 二义性问题</h3>
+<p><strong>多个基类有同名成员：</strong>用基类名限定确定访问的成员——</p>
+<p><strong>（1）类外访问：</strong>对象.类名::成员;；</p>
+<p><strong>（2）类内访问：</strong>类名::成员;。</p>
+<p><strong>基类成员和派生类新成员同名：</strong>同名覆盖，派生类优先（不加限定访问的是派生类成员）。</p>
+<p>调用基类同名成员：使用基类名限定。</p>
+<p>成员函数同名覆盖要求函数名和参数类型、数量均相同（同名函数），参数不同是函数重载。</p>
+<h3 id="虚基类">1.3.4 虚基类</h3>
+<p><strong>作用：</strong>解决重复继承的问题——</p>
+<p>一个派生类的直接基类有共同的间接基类，继承时只保留一份共同基类的成员。</p>
+<p>虚基类是一种继承的方式，而不是基类的类型。</p>
+<p><strong>使用虚基类派生时派生类的定义：</strong>class 派生类名:
+virtual 继承方式 基类名{};。</p>
+<p><strong>使用方式：</strong>共同基类被继承时在各直接派生类中声明为虚基类，间接派生类不需要声明。</p>
+<h3 id="基类与派生类的兼容规则">1.3.5 基类与派生类的兼容规则</h3>
+<p><strong>含义：</strong>在特定情况下，公有派生类对象可以当作基类对象使用<u>从基类继承下来的成员</u>。</p>
+<p><strong>使用场景——</strong>兼容是单项的。</p>
+<p><strong>（1）派生类对象可以向基类对象赋值：</strong>基类对象=派生类对象;；</p>
+<p><strong>（2）派生类对象可以向基类对象的引用赋值：</strong>基类名
+&amp;基类引用=派生类对象;；</p>
+<p>即基类引用作为派生类对象继承基类部分的别名；</p>
+<p><strong>（3）基类对象的指针变量可以指向派生类对象：</strong>基类名
+*基类指针=&amp;派生类对象;；</p>
+<p>即基类指针可以用来调用派生类对象的成员。</p>
+<h3 id="虚函数">1.3.6 虚函数</h3>
+<p><strong>作用：</strong>解决多层继承同名函数统一调用的问题。<em>（不然同名函数需用类名限定）</em></p>
+<p><strong>引用方法：</strong>基类指针/引用调用类族中不同类的同名虚函数。</p>
+<p><strong>实现方式：</strong>使用虚函数表，根据运行时指针指向内存对象的实际类型调用对应的同名函数。</p>
+<p><strong>声明方式：</strong>在基类中把同名函数声明为虚函数，即声明的最前面加virtual关键字。</p>
+<p>类内声明后，类外定义虚函数不必加virtual；</p>
+<p>一个成员函数声明为虚函数后，派生类所有同名函数都被声明为虚函数——</p>
+<p>派生类中virtual可加可不加，建议加上增强可读性。</p>
+<h3 id="关联">1.3.7 关联</h3>
+<p><strong>定义：</strong>确定调用具体对象的过程，即函数名和类对象的绑定，又称绑定。</p>
+<p><strong>静态关联：</strong>函数重载和通过对象名调用的虚函数，编译时确定调用函数所属类；</p>
+<p><strong>动态关联：</strong>虚函数用虚函数表在运行时确定具体调用的函数所属类。</p>
+<h3 id="虚函数与重载函数的对比">1.3.8 虚函数与重载函数的对比</h3>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 51%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>虚函数</strong></th>
+<th><strong>重载函数</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>概念</strong></td>
+<td>作用域相同，函数原型完全一致，类层次中</td>
+<td>名称相同、参数不同</td>
+</tr>
+<tr class="even">
+<td><strong>函数类别</strong></td>
+<td>类族成员函数</td>
+<td>任何函数</td>
+</tr>
+<tr class="odd">
+<td><strong>确定依据</strong></td>
+<td>调用对象的不同</td>
+<td>参数序列差别</td>
+</tr>
+<tr class="even">
+<td><strong>多态性</strong></td>
+<td>动态关联，动态多态</td>
+<td>静态关联，静态多态</td>
+</tr>
+</tbody>
+</table>
+<h3 id="纯虚函数">1.3.9 纯虚函数</h3>
+<p><strong>定义：</strong>只声明函数名，没有函数体的基类虚函数。</p>
+<p><strong>声明：</strong>virtual 类型 函数名 (参数表列)=0;。</p>
+<p>纯虚函数不具备函数功能，不能被调用。</p>
+<p><strong>作用：</strong>为派生类保留函数名，在派生类中定义，目的在于实现多态性。</p>
+<h3 id="抽象类">1.3.10 抽象类</h3>
+<p><strong>定义：</strong>包含纯虚函数的类。</p>
+<p><strong>限制：</strong>无法建立对象，不能作为参数、函数或显式转换的类型。</p>
+<p><strong>目的：</strong>作为基类建立派生类，再用派生类建立对象，实现多态性。</p>
+<p><strong>意义：</strong>体现本类族各类的共性，作为本类族的公共接口。</p>
+<p><strong>具体类：</strong>从抽象类派生出的新类对所有纯虚函数进行定义，可以建立对象。</p>
+<h2 id="静态成员">1.4静态成员</h2>
+<h3 id="变量存储类型">1.4.1 变量存储类型</h3>
+<p>变量存储类型影响变量的作用域和生命期。</p>
+<p><strong>（1）静态变量：</strong>（均在静态区存储）全局变量、局部静态变量——</p>
+<p>默认初始化各字节0，只能初始化一次，生命期直到程序结束；</p>
+<p><strong>（2）动态变量：</strong>静态分配的动态变量（栈区存储）、动态分配的变量（堆区存储）——</p>
+<p>默认初始化各字节-55（烫），每次进入作用域可以重新初始化，生命期到定义对应}结束。</p>
+<h3 id="类的成员属性">1.4.2 类的成员属性</h3>
+<p><strong>对象属性：</strong>每个对象都有同名的数据成员，但是各对象数据成员值不同；</p>
+<p><strong>类属性：</strong>对任何同类对象属性值相同，即类的静态数据成员。</p>
+<h3 id="类的静态数据成员">1.4.3 类的静态数据成员</h3>
+<p><strong>声明：</strong>（类声明中）static 数据类型 成员名;。</p>
+<p><strong>初始化：</strong>在全局范围内初始化一次 数据类型
+类名::成员名=值 或 (初始化形参列表);。</p>
+<p><strong>调用——</strong></p>
+<p><strong>（1）公有属性：</strong>类名::静态成员名
+或通过成员函数，但是不能通过具体对象访问；</p>
+<p><strong>（2）私有属性：</strong>只能通过成员函数返回和修改。</p>
+<p><strong>生命期：</strong>全局变量，类声明时分配静态空间内存，main函数结束后释放。</p>
+<p><strong>用途：</strong>实现同类对象间的数据共享。</p>
+<p>用派生类的访问方式可以改变基类的静态数据成员。</p>
+<h3 id="类的静态成员函数">1.4.4 类的静态成员函数</h3>
+<p><strong>特点：</strong>不属于任何对象，属于整个类；没有this指针，类成员中只能访问静态数据成员。</p>
+<p><strong>声明：</strong>static 类型 函数名(形参表列);。</p>
+<p><strong>定义：</strong>类型 类名::函数名(形参表列){函数体}。</p>
+<p><strong>调用：</strong>类名::函数名(实参); 或
+类对象名.函数名(实参);。</p>
+<p>用派生类的访问方式可以调用基类的静态成员函数，改变基类的静态数据成员。</p>
+<h2 id="访问属性">1.5访问属性</h2>
+<h3 id="访问属性关键字">1.5.1 访问属性关键字</h3>
+<p><strong>三个关键字的含义——</strong></p>
+<p><strong>（1）公有：</strong>public，对所有类、全局函数都可见；</p>
+<p><strong>（2）保护：</strong>protected，只对自己类族的派生类可见；</p>
+<p><strong>（3）私有：</strong>private，只对自己类可见。</p>
+<p><strong>三种继承方式：</strong>公有、保护、私有；</p>
+<p><strong>基类成员三种访问属性：</strong>公有、保护、私有；</p>
+<p><strong>派生类成员四种访问属性：</strong>公有、保护、私有、不可访问。</p>
+<h3 id="类成员的访问属性">1.5.2 类成员的访问属性</h3>
+<p><strong>（1）公有：</strong>类外函数可以访问；</p>
+<p><strong>（2）保护：</strong>类族外函数不可访问，本类、直接派生类成员函数可以访问；</p>
+<p><strong>（3）私有：</strong>只有本类函数可以访问；</p>
+<p><strong>（4）不可访问：</strong>本类函数也不可以访问，只能构造时设置、用基类访问。</p>
+<p><strong>设置方式：</strong>类声明时使用成员访问限定符设置。</p>
+<p>无成员访问限定符默认private私有属性，成员访问限定符可以反复重现。</p>
+<h3 id="派生类可访问的成员在对应类的访问属性">1.5.3
+派生类可访问的成员在对应类的访问属性</h3>
+<p><strong>（1）类新成员：</strong>public protected private；</p>
+<p><strong>（2）类内继承基类的成员：</strong>public protected；</p>
+<p><strong>（3）别的类继承基类的成员：</strong>public。</p>
+<h3 id="派生类对基类的访问属性调整">1.5.4
+派生类对基类的访问属性调整</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 27%" />
+<col style="width: 27%" />
+<col style="width: 26%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>基类访问属性</strong></th>
+<th><strong>公有派生类访问属性</strong></th>
+<th><strong>保护派生类访问属性</strong></th>
+<th><strong>私有派生类访问属性</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>公有</strong></td>
+<td>公有</td>
+<td>保护</td>
+<td>私有</td>
+</tr>
+<tr class="even">
+<td><strong>保护</strong></td>
+<td>保护</td>
+<td>保护</td>
+<td>私有</td>
+</tr>
+<tr class="odd">
+<td><strong>私有</strong></td>
+<td>不可访问</td>
+<td>不可访问</td>
+<td>不可访问</td>
+</tr>
+</tbody>
+</table>
+<p>采用私有继承可以把基类中不需要再往下继承的功能隐蔽起来。</p>
+<h3 id="多级派生对访问权限的调整">1.5.5 多级派生对访问权限的调整</h3>
+<p>每一级派生都满足1.5.4中的访问属性调整方式；</p>
+<p>无论何种继承，基类的私有成员都不可被类族中派生类访问；</p>
+<p>每一级派生都采用公有继承，则每一级都能访问基类的公有和保护成员。</p>
+<h3 id="using关键字用于类成员的继承">1.5.6
+using关键字用于类成员的继承</h3>
+<p><strong>使用方式：</strong>派生类中声明 using 基类::成员;。</p>
+<p><strong>含义：</strong>在using的位置引用基类对该成员的定义。</p>
+<p><strong>作用：</strong>实现函数重载、恢复基类的访问属性。</p>
+<p><strong>注意：</strong>用基类的作用域限定可能不再能访问到派生类using的成员。</p>
+<h3 id="友元">1.5.7 友元</h3>
+<p><strong>概念：</strong>类声明中声明友元函数/类，使对应函数/类的函数能够访问该类的私有和保护成员。</p>
+<p>友元的关系的单向的，并且不能传递。</p>
+<p><em>为了使标识符有效，可能需要提前声明所用到的函数/类。</em></p>
+<p>友元函数破坏类的封装性，友元类增强友元的封装性。</p>
+<p><strong>友元的声明——</strong>与对应函数/类的声明、定义不是一个过程。</p>
+<p><strong>（1）外部函数声明为类的友元函数：</strong>friend 类型
+外部函数名(形参表列);；</p>
+<p><strong>（2）其它类成员函数声明为类的友元函数：</strong>friend
+类名::类型 外部函数名(形参表列);；</p>
+<p><strong>（3）其它类声明为类的友元类：</strong>friend 类名;。</p>
+<h2 id="构造函数">1.5 构造函数</h2>
+<h3 id="构造函数的特点">1.5.1 构造函数的特点</h3>
+<p><strong>构造函数：</strong>特殊的成员函数，专门用来处理对象初始化。</p>
+<p>必须声明为public函数，名字必须与类名同名；</p>
+<p>没有函数类型，不返回任何值（不需注明void）；</p>
+<p>无法由代码直接调用，建立对象（对象生命周期开始）时系统自动以隐藏方式调用；</p>
+<p>构造函数体可以为任何内容，建议只与初始化有关。</p>
+<h3 id="构造函数类型">1.5.2 构造函数类型</h3>
+<p><strong>构造函数重载：</strong>一个类可以定义多个构造函数，为类对象提供不同初始化方法。</p>
+<p>对象构建时只能确定地执行其中一个构造函数，各重载函数参数个数、类型必须有所不同；</p>
+<p>编译系统根据建立对象给出的实参个数与类型选择形参匹配的构造函数执行。</p>
+<p><strong>六类构造函数——</strong>不完全无交集</p>
+<p><strong>默认</strong>（缺省）<strong>构造函数：</strong>没有参数或所有参数都有默认值，一个类只有一个缺省构造函数；</p>
+<p><strong>I.
+空构造函数：</strong>未手动提供构造函数，编译器自动生成无参、空函数体的构造函数；</p>
+<p><strong>II.
+（不带参数或）默认参数构造函数：</strong>对象定义无参时编译器自动调用；</p>
+<p><strong>用户自定义构造函数：</strong>用户重载的构造函数，替代掉空构造函数；</p>
+<p><strong>III. 不带参数构造函数：</strong>同时是默认构造函数；</p>
+<p><strong>IV. 带参数构造函数：</strong>可以有部分、全部的默认参数；</p>
+<p><strong>V. 拷贝构造函数：</strong>类名(const 类名&amp;
+对象名);，复制、由同类对象构造对象时自动调用；</p>
+<p><strong>VI. 类型转换构造函数：</strong>类名([const] 类名[&amp;]
+对象名);从其它类对象转换时调用。</p>
+<h3 id="带参数的构造函数">1.5.3 带参数的构造函数</h3>
+<p><strong>三种参数传递方式——</strong></p>
+<p><strong>（1）函数体传递参数：</strong>在函数体中把参数赋给数据成员；</p>
+<p><strong>（2）参数初始化表：</strong>类名(形参表列):数据成员(对应形参),…{函数体};；</p>
+<p>常成员、嵌套对象、基类对象（基类构造函数）等只能通过参数初始化表赋初值；</p>
+<p>初始化成员次序、个数任意，括号内可为任何合法表达式，也可用于简单类型成员；</p>
+<p><strong>（3）默认参数：</strong>类名(类型名 形参名=默认参数…)…;；</p>
+<p>在声明和定义时都需要指定默认值；</p>
+<p>有默认参数的形参只能在形参表列后面，调用时少给的形参认为在最后；</p>
+<p>类中定义了全部为默认参数的构造函数后，不能再定义同数据类型的重载构造函数；</p>
+<p><strong>优势：</strong>不/少提供实参值也不会出错。</p>
+<h3 id="拷贝构造函数">1.5.4 拷贝构造函数</h3>
+<p><strong>拷贝：</strong>用已有对象快速得到同类新对象。</p>
+<p><strong>显式拷贝格式：</strong>类名 新对象名(原对象名); 或 类名
+新对象名=原对象名;。</p>
+<p>编译器自带拷贝构造函数，可以手动重载替换，解决浅拷贝等问题。</p>
+<p><strong>调用拷贝构造函数的场景——</strong></p>
+<p><strong>（1）用类的一个对象初始化另一个新定义对象：</strong>如果没有新对象构建，就只是赋值；</p>
+<p><strong>（2）类的对象以值被传入函数：</strong>如果函数形参是引用，那么不调用；</p>
+<p><strong>（3）函数中具名对象以值被返回：</strong>不包括函数返回引用或函数在返回时创建匿名对象。</p>
+<h3 id="存在类继承和嵌套的构造函数">1.5.5
+存在类继承和嵌套的构造函数</h3>
+<p><strong>方法——</strong></p>
+<p><strong>（1）派生类：</strong>在初始化参数表中调用基类的构造函数，初始化继承自基类的成员；</p>
+<p><strong>（2）组合类：</strong>在初始化参数表中调用内嵌对象的构造函数，初始化内嵌对象。</p>
+<p>派生类若不写基类构造函数调用，则调用基类默认构造函数。</p>
+<p>如果类族中没有虚基类，只需要调用直接基类的构造函数；</p>
+<p>虚基类的所有派生类（包括间接）需调用虚基类构造函数对继承自虚基类的成员初始化；</p>
+<p>虚基类派生类的构造函数不初始化继承自虚基类的成员。</p>
+<h2 id="析构函数">1.6 析构函数</h2>
+<h3 id="析构函数的概念">1.6.1 析构函数的概念</h3>
+<p><strong>定义：</strong>一种特殊的成员函数，对象生命期结束时自动执行，用于释放对象资源等操作。</p>
+<p><strong>函数名：</strong>~类名();。</p>
+<p><strong>内容：</strong>任何内容，建议进行对象回收时内存清理等结束工作。</p>
+<p>编译器默认提供了缺省的析构函数。</p>
+<h3 id="析构函数的特点">1.6.2 析构函数的特点</h3>
+<p>析构函数必须声明为public成员；</p>
+<p>析构函数调用时间为对象离开作用域、被删除等生命期结束时，隐藏调用，不能直接调用；</p>
+<p>析构函数没有返回值和参数，不需要注明返回类型；</p>
+<p>每个类析构函数唯一，不能重载。</p>
+<h3 id="虚析构函数">1.6.3 虚析构函数</h3>
+<p><strong>定义：</strong>将析构函数声明为虚函数（声明时前加virtual）。</p>
+<p><strong>意义：</strong>基类指针空间被释放时需要动态确定释放的是哪个类的对象的空间。</p>
+<p>一般情况下，最好将基类析构函数声明为虚函数。</p>
+<h2 id="构造函数和析构函数的执行顺序">1.7
+构造函数和析构函数的执行顺序</h2>
+<h3 id="一般原则">1.7.1 一般原则</h3>
+<p>先构造的对象/成员后析构，反之亦然。</p>
+<p>对象在生命期开始（静态或动态空间分配）时调用构造函数；</p>
+<p>对象在生命期结束（作用域结束或动态空间释放）时调用析构函数。</p>
+<p>生命期同时结束的对象，最先析构最后构造的对象，最后析构最先构造的对象。</p>
+<h3 id="函数参数传递过程中的执行顺序">1.7.2
+函数参数传递过程中的执行顺序</h3>
+<p><strong>形参：</strong>按程序顺序从右往左构造，函数返回时从左往右析构；</p>
+<p><strong>构造顺序：</strong>按代码顺序，先构造形参，再构造函数体内临时变量，最后构造返回值；</p>
+<p><strong>析构顺序：</strong><u>异于一般原则</u>，先析构函数体内临时变量，再析构形参，最后析构返回值。</p>
+<h3 id="存在类继承和嵌套时的执行顺序">1.7.3
+存在类继承和嵌套时的执行顺序</h3>
+<p>符合先构造后析构的一般原则。</p>
+<p><strong>基本构造函数调用顺序：</strong>虚基类→非虚基类→内嵌类（→派生类新增成员初始化和函数体）；</p>
+<p>如果虚基类有虚基类，那么先调用更高层级的虚基类的构造函数；</p>
+<p><strong>基本析构函数调用顺序：</strong>（派生类新增成员释放和函数体→）内嵌类→非虚基类→虚基类；</p>
+<p>如果虚基类有虚基类，那么后调用更高层级的虚基类的析构函数；</p>
+<p><strong>多个并列</strong>（虚）<strong>基类的调用顺序：</strong>按类声明时的继承顺序左到右构造，右到左析构。</p>
+<h2 id="对象的空间分配">1.8 对象的空间分配</h2>
+<h3 id="对象的构建">1.8.1 对象的构建</h3>
+<p>用类定义对象时，系统为每一个对象分配存储空间。</p>
+<p>每个对象占用的存储空间是对象的数据成员占用的空间，不包括函数代码。</p>
+<p><strong>有名对象的构建：</strong>类名 对象名(参数表列);；</p>
+<p><strong>匿名对象的构建：</strong>类名(参数表列);，只能通过指针/引用方式调用，或作为临时对象。</p>
+<p><em>如果没有(参数表列)，自动调用默认构造函数，此时不需保留小括号。</em></p>
+<h3 id="对象数组静态空间分配">1.8.2 对象数组静态空间分配</h3>
+<p><strong>初始化格式：</strong>类名
+数组名[固定长度]={类名(实参表列),…};。</p>
+<p>定义对象数组时，编译器调用各分量构造函数；若未提供初始参数，则调用无参构造函数。</p>
+<p>可用sizeof(数组名)获得数组总存储空间的大小。</p>
+<h3 id="动态空间分配">1.8.3动态空间分配</h3>
+<p><strong>对象动态构建：</strong>类名 *类指针 = new
+类名(初始化参数列表);；</p>
+<p><strong>对象数组动态构建：</strong>类名 *类指针 = new
+类名[表达式];，表达式为数组长度，可非常量。</p>
+<p>系统在堆区开辟内存空间存放无名对象，用指针指向该对象（数组）的首地址；</p>
+<p>动态构建时调用该类构造函数初始化对象，内存量不足时抛出异常（或其它处理方式）；</p>
+<p>动态构建数组时，只能使用该类无参或缺省参数的构造函数，如果没有就会出现编译错误。</p>
+<h3 id="动态空间释放">1.8.4 动态空间释放</h3>
+<p>不再使用new建立的对象时，用delete将空间释放。</p>
+<p><strong>对象动态释放：</strong>delete 对应对象指针名;；</p>
+<p><strong>对象数组动态释放：</strong>delete [] 对象数组名;。</p>
+<p>对对象数组，如果不写delete[]而写delete，则只释放数组首地址指针变量（可能报错）。</p>
+<h3 id="对象的生命周期">1.8.5 对象的生命周期</h3>
+<p><strong>静态内存分配的对象</strong>：从定义位置到作用域结束；</p>
+<p><strong>动态内存分配的对象：</strong>从new运算符开始，到同一指针执行delete运算符为止。</p>
+<p>对象生命周期开始时自动调用构造函数，结束时自动调用析构函数。</p>
+<h3 id="对象指针成员的拷贝">1.8.6 对象指针成员的拷贝</h3>
+<p><strong>浅拷贝：</strong>类的默认复制构造函数中指针成员复制的是地址，指向内存不变，未开辟新空间。</p>
+<p><em>浅拷贝造成隐含的空间共享，一个对象对该空间操作时，另一个对象指向该空间也变化。</em></p>
+<p><em>如果一个对象直接析构了指针成员指向的空间，另一个对象调用时会报错。</em></p>
+<p><em><strong>深拷贝：</strong>复制指针成员时新开辟空间使指针指向之。</em></p>
+<p>为了避免浅拷贝造成的未知错误，需要重载复制函数为深拷贝函数（新分配空间）。</p>
+<h1 id="二输入输出流">二、输入输出流</h1>
+<h2 id="输入输出流基本信息">2.1 输入输出流基本信息</h2>
+<h3 id="流">2.1.1 流</h3>
+<p><strong>外延：</strong>从一个对象到另一个对象的数据流动的字节序列。<em>（此处对象理解为物体似更合适）</em></p>
+<p><strong>内涵：</strong>内存为每个流开辟一个与之对应的内存缓冲区，存放流的数据。</p>
+<p>输入输出流被定义为不同的流类，用流类定义的对象为流对象。</p>
+<p>流对象的正常状态值非0，异常状态值为0。</p>
+<p>流对象会分配一个指针，指向当前进行的读写位置。</p>
+<h3 id="c输入输出">2.1.2 C++输入输出</h3>
+<p><em><strong>输入：</strong>从外部对象经由输入流读入程序。（读）</em></p>
+<p><em><strong>输出：</strong>从程序经由输出流存储或显示到外部对象。（写）</em></p>
+<p><strong>C++输入输出的三种类型——</strong></p>
+<table>
+<colgroup>
+<col style="width: 18%" />
+<col style="width: 29%" />
+<col style="width: 29%" />
+<col style="width: 23%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>输入输出对象</strong></th>
+<th>标准输入输出设备</th>
+<th>磁盘文件</th>
+<th>内存字符数组</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>分类</strong></td>
+<td>键盘<em>输入</em>、显示器<em>输出</em></td>
+<td>二进制文件、文本文件</td>
+<td>——</td>
+</tr>
+<tr class="even">
+<td><strong>输入输出类型</strong></td>
+<td>标准输入输出</td>
+<td>文件输入输出</td>
+<td>字串输入输出</td>
+</tr>
+<tr class="odd">
+<td><strong>流</strong></td>
+<td>标准输入输出流</td>
+<td>文件输入输出流</td>
+<td>字串输入输出流</td>
+</tr>
+<tr class="even">
+<td><strong>流类</strong></td>
+<td>i/ostream iostream</td>
+<td>i/ofstream fstream</td>
+<td>i/ostrstream strstream</td>
+</tr>
+<tr class="odd">
+<td><strong>使用流对象</strong></td>
+<td>cin cout cerr clog</td>
+<td>手动创建</td>
+<td>手动创建</td>
+</tr>
+</tbody>
+</table>
+<p>读操作在流数据抽象中被称为从流中提取；写操作在流数据抽象中被称为向流中插入。</p>
+<h3 id="c输入输出流类的一种可能的派生关系">2.1.3
+C++输入输出流类的一种可能的派生关系</h3>
+<p>虚基类ios_base-&gt;ios-&gt;istream（cin）、ostream（cout、cerr）；</p>
+<p>istream-&gt;ifstream、istrstream、<em>istringstream</em>；</p>
+<p>ostream-&gt;ofstream、ostrstream、<em>ostringstream</em>；</p>
+<p>istream、ostream-&gt;iostream-&gt;fstream、strstream、<em>stringstream</em>。</p>
+<p><strong>注：</strong>stringstream是新版的字串流类，功能更齐全，但是与课件不完全一致。</p>
+<h2 id="标准输入输出流">2.2 标准输入输出流</h2>
+<h3 id="标准输入流">2.2.1 标准输入流</h3>
+<p><em>键盘和内存各有一个对标准输入设备的缓冲区，其中标准输入流对应内存中的缓冲区。</em></p>
+<p><em>输入时，键盘键入的数据先存到键盘的缓冲区，按下回车键后读入标准输入流。</em></p>
+<p>标准输入设备一般指定为键盘。</p>
+<p>头文件中已构建的标准输入流类（istream）全局对象：cin。</p>
+<h3 id="标准输出流">2.2.2 标准输出流</h3>
+<p><em>输出时，程序对象数据先预存在缓冲区中，直到满或遇到endl时缓冲区全部数据送到屏幕。</em></p>
+<p>标准输出设备一般指定为显示器。</p>
+<p>头文件中已构建的/关联到标准输出流类（ostream）全局对象：cout、cerr、clog。</p>
+<p>标准错误流：向标准错误设备（一般指定为显示器）输出有关出错信息。</p>
+<p>关联到ostream类的标准错误流全局对象：cerr、clog。</p>
+<p>cerr没有缓冲区，直接向显示器输出，单行快多行慢；clog有缓冲区，与cout类似。</p>
+<h2 id="文件输入输出流">2.3 文件输入输出流</h2>
+<h3 id="文件">2.3.1 文件</h3>
+<p><strong>文件：</strong>存储在外部介质上的数据集合，是外存的数据管理单位。</p>
+<p><strong>按内容分类：</strong>程序文件、数据文件……</p>
+<p><strong>按格式分类：</strong>ASCII文件、二进制文件。</p>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 42%" />
+<col style="width: 48%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>类型</strong></th>
+<th><strong>ASCII</strong>（文本）<strong>文件</strong></th>
+<th><strong>二进制</strong>（内存映像）<strong>文件</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>格式</strong></td>
+<td><em>转成字符串（ASCII等编码）形式存储</em></td>
+<td><em>不转编码把二进制机器码无分隔存进文件</em></td>
+</tr>
+<tr class="even">
+<td><strong>特点</strong></td>
+<td><em>类似显示器的输入输出</em></td>
+<td><em>内存空间中对应机器码的直接映像</em></td>
+</tr>
+<tr class="odd">
+<td><strong>优势</strong></td>
+<td><em>方便阅读和编辑、通用性好</em></td>
+<td><em>读写速度快、节省空间</em></td>
+</tr>
+<tr class="even">
+<td><strong>劣势</strong></td>
+<td><em>读写速度慢、浪费空间</em></td>
+<td><em>难易阅读和编辑、格式死板</em></td>
+</tr>
+</tbody>
+</table>
+<h3 id="文件流">2.3.2 文件流</h3>
+<p><strong>定义：</strong>以文件作为输入输出对象的数据流，每个文件流都有一个内存缓冲区对应。</p>
+<p><strong>C++三种文件流类——</strong></p>
+<p><strong>（1）ifstream类：</strong>输入文件流，只支持文件输入操作，从文件数据输入到程序；</p>
+<p><strong>（2）ofstream类：</strong>输出文件流，只支持文件输出操作，从程序数据输出到文件；</p>
+<p><strong>（3）fstream类：</strong>文件流，同时支持文件输入输出操作。</p>
+<h3 id="文件操作">2.3.3 文件操作</h3>
+<p><strong>三部曲：</strong>打开、读写<em>（和指针定位）</em>、关闭。</p>
+<p><strong>打开文件：</strong><u>构造</u>流对象，为文件流对象和指定磁盘文件建立<u>关联</u>，同时<u>指定</u>文件工作方式。</p>
+<p><strong>打开文件的两种方式——</strong></p>
+<p><strong>（1）无参构造函数+open函数</strong></p>
+<p>(i/o)fstream 流对象名;</p>
+<p>流对象名.open("文件名",工作方式);</p>
+<p><strong>（2）带参构造函数</strong></p>
+<p>(i/o)fstream 流对象名("文件名",工作方式);</p>
+<p><em>若打开成功，流对象保存文件信息；若打开失败，流对象为空。</em></p>
+<p><strong>判断打开是否成功——</strong></p>
+<p><strong>（1）</strong>if (流对象名) 成功(); else 失败();；</p>
+<p><strong>（2）</strong>if (流对象名.is_open()) 成功(); else
+失败();。</p>
+<p><strong>关闭文件：</strong>解除磁盘文件和文件流的关联，使工作方式失效。</p>
+<p><strong>关闭文件的方式——</strong>流对象名.close();。</p>
+<h3 id="文件输入输出工作方式">2.3.4 文件输入输出工作方式</h3>
+<p><em><strong>设置功能：</strong>文件类型、输入/输出方式、初始文件指针位置、是否创建/清空文件。</em></p>
+<p><strong>设置值——</strong></p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 78%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>工作方式设置值</strong></th>
+<th><strong>含义</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ios::in</td>
+<td>输入方式打开文件，文件指针指向开头</td>
+</tr>
+<tr class="even">
+<td>ios::out</td>
+<td>输出方式新建文件，已有同名文件则清空</td>
+</tr>
+<tr class="odd">
+<td>ios::app</td>
+<td>打开文件，输出方式文件指针指向末尾，已有同名文件不清空</td>
+</tr>
+<tr class="even">
+<td>ios::ate</td>
+<td>打开文件，文件指针指向末尾，不新建文件</td>
+</tr>
+<tr class="odd">
+<td>ios::trunc</td>
+<td>新建文件</td>
+</tr>
+<tr class="even">
+<td>ios::binary</td>
+<td>以二进制方式打开文件，不指定则默认ASCII文件</td>
+</tr>
+<tr class="odd">
+<td>ios::nocreate</td>
+<td>限定只允许打开已有文件，否则失败</td>
+</tr>
+<tr class="even">
+<td>ios::noreplace</td>
+<td>限定只允许新建无重名文件，有重名则失败</td>
+</tr>
+</tbody>
+</table>
+<p><strong>注：</strong>nocreate和noreplace在vs2010中无法使用，在vs2022中需要前加两次下划线。</p>
+<p><strong>默认值：</strong></p>
+<table>
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 27%" />
+<col style="width: 29%" />
+<col style="width: 29%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>文件流类</strong></th>
+<th><strong>ifstream</strong></th>
+<th><strong>ofstream</strong></th>
+<th><strong>fstream</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>默认方式</strong></td>
+<td>ios::in</td>
+<td>ios::out|ios::trunc</td>
+<td>ios::out|ios::trunc</td>
+</tr>
+</tbody>
+</table>
+<p><em>每个设置值对应一个标志位，多个设置值同时设置时中间用按位或|运算符分隔。</em></p>
+<p><em><strong>设置值对应文件工作方式——</strong></em></p>
+<p><em><strong>（1）文件类型：</strong>如无ios::binary，则ASCII文件；如有ios::binary，则二进制文件；</em></p>
+<p><em><strong>（2）输入输出方式：</strong></em></p>
+<p><em>ifstream：无论有无ios::in和ios::out，都默认只允许输入成员函数和运算符；</em></p>
+<p><em>ofstream：无论有无ios::in和ios::out，都默认只允许输出成员函数和运算符；</em></p>
+<p><em>fstream：有ios::in则允许输入成员函数和运算符，否则只允许输出成员函数和运算符；</em></p>
+<p><em><strong>（3）初始文件指针位置：</strong></em></p>
+<p><em>ifstream：如果没有ios::ate，文件指针一律在开头；</em></p>
+<p><em>ofstream和fstream：</em></p>
+<p><em>如果指定ios::out且未指定ios::ate或ios::app，指针在开头；</em></p>
+<p><em>如果指定ios::in或ios::ate，指针在结尾；</em></p>
+<p><em>如果指定ios::app，指针在结尾，且无法被向前移动；</em></p>
+<p><em><strong>（4）创建文件：</strong></em></p>
+<p><em>如果无指定或只指定ios::out，新建文件，同名文件清空；</em></p>
+<p><em>如果指定ios::trunc且未指定ios::out，新建无同名文件，无法处理有同名文件情况；</em></p>
+<p><em>如果指定ios::in或ios::ate且未指定ios::trunc，只能打开已有文件，无法新建；</em></p>
+<p><em>如果指定ios::app，打开已有文件，无对应且未指定ios::trunc则新建，否则失败。</em></p>
+<p><strong>注：</strong>对ifstream，ios::trunc的使用是没有实际意义的。</p>
+<h3 id="文件指针操作">2.3.5 文件指针操作</h3>
+<p>打开文件时分配文件指针指向当前应进行的读写位置。</p>
+<p><strong>操作函数：</strong>成员函数seekp/g(文件位置)或seekp/g(位移量,参考位置);。</p>
+<p>seekp为输出流的成员函数，移动输出指针；seekg为输入流的成员函数，移动输入指针；</p>
+<p>对输入输出流，输入和输出指针是同一个。</p>
+<p>位移量为向后偏移的字节数，可取0（即参照位置）或负值。</p>
+<p><strong>参考位置：</strong></p>
+<p><strong>（1）ios::beg：</strong>文件的第一个字符；</p>
+<p><strong>（2）ios::cur：</strong>当前的字符；</p>
+<p><strong>（3）ios::end：</strong>文件的最后一个字符。</p>
+<h2 id="字串输入输出流">2.4 字串输入输出流</h2>
+<h3 id="字符串流">2.4.1 字符串流</h3>
+<p><strong>定义：</strong>以内存中用户定义的字符数组作为输入输出对象，也有相应缓冲区。</p>
+<p><strong>输入字串流：</strong>istrstream类对象，从内存中字符数组读入缓冲区，继而读入程序。</p>
+<p><strong>输出字串流：</strong>ostrstream类对象，从程序读入缓冲区，继而读入字符数组。</p>
+<p>输出字串流遇缓冲区满或endl，自动存入内存对应的字符数组。</p>
+<p><strong>输入输出字串流：</strong>strstream类对象，可以执行对字符串的输入和输出功能。</p>
+<h3 id="字串流对象的构造">2.4.2 字串流对象的构造</h3>
+<p><strong>构造字串流对象：</strong>类名
+对象名(内存空间字符串,(缓冲区大小),(工作方式));；</p>
+<p><strong>注：</strong>后两参数可以缺省；内存空间字符串指字串流指向的内存空间的首地址。</p>
+<p><strong>工作方式：</strong>ios::in、ios::out、ios::binary与文件含义一致，strstream默认ios::out。</p>
+<h3 id="字串流的使用意义">2.4.3 字串流的使用意义</h3>
+<p>可以对字符数组进行格式化的读写，甚至可以进行交叉读写；</p>
+<p>关联的字符数组作为“临时仓库”，以ASCII格式存取各类型的数据。</p>
+<p><strong>优点：</strong>可以随时保存数据、以ASCII格式输出，比文件更方便（不必建立），存取速度快；</p>
+<p><strong>缺点：</strong>生命期局限于所在模块。</p>
+<h2 id="缓冲区操作">2.5 缓冲区操作</h2>
+<p><strong>注：</strong>这一部分的成员函数应该不会在程序填空和概念填空中被涉及。</p>
+<h3 id="缓冲区错误状态及清除">2.5.1 缓冲区错误状态及清除</h3>
+<p>输入流对象的指针遇到末尾是一个错误状态，在清除其之前无法继续正常读写。</p>
+<p><strong>检测末尾：</strong>成员函数eof();——</p>
+<p><strong>含义：</strong>检测输入流对象的指针是否遇到末尾。</p>
+<p><strong>返回值：</strong>到达末尾或ctrl+Z，返回非零值，否则返回零值。</p>
+<p><strong>清除错误：</strong>成员函数clear();。</p>
+<h3 id="缓冲区清空">2.5.2 缓冲区清空</h3>
+<p><strong>条件：</strong>缓冲区满（很难）、程序结束、遇到endl、执行特定的成员函数。</p>
+<p><strong>专门清空缓冲区成员函数：</strong>输入流sync();，输出流flush();。</p>
+<p><strong>其它可能清空缓冲区的成员函数：</strong>文件close();，输入getline(str,n);读完n-1个字符。</p>
+<p><strong>常用于清除输入分隔符的成员函数：</strong>sync();、ignore(1,分隔符);。</p>
+<h3 id="缓冲区指针相关操作成员函数">2.5.3
+缓冲区指针相关操作成员函数</h3>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 18%" />
+<col style="width: 61%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>成员函数名</strong></th>
+<th><strong>所在流类</strong></th>
+<th><strong>函数功能</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>gcount()</td>
+<td>输入</td>
+<td>返回最后一次输入所读入的字节数</td>
+</tr>
+<tr class="even">
+<td>tellg()</td>
+<td>输入</td>
+<td>返回输入指针的位置</td>
+</tr>
+<tr class="odd">
+<td>tellp()</td>
+<td>输出</td>
+<td>返回输出指针的位置</td>
+</tr>
+</tbody>
+</table>
+<h2 id="输入流操作">2.6 输入流操作</h2>
+<h3 id="提取运算符">2.6.1 提取运算符&gt;&gt;</h3>
+<p><strong>原始含义：</strong>位右移；</p>
+<p><strong>使用方式：</strong>类对象&gt;&gt;存储变量1&gt;&gt;存储变量2&gt;&gt;…;；</p>
+<p><strong>变量类型：</strong></p>
+<p>标准类型（(*)(signed,
+unsigned)char,short,int,long,double,float）头文件已重载；</p>
+<p>自定义类型需手动重载为友元函数——输入流类&amp;
+operator&gt;&gt;(输入流类&amp;, 自定义类&amp;);。</p>
+<p><strong>特点：</strong></p>
+<p>从字符串ASCII格式存入一个或连续多个变量；</p>
+<p>分隔符包括空格、\t、\n，开头的分隔符被自动忽略；</p>
+<p>分隔符和后续字符不会从缓冲区清除。</p>
+<h3 id="流对象成员函数get">2.6.2 流对象成员函数get</h3>
+<p><strong>无参调用：</strong>输入流对象.get();，从输入流读取一个字符，返回读入字符ASCII整型值。</p>
+<p><strong>含参调用：</strong>成功返回非零值，失败返回零值——</p>
+<p><strong>（1）单参数调用：</strong>输入流对象.get(字符变量);，从输入流读取一个字符存入字符变量</p>
+<p><strong>（2）三参数调用：</strong>输入流对象.get(字符数组,字符个数n,终止字符);——</p>
+<p>从输入流读取n-1个字符，如果读取n-1个字符之前遇到终止字符，提前结束读取；</p>
+<p>手动设置终止符（默认\n），终止符不保存在数组中，但是保存在输入流中；</p>
+<p>如果开始时读取到终止符，则不会读入任何字符，且终止符仍在输入流中；</p>
+<p>无论是否提前结束读取，缓冲区都不会被清空。</p>
+<h3 id="流对象成员函数getline">2.6.3 流对象成员函数getline</h3>
+<p><strong>含义：</strong>读取一行字符。</p>
+<p><strong>调用：</strong>输入流对象.get(字符数组,字符个数n,终止字符);。</p>
+<p><strong>特点：</strong></p>
+<p>从输入流读取n-1个字符，如果读取n-1个字符之前遇到终止字符，提前结束读取；</p>
+<p>手动设置终止符（默认\n），终止符不保存在数组中，也不保存在输入流中；</p>
+<p>如果开始时读取到终止符，则不会读入任何字符，终止符从输入流删除；</p>
+<p>如果提前结束读取，终止符后的字符不会被清除；</p>
+<p>如果读完n-1个字符，缓冲区清空。</p>
+<p><strong>注：</strong>getline读完n-1个字符，后续输入可能读取异常。</p>
+<h3 id="流对象成员函数peek">2.6.4 流对象成员函数peek</h3>
+<p><strong>调用：</strong>输入流对象.peek();。</p>
+<p><strong>含义：</strong>返回指针指向的当前字符，指针不移动；遇到结束符返回EOF。</p>
+<h3 id="流对象成员函数ignore">2.6.5 流对象成员函数ignore</h3>
+<p><strong>调用：</strong>输入流对象.ignore(最多跳过字符数n,终止字符);。</p>
+<p><strong>含义：</strong>跳过n个字符，如果遇到终止字符（默认EOF），提前终止，但是跳过终止字符。</p>
+<h2 id="输出流操作">2.7 输出流操作</h2>
+<h3 id="流对象成员函数put">2.7.1 流对象成员函数put</h3>
+<p><strong>含义：</strong>输出单个字符。</p>
+<p><strong>调用：</strong>输出流对象.put(字符或对应ASCII整型表达式);。</p>
+<h3 id="输出运算符">2.7.2 输出运算符&lt;&lt;</h3>
+<p><strong>原始含义：</strong>位左移；</p>
+<p><strong>使用方式：</strong>类对象&lt;&lt;存储变量1&lt;&lt;存储变量2&lt;&lt;…;；</p>
+<p><strong>变量类型：</strong></p>
+<p>标准类型（(*)(signed,
+unsigned)char,short,int,long,double,float）头文件已重载；</p>
+<p>自定义类型需手动重载为友元函数——输出流类&amp;
+operator&lt;&lt;(输出流类&amp;, 自定义类&amp;);。</p>
+<p><strong>特点：</strong></p>
+<p>将任意不同标准类型的数据以字符串形式无分隔地连续输出；</p>
+<p>系统判断数据类型，选择调用与之匹配的运算符重载函数。</p>
+<p><strong>控制符——</strong></p>
+<p><strong>（1）endl：</strong>终止一行字符串，输出回车，刷新缓冲区；</p>
+<p><strong>（2）ends：</strong>终止一行字符串，补上\0（\0是否被输出为空格依环境而定）。</p>
+<p><strong>（3）输出格式控制符：</strong>在&lt;iomanip&gt;头文件中定义，控制输出格式。</p>
+<h3 id="输出格式控制">2.7.3 输出格式控制</h3>
+<p><strong>控制输出格式的两种效果等同的方式——</strong></p>
+<p><strong>（1）控制符：</strong>在头文件iomanip中定义，在cout&lt;&lt;后用；</p>
+<p><strong>（2）流对象成员函数：</strong>在输出前cout.成员函数(参数);方式调用。</p>
+<table>
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 27%" />
+<col style="width: 39%" />
+<col style="width: 15%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>流成员函数</strong></th>
+<th><strong>控制符</strong></th>
+<th><strong>作用</strong></th>
+<th><strong>持续性</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>precision(n)</td>
+<td>setprecision(n)</td>
+<td>设置实数精度n位</td>
+<td>永久成立</td>
+</tr>
+<tr class="even">
+<td>width(n)</td>
+<td>setw(n)</td>
+<td>设置字段宽度n位</td>
+<td>单次输出</td>
+</tr>
+<tr class="odd">
+<td>fill(c)</td>
+<td>setfill(c)</td>
+<td>设置补齐字段宽度所用填充字符c</td>
+<td>永久成立</td>
+</tr>
+<tr class="even">
+<td>setf(格式)</td>
+<td>setiosflags(格式)</td>
+<td>格式标志设置输出格式</td>
+<td>永久成立</td>
+</tr>
+<tr class="odd">
+<td>unsetf(格式)</td>
+<td>resetiosflags(格式)</td>
+<td>终止特定格式输出设置</td>
+<td>永久成立</td>
+</tr>
+</tbody>
+</table>
+<p><em>其中width/setw每次设置只能被用于一次输出，连续两个&lt;&lt;也不能持续。</em></p>
+<p><strong>设置格式状态的格式标志——</strong>（可以用按位或运算符|同时设置多个）</p>
+<table>
+<colgroup>
+<col style="width: 21%" />
+<col style="width: 46%" />
+<col style="width: 31%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>格式标志</th>
+<th>作用</th>
+<th>特殊说明</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ios::left</td>
+<td>输出在字段宽度内左对齐</td>
+<td
+rowspan="3">无设置执行时右对齐，同时设置三者中两种标志也右对齐，必手动取消恢复</td>
+</tr>
+<tr class="even">
+<td>ios::right</td>
+<td>输出字段宽度内右对齐</td>
+</tr>
+<tr class="odd">
+<td>ios::internal</td>
+<td>输出在字段宽度内数左对齐符号右对齐</td>
+</tr>
+<tr class="even">
+<td>ios::dec</td>
+<td>整数基数(进位制)10</td>
+<td
+rowspan="3">默认已手动设置了dec，手动设置了三者中其一而不取消，无法更改设置</td>
+</tr>
+<tr class="odd">
+<td>ios::oct</td>
+<td>整数基数(进位制)8</td>
+</tr>
+<tr class="even">
+<td>ios::hex</td>
+<td>整数基数(进位制)16</td>
+</tr>
+<tr class="odd">
+<td>ios::showbase</td>
+<td>输出整数基数(八进制0,十六进制0x)</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ios::showpoint</td>
+<td>输出浮点数小点和0，即使不需要</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ios::uppercase</td>
+<td>科学计数法和十六进制符号改大写</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>ios::showpos</td>
+<td>对正数显示+符号</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ios::scientific</td>
+<td>浮点数以科学计数法格式输出</td>
+<td rowspan="2">同时发生手动定义会输出一些奇怪的东西，需取消</td>
+</tr>
+<tr class="even">
+<td>ios::fixed</td>
+<td>浮点数以小数定点格式输出</td>
+</tr>
+<tr class="odd">
+<td>ios::skipws</td>
+<td>输出时忽略字符中的“分隔符”</td>
+<td>空格、\t、\n等</td>
+</tr>
+<tr class="even">
+<td>ios::unitbuf</td>
+<td>每次输出后刷新所有流</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>ios::stdio</td>
+<td>每次输出后清除stdout和stderr</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><em>格式标志一经设置，始终持续，直到被unsetf/resetiosflags对应清除。</em></p>
+<p><strong>设置输出基数（进位制）的控制符——</strong></p>
+<p>oct（八进制），dec（十进制），hex（十六进制），谁最新设置的就是谁的功能。</p>
+<h1 id="三c语言工具">三、C++语言工具</h1>
+<h2 id="命名空间">3.1 命名空间</h2>
+<h3 id="c标识符的作用域">3.1.1 C++标识符的作用域</h3>
+<p><em><strong>标识符的作用域：</strong>标识符有意义的范围。</em></p>
+<p>不同作用域中可定义相同名字的变量和函数，互不干扰。</p>
+<p><em>生命期是变量内存空间中数据存在的时长，作用域是标识符可被编译的代码范围。</em></p>
+<p><strong>从大到小分类——</strong></p>
+<p>[跨文件的]全局作用域、（多文件作用域）、命名空间作用域；</p>
+<p>[文件内的]文件作用域、类作用域、函数作用域、复合语句作用域。</p>
+<h3 id="命名空间-1">3.1.2 命名空间</h3>
+<p><strong>定义：</strong>由应用程序命名的内存区域。</p>
+<p><strong>意义：</strong>把全局实体放到各自空间中，实现与其它全局实体的区分。</p>
+<p><strong>原则：</strong>先定义，后使用。<em>（命名空间不能先声明后定义，只能直接定义，嵌套时亦然）</em></p>
+<p><strong>所含内容：</strong>变量、常量、函数、结构体、类、模板、命名空间……</p>
+<p><em>命名空间定义时，内部变量可以初始化，函数可以是定义或声明，嵌套命名空间只能定义。</em></p>
+<h3 id="引用命名空间的方法">3.1.3 引用命名空间的方法</h3>
+<p><strong>限定法：</strong>命名空间名::成员名；</p>
+<p><strong>别名法：</strong>namespace
+别名=原名;，之后使用别名代替原名进行引用；</p>
+<p><strong>using
+空间名::成员名;：</strong>从此处至using所在作用域结束，成员名即代表该空间该成员；</p>
+<p><strong>using namespace
+空间名;：</strong>从此处至using所在作用域结束，默认使用该空间。</p>
+<h2 id="运算符重载">3.2 运算符重载</h2>
+<h3 id="重载">3.2.1 重载</h3>
+<p><strong>概念：</strong>用户根据自己需要对C++已有运算符或函数的功能重新赋予含义，一词多义。</p>
+<p>是多态性（静态多态、重载多态）的体现。</p>
+<p><strong>函数重载：</strong>同一函数名实现不同功能；</p>
+<p><strong>运算符重载：</strong>同一运算符实现不同类型数据的操作。</p>
+<h3 id="运算符重载-1">3.2.2 运算符重载</h3>
+<p><strong>概念：</strong>定义一个函数赋予一个运算符新功能。执行被重载运算符时，系统自动调用该函数。</p>
+<p><strong>格式：</strong>函数类型 operator 运算符
+(形参表列){运算符重载函数体}。</p>
+<p><strong>意义：</strong>将C++用于标准数据类型的运算符，通过重载，用于新的数据类型。</p>
+<p><strong>特点：</strong>重载后原有功能保留，根据运算对象类型确定使用何种功能。</p>
+<p><strong>要求：</strong>除=和&amp;外，用于类对象的运算符必须重载；功能应类似对标准类型数据实现的功能。</p>
+<h3 id="重载的限制">3.2.3 重载的限制</h3>
+<p>重载运算符不能改变其原有的操作数个数、优先级和结合性不变；</p>
+<p>重载运算符的函数不能有默认参数；</p>
+<p>重载运算符必须和自定义类型对象一起使用，参数至少一个应为类对象（的引用或指针）；</p>
+<p><strong>允许重载的运算符类型——</strong></p>
+<p><strong>双目运算符：</strong>算数、关系、逻辑、位、赋值、逗号；</p>
+<p><strong>单目运算符：</strong>正、负、指针、取地址、自增、自减、逻辑非、函数调用；</p>
+<p><strong>其它运算符：</strong>空间申请与释放、-&gt;、-&gt;*、 []。</p>
+<p><strong>不能重载的运算符——</strong></p>
+<p>成员访问.、成员指针访问.*、作用域限定::、长度sizeof()、条件?:。</p>
+<h3 id="运算符重载方式及一般规则">3.2.4 运算符重载方式及一般规则</h3>
+<p>参数和返回值均可以考虑用引用和常类型保护。</p>
+<p><strong>两种重载方式——</strong><em>本质上和一般的函数没有区别，不需要特殊理解记忆。</em></p>
+<p><strong>（1）重载为成员函数：</strong>this指针指向第一个操作数。</p>
+<p><strong>双目运算符：</strong>函数类型 operator 运算符
+(形参类型);；</p>
+<p><strong>单目运算符：</strong>函数类型 operator 运算符 ();；</p>
+<p><strong>（2）重载为友元函数：</strong>形参顺序决定操作数顺序。</p>
+<p><strong>类内声明：</strong>friend 函数类型 operator
+运算符(参数表列);；</p>
+<p><strong>类外定义：</strong>函数类型 operator 运算符(参数表列){}；</p>
+<p><strong>两种重载方式比较：</strong></p>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 15%" />
+<col style="width: 36%" />
+<col style="width: 13%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>重载方式</strong></th>
+<th><strong>this指针</strong></th>
+<th><strong>操作数的类</strong></th>
+<th><strong>类的封装</strong></th>
+<th><strong>不适用运算符</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>成员函数</strong></td>
+<td>有</td>
+<td>第一个操作数必须是本类对象</td>
+<td>不破坏</td>
+<td>流运算符&gt;&gt;、&lt;&lt;</td>
+</tr>
+<tr class="even">
+<td><strong>友元函数</strong></td>
+<td>无</td>
+<td>无所谓操作数的类型</td>
+<td>部分破坏</td>
+<td>=、[]、()</td>
+</tr>
+</tbody>
+</table>
+<h3 id="特殊的运算符重载">3.2.5 特殊的运算符重载</h3>
+<p><strong>自增++自减--：</strong>前置（增减后返回）正常声明，<u>后置（返回后增减）括号中补int参数</u>；</p>
+<p><strong>提取&gt;&gt;插入&lt;&lt;：</strong>流类 &amp; operator 运算符
+(流类&amp; 流对象形参, 自定义类&amp; 形参);；</p>
+<p>注意需要返回原先的流对象；</p>
+<p><strong>下标[]：</strong>只能成员函数，第一个操作数本类对象，第二个操作数[]内的值，可检查越界；</p>
+<p><strong>括号()：</strong>只能成员函数，可多个形参，第一个为类对象，第二个起为()内按顺序的值；</p>
+<p><strong>空间申请new释放delete：</strong>只能改变分配空间过程，不能改变调用构造、析构函数过程；</p>
+<p>第一个操作数为待分配指针，第二个操作数为空间大小（[]内的值）；</p>
+<p>重载时new返回malloc的空间（无名指针），delete在函数体里free。</p>
+<p><strong>注：</strong>这块不太好说是不是对的。</p>
+<h3 id="不同类型数据间转换">3.2.6 不同类型数据间转换</h3>
+<p><strong>标准类型间：</strong>自动转换、显示类型转换——类型名(数据)；</p>
+<p><strong>非标准类型相关的数据转换——</strong></p>
+<p><strong>（1）类型转换构造函数——</strong>从其它类型数据转换为目标类对象。</p>
+<p>在目标类中定义只含一个数据来源类型形参的构造函数，函数体指定转换方法；</p>
+<p><strong>（2）类型转换重载函数——</strong>从目标类对象转换为其他类型数据。</p>
+<p>在目标类中将类型转换运算符重载为成员函数：operator
+转换后类型();。</p>
+<h3 id="赋值运算符">3.2.7 赋值运算符=</h3>
+<p><strong>对象间使用=的情形——</strong></p>
+<p><strong>（1）赋值——</strong>给<u>已有的对象</u>各数据成员重新赋值。</p>
+<p><strong>使用格式：</strong>被赋值的已有对象名 =
+用来给对象赋值的对象名;。</p>
+<p><strong>（2）复制</strong>（拷贝）<strong>——</strong>用已有对象快速拷贝出<u>新对象</u>。</p>
+<p><strong>使用格式：</strong>类名 新对象名=原有对象名;（等价于 类名
+新对象名(原有对象名);）。</p>
+<h2 id="数据保护的常类型">3.3 数据保护的常类型</h2>
+<h3 id="一般原则-1">3.3.1 一般原则</h3>
+<p><em><strong>常类型：</strong>含有const关键字的变量、对象、指针、成员函数等。</em></p>
+<p><em><strong>const关键字位置的记忆方法——</strong>不是定式，可以有多种书写方式！</em></p>
+<p><em>优先修饰const左边离const最近的符号（*表示<u>所指地址</u>，类型表示<u>值</u>）；</em></p>
+<p><em>const出现在最左边则修饰右边离它最近的符号。</em></p>
+<h3 id="基本数据类型的三种常变量">3.3.2 基本数据类型的三种常变量</h3>
+<p><strong>（1）常变量：</strong>const 类型名
+变量名=初值;，自身内容不可改变；</p>
+<p><strong>（2）常量指针：</strong>const 类型名 *
+变量名;，指向内存空间中的数据不可改变；</p>
+<p><strong>（3）指针常量：</strong>类型名 * const
+指针变量名=初值;，指向的地址不可改变。</p>
+<p>const常变量比符号常量更灵活，且可以有任意数据类型。</p>
+<p>类型名 const * const 变量名：（2）和（3）的结合。</p>
+<h3 id="类与对象的六种常类型">3.3.3 类与对象的六种常类型</h3>
+<p><strong>（1）常对象：</strong>类名 const 对象名
+(初始化参数表列);，自身成员变量不可更改——</p>
+<p>只能用构造函数初始化，除构造、析构函数外不能调用非const成员函数；</p>
+<p><strong>（2）常对象指针：</strong>const 类名 *
+指针变量名;，指向内存空间中对象成员不可更改；</p>
+<p><strong>（3）对象指针常量：</strong>类名 * const
+指针变量名=初值;，指向的地址不可更改；</p>
+<p><strong>（4）对象的常引用：</strong>const 类名 &amp;
+对象名=初值;，代表的对象是只读的；</p>
+<p><strong>（5）常成员变量：</strong>const 类型名
+变量名;，对象的该成员只能初始化赋值，之后不可更改；</p>
+<p><strong>（6）常成员函数：</strong>类型名 函数名(参数表列)
+const;，函数体中不能更改成员变量。</p>
+<h3 id="共用数据保护的使用策略">3.3.4 共用数据保护的使用策略</h3>
+<p>传参时，确保传入对象内容不变，参数使用常引用；确保返回对象内容不变，返回常引用；</p>
+<p>确保对象内容不变，优先使用常引用；</p>
+<p>确保对象内容不被同类方法改变，优先使用常成员函数作为只读访问接口。</p>
+</div>
+<footer class="article-footer"><a href="index.html">← 返回文章目录</a></footer>
+</main>
+</div>
+</body></html>

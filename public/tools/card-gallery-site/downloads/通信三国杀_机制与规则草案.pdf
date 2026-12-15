@@ -10,7 +10,7 @@ endobj
 << /Type /Font /Subtype /Type0 /BaseFont /STSong-Light /Encoding /UniGB-UCS2-H /DescendantFonts [4 0 R] >>
 endobj
 4 0 obj
-<< /Type /Font /Subtype /CIDFontType0 /BaseFont /STSong-Light /CIDSystemInfo << /Registry (Adobe) /Ordering (GB1) /Supplement 4 >> /DW 1000 >>
+<< /Type /Font /Subtype /CIDFontType0 /BaseFont /STSong-Light /CIDSystemInfo << /Registry (Adobe) /Ordering (GB1) /Supplement 4 >> /FontDescriptor 13 0 R /DW 1000 >>
 endobj
 5 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
@@ -198,23 +198,27 @@ BT /F1 7 Tf 0.4 0.45 0.5 rg 1 0 0 1 46 24 Tm <901A4FE14E0956FD6740002000B700205B
 BT /F1 7 Tf 0.4 0.45 0.5 rg 1 0 0 1 540 24 Tm <0034> Tj ET
 endstream
 endobj
+13 0 obj
+<< /Type /FontDescriptor /FontName /STSong-Light /Flags 6 /FontBBox [-25 -254 1000 880] /ItalicAngle 0 /Ascent 880 /Descent -120 /CapHeight 700 /StemV 80 >>
+endobj
 xref
-0 13
+0 14
 0000000000 65535 f 
 0000000034 00000 n 
 0000000083 00000 n 
 0000000159 00000 n 
 0000000281 00000 n 
-0000000439 00000 n 
-0000000565 00000 n 
-0000009314 00000 n 
-0000009440 00000 n 
-0000017737 00000 n 
-0000017864 00000 n 
-0000027314 00000 n 
-0000027442 00000 n 
+0000000462 00000 n 
+0000000588 00000 n 
+0000009337 00000 n 
+0000009463 00000 n 
+0000017760 00000 n 
+0000017887 00000 n 
+0000027337 00000 n 
+0000027465 00000 n 
+0000031060 00000 n 
 trailer
-<< /Size 13 /Root 1 0 R >>
+<< /Size 14 /Root 1 0 R >>
 startxref
-31037
+31233
 %%EOF

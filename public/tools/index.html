@@ -1,72 +1,35 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EETI Tools</title>
-<style>
-:root{--bg:#f5f7fb;--surface:#fff;--ink:#182238;--muted:#718096;--line:#e4e9f1;--blue:#315bd6;--soft:#edf2ff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-header{background:linear-gradient(130deg,#18284b,#315bd6);color:#fff;padding:42px 22px 36px}
-.hero{max-width:1080px;margin:auto}
-h1{font-size:clamp(30px,5vw,42px);margin:0;letter-spacing:.025em}
-header p{margin:8px 0 0;color:#dce5ff}
-main{max-width:1080px;margin:0 auto;padding:34px 22px 58px}
-.section-title{font-size:19px;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;min-height:180px;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:inherit;text-decoration:none;box-shadow:0 4px 16px #18223808;transition:transform .16s,border-color .16s,box-shadow .16s}
-.card:hover{transform:translateY(-3px);border-color:#bdcbed;box-shadow:0 10px 25px #18223814}
-.icon{display:grid;place-items:center;width:44px;height:44px;margin-bottom:15px;border-radius:12px;background:var(--soft);color:var(--blue);font-size:22px;font-weight:700}
-.card h2{font-size:19px;margin:0}
-.card p{font-size:14px;color:var(--muted);margin:6px 0 0}
-.open{margin-top:auto;padding-top:17px;color:var(--blue);font-size:13px;font-weight:650}
-footer{text-align:center;color:#9aa3b2;font-size:12px;padding:0 15px 28px}
-</style>
-</head>
-<body>
-<header><div class="hero">
-  <h1>EETI Tools</h1>
-  <p>Electronic Engineering · Personal Projects</p>
-  <p>All codes are done by ChatGPT plus and kept updating.</p>
-</div></header>
-<main>
-  <h2 class="section-title">页面目录</h2>
-  <div class="grid">
-    <a class="card" href="../index.html">
-      <div class="icon">⌂</div><h2>EETI</h2>
-      <p>EETI 测试</p><span class="open">进入测试 ↗</span>
-    </a>
-    <a class="card" href="./tools/bodeplot/">
-      <div class="icon">⌁</div><h2>Bodeplot</h2>
-      <p>伯德图绘制玩具</p><span class="open">尝试玩具 ↗</span>
-    </a>
-    <a class="card" href="./tools/cv_reader/">
-      <div class="icon">▤</div><h2>CV Reader</h2>
-      <p>循环伏安读图工具</p><span class="open">打开工具 ↗</span>
-    </a>
-    <a class="card" href="./tools/opposite_word/">
-      <div class="icon">⇄</div><h2>Opposite Word</h2>
-      <p>反义词趣味测试</p><span class="open">进入测试 ↗</span>
-    </a>
-    <a class="card" href="./tools/plot_maker/">
-      <div class="icon">▥</div><h2>Plot Maker</h2>
-      <p>科学绘图工具</p><span class="open">打开工具 ↗</span>
-    </a>
-    <a class="card" href="./tools/potential/">
-      <div class="icon">◈</div><h2>Potential</h2>
-      <p>电势领地游戏</p><span class="open">开始游戏 ↗</span>
-    </a>
-    <a class="card" href="./tools/card-gallery-site/">
-      <div class="icon">▧</div><h2>Cards</h2>
-      <p>卡牌设计与规则</p><span class="open">浏览作品 ↗</span>
-    </a>
-    <a class="card" href="./tools/articles/">
-      <div class="icon">¶</div><h2>Articles</h2>
-      <p>文章与随笔</p><span class="open">阅读文章 ↗</span>
-    </a>
-  </div>
-</main>
-<footer>EETI Tools · Built for curious minds.</footer>
-</body>
-</html>
+
+<div class="grid">
+  <a class="card" href="/">
+    <div class="icon">⌂</div><h2>EETI</h2>
+    <p>EETI 测试</p><span class="open">进入测试 ↗</span>
+  </a>
+  <a class="card" href="/tools/bodeplot/">
+    <div class="icon">⌁</div><h2>Bodeplot</h2>
+    <p>伯德图绘制玩具</p><span class="open">尝试玩具 ↗</span>
+  </a>
+  <a class="card" href="/tools/cv_reader/">
+    <div class="icon">▤</div><h2>CV Reader</h2>
+    <p>循环伏安读图工具</p><span class="open">打开工具 ↗</span>
+  </a>
+  <a class="card" href="/tools/opposite_word/">
+    <div class="icon">⇄</div><h2>Opposite Word</h2>
+    <p>反义词趣味测试</p><span class="open">进入测试 ↗</span>
+  </a>
+  <a class="card" href="/tools/plot_maker/">
+    <div class="icon">▥</div><h2>Plot Maker</h2>
+    <p>科学绘图工具</p><span class="open">打开工具 ↗</span>
+  </a>
+  <a class="card" href="/tools/potential/">
+    <div class="icon">◈</div><h2>Potential</h2>
+    <p>电势领地游戏</p><span class="open">开始游戏 ↗</span>
+  </a>
+  <a class="card" href="/tools/card-gallery-site/">
+    <div class="icon">▧</div><h2>Cards</h2>
+    <p>卡牌设计与规则</p><span class="open">浏览作品 ↗</span>
+  </a>
+  <a class="card" href="/tools/articles/">
+    <div class="icon">¶</div><h2>Articles</h2>
+    <p>文章与随笔</p><span class="open">阅读文章 ↗</span>
+  </a>
+</div>

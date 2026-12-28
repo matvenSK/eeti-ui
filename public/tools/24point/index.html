@@ -80,12 +80,13 @@ function combine(a,b,op){
     v=e>=0?frac(a.v.n**BigInt(e),a.v.d**BigInt(e)):frac(a.v.d**BigInt(-e),a.v.n**BigInt(-e));
   }
   if(!v||(v.n<0n?-v.n:v.n)>1000000000n||v.d>1000000000n)return null;
-  return {v,expr:"("+a.expr+" "+op+" "+b.expr+")"};
+  const keys=[a.key,b.key];if(op==="+"||op==="*")keys.sort();
+  return {v,expr:"("+a.expr+" "+op+" "+b.expr+")",key:op+"("+keys.join(",")+")"};
 }
 function solve(values){
   const memo=new Map();
   function build(items){
-    if(items.length===1)return [{v:frac(BigInt(items[0])),expr:String(items[0])}];
+    if(items.length===1)return [{v:frac(BigInt(items[0])),expr:String(items[0]),key:"n:"+items[0]}];
     const key=items.join(",");
     if(memo.has(key))return memo.get(key);
     const out=[];
@@ -101,9 +102,9 @@ function solve(values){
   const permutations=[];
   function permute(a,rest){if(!rest.length){permutations.push(a);return;}for(let i=0;i<rest.length;i++)permute([...a,rest[i]],[...rest.slice(0,i),...rest.slice(i+1)]);}
   permute([],values);
-  const answers=new Set();
-  for(const order of permutations)for(const item of build(order))if(item.v.n===24n*item.v.d)answers.add(item.expr);
-  return [...answers].sort((a,b)=>a.length-b.length||a.localeCompare(b));
+  const answers=new Map();
+  for(const order of permutations)for(const item of build(order))if(item.v.n===24n*item.v.d&&!answers.has(item.key))answers.set(item.key,item.expr);
+  return [...answers.values()].sort((a,b)=>a.length-b.length||a.localeCompare(b));
 }
 function showMessage(title,message){
   resultEl.style.display="block";document.getElementById("combo").textContent=title;document.getElementById("count").textContent="";

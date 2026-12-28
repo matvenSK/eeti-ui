@@ -39,7 +39,7 @@ footer{text-align:center;color:#9aa3b2;font-size:12px;padding:10px}
 <header>
 <a class="back" href="/tools/">← 返回工具目录</a>
 <h1>24 点解查找器</h1>
-<p class="subtitle">输入四个数字，查找 PDF 解清单中收录的表达式。</p>
+<p class="subtitle">输入四个数字，枚举能够得到 24 的表达式。</p>
 </header>
 <section class="panel">
 <strong>输入四个数字</strong>
@@ -53,66 +53,76 @@ footer{text-align:center;color:#9aa3b2;font-size:12px;padding:10px}
 <button class="primary" id="search">查找解</button>
 <button class="secondary" id="clear">清空</button>
 </div>
-<p class="note">支持 1～13，允许重复数字。数字顺序不影响查询；表达式来自原 PDF，运算符和括号按原样保留。</p>
+<p class="note">支持 1～13，允许重复数字。自动枚举四则运算及整数乘方；会去除完全相同的表达式。</p>
 </section>
-<div id="status">正在载入解表……</div>
+<div id="status">无需下载解表，直接在浏览器中计算。</div>
 <section class="panel" id="result">
 <div class="result-head"><h2 id="combo"></h2><span class="count" id="count"></span></div>
 <div id="expressions" class="expression-list"></div>
 </section>
-<footer>数据来源：24 点解清单（133 页 PDF）· EETI Tools</footer>
+<footer>本地穷举求解 · 支持 +、−、×、÷、整数乘方 · EETI Tools</footer>
 </main>
 <script>
-let solutionTable = null;
 const inputs = [...document.querySelectorAll(".number")];
-const statusEl = document.getElementById("status");
 const resultEl = document.getElementById("result");
-async function loadTable(){
-  try{
-    const response = await fetch("./solutions.txt");
-    if(!response.ok) throw new Error("HTTP " + response.status);
-    const binary = Uint8Array.from(atob(await response.text()), char => char.charCodeAt(0));
-    const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
-    solutionTable = await new Response(stream).json();
-    statusEl.textContent = `解表已载入：${Object.keys(solutionTable).length.toLocaleString()} 组数字组合。`;
-  }catch(error){
-    statusEl.textContent = "解表载入失败，请刷新页面后重试。";
-    console.error(error);
+const gcd = (a,b) => { a=a<0n?-a:a; b=b<0n?-b:b; while(b){const t=a%b;a=b;b=t;} return a||1n; };
+function frac(n,d=1n){if(d===0n)return null;if(d<0n){n=-n;d=-d;}const g=gcd(n,d);return {n:n/g,d:d/g};}
+function combine(a,b,op){
+  let v=null;
+  if(op==="+")v=frac(a.v.n*b.v.d+b.v.n*a.v.d,a.v.d*b.v.d);
+  if(op==="-")v=frac(a.v.n*b.v.d-b.v.n*a.v.d,a.v.d*b.v.d);
+  if(op==="*")v=frac(a.v.n*b.v.n,a.v.d*b.v.d);
+  if(op==="/"&&b.v.n!==0n)v=frac(a.v.n*b.v.d,a.v.d*b.v.n);
+  if(op==="^"){
+    if(b.v.d!==1n||b.v.n < -6n||b.v.n > 6n)return null;
+    const e=Number(b.v.n);
+    if(a.v.n===0n&&e<=0)return null;
+    v=e>=0?frac(a.v.n**BigInt(e),a.v.d**BigInt(e)):frac(a.v.d**BigInt(-e),a.v.n**BigInt(-e));
   }
+  if(!v||(v.n<0n?-v.n:v.n)>1000000000n||v.d>1000000000n)return null;
+  return {v,expr:"("+a.expr+" "+op+" "+b.expr+")"};
 }
-function inputIsValid(input, value){
-  return input.value.trim() !== "" && Number.isInteger(value) && value >= 1 && value <= 13;
+function solve(values){
+  const memo=new Map();
+  function build(items){
+    if(items.length===1)return [{v:frac(BigInt(items[0])),expr:String(items[0])}];
+    const key=items.join(",");
+    if(memo.has(key))return memo.get(key);
+    const out=[];
+    for(let cut=1;cut<items.length;cut++){
+      const left=build(items.slice(0,cut)),right=build(items.slice(cut));
+      for(const a of left)for(const b of right)for(const op of ["+","-","*","/","^"]){
+        const x=combine(a,b,op);if(x)out.push(x);
+        if(op==="-"||op==="/"){const y=combine(b,a,op);if(y)out.push(y);}
+      }
+    }
+    memo.set(key,out);return out;
+  }
+  const permutations=[];
+  function permute(a,rest){if(!rest.length){permutations.push(a);return;}for(let i=0;i<rest.length;i++)permute([...a,rest[i]],[...rest.slice(0,i),...rest.slice(i+1)]);}
+  permute([],values);
+  const answers=new Set();
+  for(const order of permutations)for(const item of build(order))if(item.v.n===24n*item.v.d)answers.add(item.expr);
+  return [...answers].sort((a,b)=>a.length-b.length||a.localeCompare(b));
+}
+function showMessage(title,message){
+  resultEl.style.display="block";document.getElementById("combo").textContent=title;document.getElementById("count").textContent="";
+  const list=document.getElementById("expressions");list.replaceChildren();
+  const empty=document.createElement("div");empty.className="empty";empty.textContent=message;list.appendChild(empty);
 }
 function search(){
-  if(!solutionTable){statusEl.textContent="解表尚未载入，请稍候。";return;}
-  const values = inputs.map(input => Number(input.value));
-  if(!values.every((value,index)=>inputIsValid(inputs[index],value))){
-    resultEl.style.display="block";
-    document.getElementById("combo").textContent="输入无效";
-    document.getElementById("count").textContent="";
-    const list=document.getElementById("expressions");list.replaceChildren();
-    const empty=document.createElement("div");empty.className="empty";empty.textContent="请输入四个 1～13 之间的整数。";list.appendChild(empty);
-    return;
-  }
-  values.sort((a,b)=>a-b);
-  const entry=solutionTable[values.join(",")];
-  resultEl.style.display="block";
-  document.getElementById("combo").textContent=values.join("  ·  ");
+  const values=inputs.map(input=>Number(input.value));
+  if(!values.every((v,i)=>inputs[i].value.trim()!==""&&Number.isInteger(v)&&v>=1&&v<=13)){showMessage("输入无效","请输入四个 1～13 之间的整数。");return;}
+  const answers=solve(values);
+  resultEl.style.display="block";document.getElementById("combo").textContent=values.slice().sort((a,b)=>a-b).join("  ·  ");
+  document.getElementById("count").textContent=answers.length+" 个表达式";
   const list=document.getElementById("expressions");list.replaceChildren();
-  if(!entry){
-    document.getElementById("count").textContent="PDF 未收录解";
-    const empty=document.createElement("div");empty.className="empty";
-    empty.textContent="这组数字在提供的 PDF 解清单中没有收录表达式。";list.appendChild(empty);return;
-  }
-  document.getElementById("count").textContent="PDF 收录 1 个解";
-  const item=document.createElement("div");item.className="expression";item.textContent=entry;list.appendChild(item);
+  if(!answers.length){const empty=document.createElement("div");empty.className="empty";empty.textContent="在当前运算规则下没有找到解。";list.appendChild(empty);return;}
+  for(const expression of answers){const item=document.createElement("div");item.className="expression";item.textContent=expression+" = 24";list.appendChild(item);}
 }
 document.getElementById("search").addEventListener("click",search);
-document.getElementById("clear").addEventListener("click",()=>{
-  inputs.forEach(input=>input.value="");resultEl.style.display="none";inputs[0].focus();
-});
+document.getElementById("clear").addEventListener("click",()=>{inputs.forEach(input=>input.value="");resultEl.style.display="none";inputs[0].focus();});
 inputs.forEach(input=>input.addEventListener("keydown",event=>{if(event.key==="Enter")search();}));
-loadTable();
 </script>
 </body>
 </html>

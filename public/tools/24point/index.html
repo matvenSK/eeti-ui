@@ -69,12 +69,9 @@ const statusEl = document.getElementById("status");
 const resultEl = document.getElementById("result");
 async function loadTable(){
   try{
-    const parts = await Promise.all([0,1,2].map(async index => {
-      const response = await fetch(`./solutions-${index}.txt`);
-      if(!response.ok) throw new Error("HTTP " + response.status);
-      return response.text();
-    }));
-    const binary = Uint8Array.from(atob(parts.join("")), char => char.charCodeAt(0));
+    const response = await fetch("./solutions.txt");
+    if(!response.ok) throw new Error("HTTP " + response.status);
+    const binary = Uint8Array.from(atob(await response.text()), char => char.charCodeAt(0));
     const stream = new Blob([binary]).stream().pipeThrough(new DecompressionStream("gzip"));
     solutionTable = await new Response(stream).json();
     statusEl.textContent = `解表已载入：${Object.keys(solutionTable).length.toLocaleString()} 组数字组合。`;
@@ -102,15 +99,13 @@ function search(){
   resultEl.style.display="block";
   document.getElementById("combo").textContent=values.join("  ·  ");
   const list=document.getElementById("expressions");list.replaceChildren();
-  if(!entry||!entry.expressions||entry.expressions.length===0){
+  if(!entry){
     document.getElementById("count").textContent="PDF 未收录解";
     const empty=document.createElement("div");empty.className="empty";
     empty.textContent="这组数字在提供的 PDF 解清单中没有收录表达式。";list.appendChild(empty);return;
   }
-  document.getElementById("count").textContent=`${entry.expressions.length} 个表达式 · PDF 第 ${entry.page} 页`;
-  for(const expression of entry.expressions){
-    const item=document.createElement("div");item.className="expression";item.textContent=expression;list.appendChild(item);
-  }
+  document.getElementById("count").textContent="PDF 收录 1 个解";
+  const item=document.createElement("div");item.className="expression";item.textContent=entry;list.appendChild(item);
 }
 document.getElementById("search").addEventListener("click",search);
 document.getElementById("clear").addEventListener("click",()=>{

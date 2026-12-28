@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Binary Int16 Histogram</title>
+<style>
+* { box-sizing: border-box; }
+body { font-family: Arial, "Microsoft YaHei", sans-serif; max-width: 1100px; margin: 35px auto; padding: 0 20px; color: #222; background: #fafafa; }
+h2 { margin-bottom: 25px; }
+.panel { background: white; padding: 20px; border-radius: 10px; border: 1px solid #ddd; margin-bottom: 18px; }
+.controls { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+button, select, input { padding: 7px 10px; font-size: 14px; }
+button { cursor: pointer; }
+.filter-controls { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; margin-top: 18px; }
+.filter-controls input[type="number"] { width: 85px; }
+#filename { color: #666; margin-top: 12px; font-size: 13px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.stat { background: #f2f5f8; padding: 15px; border-radius: 7px; }
+.stat small { color: #666; }
+.stat div { font-size: 21px; font-weight: bold; margin-top: 7px; }
+#chart { width: 100%; height: 430px; display: block; }
+#filterInfo { color: #666; font-size: 13px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h2>二进制文件 Int16 直方图分析</h2>
+<div class="panel">
+  <div class="controls">
+    <input type="file" id="fileInput">
+    <label>字节序：<select id="endian"><option value="little">小端序 (Little Endian)</option><option value="big">大端序 (Big Endian)</option></select></label>
+    <label>分箱数量：<input type="number" id="bins" value="256" min="2" max="2048" style="width:80px"></label>
+    <button id="redraw">重新绘图</button>
+  </div>
+  <div id="filename">尚未导入文件</div>
+  <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
+  <strong>数值过滤</strong>
+  <div class="filter-controls">
+    <label><input type="checkbox" id="filterEnabled" checked>启用区间过滤</label>
+    <label>去除区间：<input type="number" id="filterMin" value="-256" min="-32768" max="32767"> 至 <input type="number" id="filterMax" value="255" min="-32768" max="32767"></label>
+    <span style="font-size:13px;color:#777">包含边界</span>
+  </div>
+  <div id="filterInfo">默认排除 -256 至 255 的全部数值。</div>
+</div>
+<div class="panel">
+  <h3>数据统计</h3>
+  <div class="stats">
+    <div class="stat"><small>原始数据总数</small><div id="originalCount">-</div></div>
+    <div class="stat"><small>过滤后数据总数</small><div id="count">-</div></div>
+    <div class="stat"><small>过滤数量</small><div id="removed">-</div></div>
+    <div class="stat"><small>过滤比例</small><div id="removedPercent">-</div></div>
+    <div class="stat"><small>最小值</small><div id="min">-</div></div>
+    <div class="stat"><small>最大值</small><div id="max">-</div></div>
+    <div class="stat"><small>均值</small><div id="mean">-</div></div>
+    <div class="stat"><small>标准差</small><div id="std">-</div></div>
+  </div>
+</div>
+<div class="panel"><h3>数值分布直方图</h3><canvas id="chart"></canvas></div>
+<script>
+let rawValues = null;
+document.getElementById("fileInput").addEventListener("change", async function(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const buffer = await file.arrayBuffer();
+  const bytes = new DataView(buffer);
+  const n = Math.floor(buffer.byteLength / 2);
+  rawValues = new Int16Array(n);
+  const little = document.getElementById("endian").value === "little";
+  for (let i = 0; i < n; i++) rawValues[i] = bytes.getInt16(i * 2, little);
+  document.getElementById("filename").textContent =
+    `文件：${file.name} | 大小：${file.size.toLocaleString()} bytes | 读取：${n.toLocaleString()} 个 int16` +
+    (file.size % 2 ? " | 忽略末尾 1 个字节" : "");
+  drawHistogram();
+});
+document.getElementById("endian").addEventListener("change", function() {
+  const file = document.getElementById("fileInput").files[0];
+  if (file) document.getElementById("fileInput").dispatchEvent(new Event("change"));
+});
+document.getElementById("redraw").addEventListener("click", drawHistogram);
+document.getElementById("filterEnabled").addEventListener("change", drawHistogram);
+document.getElementById("filterMin").addEventListener("change", drawHistogram);
+document.getElementById("filterMax").addEventListener("change", drawHistogram);
+document.getElementById("bins").addEventListener("change", drawHistogram);
+function drawHistogram() {
+  if (!rawValues) return;
+  const enabled = document.getElementById("filterEnabled").checked;
+  const lower = Number(document.getElementById("filterMin").value);
+  const upper = Number(document.getElementById("filterMax").value);
+  if (enabled && (!Number.isInteger(lower) || !Number.isInteger(upper) || lower < -32768 || upper > 32767 || lower > upper)) {
+    document.getElementById("filterInfo").textContent = "过滤区间无效，请检查上下限。";
+    return;
+  }
+  let values;
+  if (enabled) { values = []; for (const v of rawValues) if (v < lower || v > upper) values.push(v); }
+  else values = rawValues;
+  const originalCount = rawValues.length, count = values.length, removed = originalCount - count;
+  document.getElementById("originalCount").textContent = originalCount.toLocaleString();
+  document.getElementById("count").textContent = count.toLocaleString();
+  document.getElementById("removed").textContent = removed.toLocaleString();
+  document.getElementById("removedPercent").textContent = originalCount ? (removed / originalCount * 100).toFixed(2) + "%" : "0%";
+  document.getElementById("filterInfo").textContent = enabled ? `已排除区间 [${lower}, ${upper}]，包含边界。` : "未启用过滤，使用全部原始数据。";
+  if (count === 0) {
+    for (const id of ["min", "max", "mean", "std"]) document.getElementById(id).textContent = "-";
+    drawEmptyChart(); return;
+  }
+  let min = Infinity, max = -Infinity, sum = 0, sum2 = 0;
+  for (const v of values) { min = Math.min(min, v); max = Math.max(max, v); sum += v; sum2 += v * v; }
+  const mean = sum / count, std = Math.sqrt(Math.max(0, sum2 / count - mean * mean));
+  document.getElementById("min").textContent = min;
+  document.getElementById("max").textContent = max;
+  document.getElementById("mean").textContent = mean.toFixed(3);
+  document.getElementById("std").textContent = std.toFixed(3);
+  const bins = Math.max(2, Math.min(2048, Number(document.getElementById("bins").value) || 256));
+  const hist = new Array(bins).fill(0);
+  for (const v of values) {
+    let index = Math.floor((v + 32768) / 65536 * bins);
+    index = Math.min(bins - 1, Math.max(0, index)); hist[index]++;
+  }
+  drawChart(hist, bins);
+}
+function drawChart(hist, bins) {
+  const canvas = document.getElementById("chart"), ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr; canvas.height = 430 * dpr; ctx.scale(dpr, dpr);
+  const W = rect.width, H = 430; ctx.clearRect(0, 0, W, H);
+  const left = 65, right = 20, top = 20, bottom = 55, plotW = W - left - right, plotH = H - top - bottom;
+  const maxCount = Math.max(...hist, 1);
+  ctx.strokeStyle = "#e5e5e5"; ctx.lineWidth = 1; ctx.fillStyle = "#555"; ctx.font = "12px Arial"; ctx.textAlign = "right";
+  for (let i = 0; i <= 5; i++) {
+    const y = top + plotH * i / 5, val = Math.round(maxCount * (1 - i / 5));
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(W - right, y); ctx.stroke();
+    ctx.fillText(val.toLocaleString(), left - 9, y + 4);
+  }
+  const barW = plotW / bins; ctx.fillStyle = "#4789c7";
+  for (let i = 0; i < bins; i++) {
+    const h = hist[i] / maxCount * plotH, x = left + i * barW, y = top + plotH - h;
+    ctx.fillRect(x, y, Math.max(0.5, barW - 0.5), h);
+  }
+  ctx.fillStyle = "#444"; ctx.font = "13px Arial"; ctx.textAlign = "center";
+  for (let i = 0; i <= 4; i++) {
+    const x = left + plotW * i / 4, val = -32768 + 65536 * i / 4;
+    ctx.fillText(Math.round(val).toString(), x, H - bottom + 22);
+  }
+  ctx.font = "14px Arial"; ctx.fillText("Int16 value", left + plotW / 2, H - 8);
+  ctx.save(); ctx.translate(17, top + plotH / 2); ctx.rotate(-Math.PI / 2); ctx.fillText("Frequency", 0, 0); ctx.restore();
+}
+function drawEmptyChart() {
+  const canvas = document.getElementById("chart"), ctx = canvas.getContext("2d");
+  const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect();
+  canvas.width = rect.width * dpr; canvas.height = 430 * dpr; ctx.scale(dpr, dpr);
+  ctx.clearRect(0, 0, rect.width, 430); ctx.fillStyle = "#777"; ctx.font = "16px Arial"; ctx.textAlign = "center";
+  ctx.fillText("过滤后没有剩余数据", rect.width / 2, 215);
+}
+window.addEventListener("resize", drawHistogram);
+</script>
+</body>
+</html>
